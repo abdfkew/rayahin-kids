@@ -1,12 +1,299 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Star, Shield, Target, Users, Music, Heart, Share2 } from 'lucide-react';
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange via-background to-rayahen-light-green">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center gap-3">
+            <img 
+              src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png" 
+              alt="شعار مبادرة رياحين" 
+              className="h-12 w-12 rounded-lg"
+            />
+            <div>
+              <h1 className="text-xl font-bold text-rayahen-orange">مبادرة رياحين</h1>
+              <p className="text-sm text-muted-foreground">للمحتوى الآمن للأطفال</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-bold text-rayahen-orange mb-6">
+            أهلاً بكم في مبادرة رياحين
+          </h2>
+          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+            المبادرة الأولى من نوعها للمحتوى الآمن للطفل حسب شرائح عمرية. 
+            معنا يحصل طفلك على محتوى متنوع وهادف ومسلي من الكرتون الإسلامي 
+            والبرامج والفواصل والأناشيد التي تناسب عمره.
+          </p>
+
+          {/* Statistics */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-orange mb-2">150+</div>
+                <div className="text-sm text-muted-foreground">عمل متنوع</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
+                <div className="text-sm text-muted-foreground">فئات عمرية</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-gradient-to-br from-rayahen-light-blue to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
+                <div className="text-sm text-muted-foreground">محتوى آمن</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-orange mb-2">200+</div>
+                <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Current State of Children's Content */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-rayahen-orange">
+            واقع محتوى الطفل حالياً
+          </h2>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="border-l-4 border-l-rayahen-orange">
+              <CardHeader>
+                <CardTitle className="text-xl text-rayahen-orange">القنوات الفضائية</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">كلفة عالية لإنتاج المحتوى النظيف</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">هيمنة المحتوى غير المناسب</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">قلة البدائل الآمنة</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-l-4 border-l-rayahen-blue">
+              <CardHeader>
+                <CardTitle className="text-xl text-rayahen-blue">وسائل التواصل</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-blue rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">
+                    قلة الأعمال الهادفة النظيفة ويصعب عليها الوصول للناس 
+                    بسبب خوارزميات وسائل التواصل
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Solution Section */}
+      <section className="py-16 bg-gradient-to-r from-rayahen-light-green to-rayahen-light-blue">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-6 text-rayahen-orange">
+            الحل: مبادرة رياحين
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+            نقدم محتوى مختار بعناية من أعمال هادفة نسعى فيها غرس القيم الإسلامية والتربوية، 
+            ونجمع فيها بين التسلية والفائدة في موقع آمن للأطفال.
+          </p>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <Shield className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
+                <p className="text-muted-foreground">
+                  خالٍ من الموسيقى والمحتوى غير المناسب، مراجع من جهات موثوقة
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <Target className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
+                <p className="text-muted-foreground">
+                  يجمع بين التسلية والفائدة التعليمية والتربوية
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <Star className="h-12 w-12 text-rayahen-orange mx-auto mb-4" />
+                <h3 className="text-xl font-bold mb-3 text-rayahen-orange">جودة مرضية</h3>
+                <p className="text-muted-foreground">
+                  أعمال جودتها بين الممتازة والمقبولة
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
+                <p className="text-muted-foreground">
+                  محتوى مناسب لكل فئة عمرية
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-8">
+                <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
+                <p className="text-muted-foreground">
+                  كرتون، أناشيد، فواصل، وبرامج تعليمية متنوعة
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Age Groups Section */}
+      <section className="py-16 bg-gradient-to-b from-rayahen-light-orange to-rayahen-light-green">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-6 text-rayahen-orange">
+            الفئات العمرية
+          </h2>
+          <p className="text-xl text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
+            اختر الفئة العمرية المناسبة لطفلك للحصول على محتوى مخصص وآمن
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <CardHeader className="pb-4">
+                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-orange rounded-full flex items-center justify-center">
+                  <span className="text-2xl font-bold text-white">3-5</span>
+                </div>
+                <CardTitle className="text-xl text-rayahen-orange">3-5 سنوات</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  محتوى تعليمي وترفيهي مناسب للأطفال الصغار
+                </p>
+                <Button asChild className="w-full bg-rayahen-orange hover:bg-rayahen-orange/90">
+                  <Link to="/age-3-5">استكشف المحتوى</Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <CardHeader className="pb-4">
+                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-green rounded-full flex items-center justify-center">
+                  <span className="text-2xl font-bold text-white">6-8</span>
+                </div>
+                <CardTitle className="text-xl text-rayahen-green">6-8 سنوات</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  محتوى تعليمي وترفيهي مناسب للأطفال الصغار
+                </p>
+                <Button asChild className="w-full bg-rayahen-green hover:bg-rayahen-green/90">
+                  <Link to="/age-6-8">استكشف المحتوى</Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <CardHeader className="pb-4">
+                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-blue rounded-full flex items-center justify-center">
+                  <span className="text-2xl font-bold text-white">9+</span>
+                </div>
+                <CardTitle className="text-xl text-rayahen-blue">9+ سنوات</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  قصص وبرامج تفاعلية للأطفال في سن المدرسة
+                </p>
+                <Button asChild className="w-full bg-rayahen-blue hover:bg-rayahen-blue/90">
+                  <Link to="/age-9-plus">استكشف المحتوى</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-rayahen-orange text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <img 
+                src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png" 
+                alt="شعار مبادرة رياحين" 
+                className="h-12 w-12 rounded-lg"
+              />
+              <div>
+                <h3 className="text-xl font-bold">مبادرة رياحين</h3>
+                <p className="text-sm opacity-90">للمحتوى الآمن للطفل</p>
+              </div>
+            </div>
+            
+            <p className="text-lg mb-8 opacity-90">
+              لأن أنور البيوت يستحقون محتوى يليق بنقائهم
+            </p>
+
+            <Card className="bg-white/10 border-white/20 max-w-2xl mx-auto">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Heart className="h-6 w-6 text-rayahen-yellow" />
+                  <h4 className="text-lg font-semibold">شارك الخير 💝</h4>
+                </div>
+                <p className="text-sm opacity-90 mb-4">
+                  الدال على الخير كفاعله - إذا وجدت في هذه المبادرة نفعاً، فكن مبادراً وانشرها لغيرك
+                </p>
+                <div className="flex items-center justify-center gap-2 text-sm">
+                  <Share2 className="h-4 w-4" />
+                  <span>شارك المبادرة مع الأصدقاء</span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center pt-8 border-t border-white/20">
+            <p className="text-sm opacity-90">
+              صُنع بـ 🧡 لأطفالنا الأعزاء
+            </p>
+            <p className="text-xs opacity-75 mt-2">
+              مبادرة رياحين - تم بحمد الله وتوفيقه
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

@@ -52,6 +52,15 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				rayahen: {
+					orange: 'hsl(var(--rayahen-orange))',
+					green: 'hsl(var(--rayahen-green))',
+					blue: 'hsl(var(--rayahen-blue))',
+					yellow: 'hsl(var(--rayahen-yellow))',
+					'light-green': 'hsl(var(--rayahen-light-green))',
+					'light-orange': 'hsl(var(--rayahen-light-orange))',
+					'light-blue': 'hsl(var(--rayahen-light-blue))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',

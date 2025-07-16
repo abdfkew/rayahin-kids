@@ -1,0 +1,265 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+
+// Type definitions
+interface Work {
+  name: string;
+  description: string;
+  link: string;
+  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد';
+}
+
+const AgeGroup3to5 = () => {
+  const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
+
+  const works: Work[] = [
+    {
+      name: 'برنامج مسرح الأرقام',
+      description: 'برنامج قصير لتعليم الأرقام.',
+      link: 'https://youtube.com/playlist?list=PLTGSSq2WLzX-e9ohcWN-p2depQam7bwqu&si=LS4pLjuZd5sHnuLJ',
+      type: 'برنامج'
+    },
+    {
+      name: 'برنامج لغة الضاد',
+      description: 'برنامج قصير لتعليم الحروف.',
+      link: 'https://youtube.com/playlist?list=PLTGSSq2WLzX_isiRIQthMpYg0H32R7M1T&si=D9fLd8pIuDaalycq',
+      type: 'برنامج'
+    },
+    {
+      name: 'برنامج عالم الأصوات',
+      description: 'برنامج قصير للتعرف على الأصوات المتنوعة.',
+      link: 'https://youtube.com/playlist?list=PLTGSSq2WLzX9nl9b9KNTaYSDoy1V7Ank7&si=2xi1t4hA4b0GPfb5',
+      type: 'برنامج'
+    },
+    {
+      name: 'فاصل أذكاري',
+      description: 'في حدود الدقيقة لكل مقطع، يتضمن كل مرة ذكر مناسبة محددة.',
+      link: 'https://youtube.com/playlist?list=PLTGSSq2WLzX8Q0s1TJJjc1riE9YlBEAdw&si=Lfh5HylOgACisfhF',
+      type: 'فاصل'
+    },
+    {
+      name: 'كرتون حكايات قصيرة',
+      description: 'قصص متنوعة باللغة الفصحى بشكل مسموع ومقروء.',
+      link: 'https://youtube.com/playlist?list=PLIPFGKUJIZPwWgIp8M_L2SfnP5FukFRwo&si=0S6NPGC3OxdaoqCD',
+      type: 'كرتون'
+    },
+    {
+      name: 'برنامج رسمتي',
+      description: 'برنامج قصير يتضمن رسمة كل حلقة مع خطوات رسمها.',
+      link: 'https://youtube.com/playlist?list=PLIo-eUnfwxPgJ9skYpcssLUArfSfkZ2_7&si=Phibvb0R77-ULj-y',
+      type: 'برنامج'
+    },
+    {
+      name: 'كرتون تامر وتمورة',
+      description: 'كرتون تعليمي لبعض الآداب الإسلامية والعامة بلغة فصحى سهلة.',
+      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWSliUvxr5M916aCCVSuY2Xs&si=InJwix064u6xkAfD',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون أصحاب تيمو',
+      description: 'أصحاب تيمو مواقف وأحداث مسلية وهادفة.',
+      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWQeM2BFYIVTov0-3dG7VTXu&si=PYqhWHYc6sBffnUR',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون الصوص الذهبي',
+      description: 'مغامرات الصوص الذهبي.',
+      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH1T_4ys1Z5tt5TQwkcRgrap&si=IV3UtLdcXkNsokRA',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون سكاكر',
+      description: 'كرتون تعليمي ترفيهي.',
+      link: 'https://youtube.com/playlist?list=PLkCl7h8FSnn1g7BbVb0CXlU9VAXUpSVw8&si=Gk_rr2-UDuigu6Vw',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون مجود يتعلم القرآن',
+      description: 'مع شيخة يتعلم مجود سورة من القرآن وتحدث مع أسرته مواقف يستفيد منها.',
+      link: 'https://youtube.com/playlist?list=PLr3vq-VXb1i0PlfQnlEStLZzRPVmqA8fG&si=RS0QRdQY30E3yNfo',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون كوكو',
+      description: 'مغامرات كوكو وأصدقائه.',
+      link: 'https://youtube.com/playlist?list=PLXwxOOvc-bxJis41mhFC4vU1gmXmrOEf5&si=-ZKF-8Vgv3df1iaT',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون كوالا',
+      description: 'كرتون مدبلج بطريقة تجعله مفيدًا، توجد عدة مقاطع في كل مقطع عدة حلقات ويكتفى بواحدة.',
+      link: 'https://youtube.com/playlist?list=PLJ1GltoI8ofd1dxqim6aBiCfsNKPZfKUH&si=Y9cxTrLBhSpl_12I',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون قصص الحيوان',
+      description: 'في كل حلقة يروي الجد لزيدو إحدى القصص من القرآن، العمل أسلوبه سهل.',
+      link: 'https://youtube.com/playlist?list=PLtcnX4DLfL4xW5CiPnudikN7gOzR5THSR&si=C8hcVDe98PnMF-Xk',
+      type: 'كرتون'
+    },
+    {
+      name: 'برنامج علم طفلك مع زيدو',
+      description: 'مواضيع تعليمية إسلامية منوعة بشكل سهل.',
+      link: 'https://youtube.com/playlist?list=PLXwTDEZdV1jqVaULldR55Rph2pOUzXQEa&si=sT87pyvImurMKL4Y',
+      type: 'برنامج'
+    },
+    {
+      name: 'فاصل ماذا أفعل',
+      description: 'يواجه مجود أحداث يحتار فيها ما التصرف المناسب.',
+      link: 'https://youtube.com/playlist?list=PL921qE6zItpyyFSvr-YfeEaxosyvBgNTx&si=pe6Y9ZHSKWsObf5e',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل علمني حبيبي',
+      description: 'أدعية وأذكار.',
+      link: 'https://youtube.com/playlist?list=PL2FHgXGj7iLXi7XTU19mSH1uQTfncvMIJ&si=D5uyAJgdJ3QUGGef',
+      type: 'فاصل'
+    },
+    {
+      name: 'أناشيد الأناشيد',
+      description: 'في حدود النصف دقيقة حديث نبوي.',
+      link: 'https://youtube.com/playlist?list=PLkCl7h8FSnn3QwU6RzaD1qzjPA7zFyXkj&si=i3oCxk39ROJEU_rJ',
+      type: 'أناشيد'
+    },
+    {
+      name: 'أناشيد سلسلة الأدعية والأذكار مع عدنان',
+      description: 'مجموعة متنوعة من الأناشيد المخصصة لهذه الفئة العمرية.',
+      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWTBAxdFE-e-2bpJQmtnbfaO&si=HUzBvJOBktZSzUs8',
+      type: 'أناشيد'
+    },
+    {
+      name: 'كرتون معاذ والأصدقاء',
+      description: 'كرتون معاذ والأصدقاء.',
+      link: 'https://youtube.com/playlist?list=PL2Otts-WVUlw8-6amHwpBC3-cl1GbKWBU&si=dMQ7gwkcF_pxHnw-',
+      type: 'كرتون'
+    }
+  ];
+
+  const filteredWorks = selectedFilter === 'الكل' 
+    ? works 
+    : works.filter(work => work.type === selectedFilter);
+
+  const getTypeColor = (type: string) => {
+    switch (type) {
+      case 'كرتون': return 'bg-rayahen-orange text-white';
+      case 'فاصل': return 'bg-rayahen-blue text-white';
+      case 'برنامج': return 'bg-rayahen-green text-white';
+      case 'أناشيد': return 'bg-rayahen-yellow text-foreground';
+      default: return 'bg-muted text-muted-foreground';
+    }
+  };
+
+  const getStats = () => {
+    const cartoon = works.filter(work => work.type === 'كرتون').length;
+    const segments = works.filter(work => work.type === 'فاصل').length;
+    const programs = works.filter(work => work.type === 'برنامج').length;
+    const songs = works.filter(work => work.type === 'أناشيد').length;
+    return { cartoon, segments, programs, songs };
+  };
+
+  const stats = getStats();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange to-background">
+      <div className="container mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-4">
+            <Link to="/">
+              <Button variant="outline" size="icon" className="rounded-full">
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold text-rayahen-orange">الفئة العمرية 3-5 سنوات</h1>
+              <p className="text-muted-foreground">محتوى تعليمي وترفيهي مناسب للأطفال الصغار</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Filter Buttons */}
+        <div className="flex gap-2 mb-6 flex-wrap">
+          {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد'].map((filter) => (
+            <Button
+              key={filter}
+              variant={selectedFilter === filter ? 'default' : 'outline'}
+              onClick={() => setSelectedFilter(filter)}
+              className="rounded-full"
+            >
+              {filter}
+            </Button>
+          ))}
+        </div>
+
+        {/* Works Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          {filteredWorks.map((work, index) => (
+            <Card key={index} className="hover:shadow-lg transition-shadow">
+              <CardHeader className="pb-3">
+                <div className="flex justify-between items-start gap-2">
+                  <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
+                  <Badge className={getTypeColor(work.type)}>
+                    {work.type}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {work.description}
+                </p>
+                <Button 
+                  asChild 
+                  className="w-full"
+                  variant="outline"
+                >
+                  <a 
+                    href={work.link} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    مشاهدة العمل
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Statistics */}
+        <Card className="bg-gradient-to-r from-rayahen-light-orange to-rayahen-light-blue">
+          <CardHeader>
+            <CardTitle className="text-center">إحصائيات المحتوى</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-rayahen-orange">{stats.cartoon}</div>
+                <div className="text-sm text-muted-foreground">كرتون</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-rayahen-blue">{stats.segments}</div>
+                <div className="text-sm text-muted-foreground">فواصل</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-rayahen-green">{stats.programs}</div>
+                <div className="text-sm text-muted-foreground">برامج</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-rayahen-yellow">{stats.songs}</div>
+                <div className="text-sm text-muted-foreground">أناشيد</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default AgeGroup3to5;
