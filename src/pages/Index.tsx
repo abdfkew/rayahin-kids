@@ -2,9 +2,43 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube } from 'lucide-react';
+import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const Index = () => {
+  const { toast } = useToast();
+
+  const handleShareClick = async () => {
+    const url = window.location.origin;
+    
+    try {
+      await navigator.clipboard.writeText(url);
+      toast({
+        title: "تم النسخ!",
+        description: "تم نسخ رابط الموقع بنجاح",
+      });
+      
+      // Check if the Web Share API is available
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'مبادرة رياحين - للمحتوى الآمن للطفل',
+            text: 'اكتشف محتوى آمن وهادف للأطفال مع مبادرة رياحين',
+            url: url,
+          });
+        } catch (shareError) {
+          // User canceled the share, that's fine
+        }
+      }
+    } catch (err) {
+      toast({
+        title: "خطأ",
+        description: "لم نتمكن من نسخ الرابط",
+        variant: "destructive",
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange via-background to-rayahen-light-green">
       {/* Header */}
@@ -287,15 +321,18 @@ const Index = () => {
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <Heart className="h-6 w-6 text-rayahen-yellow" />
-                  <h4 className="text-lg font-semibold">شارك الخير 💝</h4>
+                  <h4 className="text-lg font-semibold text-white">شارك الخير 💝</h4>
                 </div>
-                <p className="text-sm opacity-90 mb-4">
+                <p className="text-sm text-white/90 mb-4">
                   الدال على الخير كفاعله - إذا وجدت في هذه المبادرة نفعاً، فكن مبادراً وانشرها لغيرك
                 </p>
-                <div className="flex items-center justify-center gap-2 text-sm">
+                <button 
+                  onClick={handleShareClick}
+                  className="flex items-center justify-center gap-2 text-sm text-white/90 hover:text-white transition-colors cursor-pointer border border-white/20 rounded-lg px-4 py-2 hover:bg-white/10"
+                >
                   <Share2 className="h-4 w-4" />
-                  <span>شارك المبادرة مع الأصدقاء</span>
-                </div>
+                  <span>شارك المبادرة مع من حولك</span>
+                </button>
               </CardContent>
             </Card>
           </div>
