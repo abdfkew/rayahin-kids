@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Star, Shield, Target, Users, Music, Heart, Share2 } from 'lucide-react';
+import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube } from 'lucide-react';
 
 const Index = () => {
   return (
@@ -35,6 +35,22 @@ const Index = () => {
             معنا يحصل طفلك على محتوى متنوع وهادف ومسلي من الكرتون الإسلامي 
             والبرامج والفواصل والأناشيد التي تناسب عمره.
           </p>
+
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
+              <a href="https://t.me/A1OAB" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <ExternalLink className="h-5 w-5" />
+                حساب رياحين
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
+              <Link to="/youtube-instructions" className="flex items-center gap-2">
+                <Youtube className="h-5 w-5" />
+                مشاهدة الأعمال دون إعلانات يوتيوب
+              </Link>
+            </Button>
+          </div>
 
           {/* Statistics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
@@ -205,7 +221,7 @@ const Index = () => {
                   محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                 </p>
                 <Button asChild className="w-full bg-rayahen-orange hover:bg-rayahen-orange/90">
-                  <Link to="/age-3-5">استكشف المحتوى</Link>
+                  <Link to="/age-3-5" onClick={() => window.scrollTo(0, 0)}>استكشف المحتوى</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -222,7 +238,7 @@ const Index = () => {
                   محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                 </p>
                 <Button asChild className="w-full bg-rayahen-green hover:bg-rayahen-green/90">
-                  <Link to="/age-6-8">استكشف المحتوى</Link>
+                  <Link to="/age-6-8" onClick={() => window.scrollTo(0, 0)}>استكشف المحتوى</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -236,10 +252,10 @@ const Index = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground">
-                  قصص وبرامج تفاعلية للأطفال في سن المدرسة
+                  محتوى مخصص للأطفال الأكبر سناً
                 </p>
                 <Button asChild className="w-full bg-rayahen-blue hover:bg-rayahen-blue/90">
-                  <Link to="/age-9-plus">استكشف المحتوى</Link>
+                  <Link to="/age-9-plus" onClick={() => window.scrollTo(0, 0)}>استكشف المحتوى</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -248,7 +264,7 @@ const Index = () => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-rayahen-orange text-white py-12">
+      <footer className="bg-slate-800 text-white py-12">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">
