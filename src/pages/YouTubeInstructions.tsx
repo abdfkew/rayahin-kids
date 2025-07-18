@@ -120,6 +120,14 @@ const YouTubeInstructions = () => {
                   سيفتح الفيديو في YouTube لكن من خلال Brave.
                 </p>
                 
+                <div className="mb-6 flex justify-center">
+                  <img 
+                    src="/lovable-uploads/d6fe8e7b-1653-4451-9b52-f328787cd0ff.png" 
+                    alt="شعار متصفح Brave" 
+                    className="h-24 w-24 object-contain"
+                  />
+                </div>
+                
                 <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg">
                   <h4 className="font-semibold text-lg mb-4 text-primary">Brave سيقوم تلقائياً بـ:</h4>
                   <div className="space-y-3">

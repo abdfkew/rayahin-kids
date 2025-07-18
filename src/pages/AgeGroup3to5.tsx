@@ -120,15 +120,9 @@ const AgeGroup3to5 = () => {
       type: 'فاصل'
     },
     {
-      name: 'أناشيد الأناشيد',
-      description: 'في حدود النصف دقيقة حديث نبوي.',
-      link: 'https://youtube.com/playlist?list=PLkCl7h8FSnn3QwU6RzaD1qzjPA7zFyXkj&si=i3oCxk39ROJEU_rJ',
-      type: 'أناشيد'
-    },
-    {
-      name: 'أناشيد سلسلة الأدعية والأذكار مع عدنان',
-      description: 'مجموعة متنوعة من الأناشيد المخصصة لهذه الفئة العمرية.',
-      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWTBAxdFE-e-2bpJQmtnbfaO&si=HUzBvJOBktZSzUs8',
+      name: 'الأناشيد',
+      description: 'مجموعة منوعة من الأناشيد المخصصة لهذه الفئة العمرية.',
+      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWTBAxdFE-e-2bpJQmtnbfaO&si=nFibdvQLHc4HC_1A',
       type: 'أناشيد'
     },
     {

@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { motion } from 'framer-motion';
 
 const Index = () => {
   const { toast } = useToast();
@@ -23,7 +24,7 @@ const Index = () => {
         try {
           await navigator.share({
             title: 'مبادرة رياحين - للمحتوى الآمن للطفل',
-            text: 'اكتشف محتوى آمن وهادف للأطفال مع مبادرة رياحين',
+            text: '🍃اكتشفوا عالم رياحين\nبوابتكم لمحتوى طفولي آمن،\nمصمم بعناية ليجمع بين المتعة والفائدة،\nخالٍ من الموسيقى،\nومناسب لفلذات أكبادكم 🏡🌳',
             url: url,
           });
         } catch (shareError) {
@@ -81,7 +82,7 @@ const Index = () => {
             <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
               <Link to="/youtube-instructions" className="flex items-center gap-2">
                 <Youtube className="h-5 w-5" />
-                مشاهدة الأعمال دون إعلانات يوتيوب
+                طريقة مشاهدة الأعمال دون إعلانات يوتيوب
               </Link>
             </Button>
           </div>
@@ -255,7 +256,7 @@ const Index = () => {
                   محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                 </p>
                 <Button asChild className="w-full bg-rayahen-orange hover:bg-rayahen-orange/90">
-                  <Link to="/age-3-5" onClick={() => window.scrollTo(0, 0)}>استكشف المحتوى</Link>
+                  <Link to="/age-3-5" className="animate-fade-in">استكشف المحتوى</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -272,7 +273,7 @@ const Index = () => {
                   محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                 </p>
                 <Button asChild className="w-full bg-rayahen-green hover:bg-rayahen-green/90">
-                  <Link to="/age-6-8" onClick={() => window.scrollTo(0, 0)}>استكشف المحتوى</Link>
+                  <Link to="/age-6-8" className="animate-fade-in">استكشف المحتوى</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -289,7 +290,7 @@ const Index = () => {
                   محتوى مخصص للأطفال الأكبر سناً
                 </p>
                 <Button asChild className="w-full bg-rayahen-blue hover:bg-rayahen-blue/90">
-                  <Link to="/age-9-plus" onClick={() => window.scrollTo(0, 0)}>استكشف المحتوى</Link>
+                  <Link to="/age-9-plus" className="animate-fade-in">استكشف المحتوى</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -314,14 +315,14 @@ const Index = () => {
             </div>
             
             <p className="text-lg mb-8 opacity-90">
-              لأن أنور البيوت يستحقون محتوى يليق بنقائهم
+              لأن أنوار البيوت يستحقون محتوى يليق بنقائهم
             </p>
 
             <Card className="bg-white/10 border-white/20 max-w-2xl mx-auto">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <Heart className="h-6 w-6 text-rayahen-yellow" />
-                  <h4 className="text-lg font-semibold text-white">شارك الخير 💝</h4>
+                  <span className="text-xl">🌴🌴</span>
+                  <h4 className="text-lg font-semibold text-white">شارك الخير</h4>
                 </div>
                 <p className="text-sm text-white/90 mb-4">
                   الدال على الخير كفاعله - إذا وجدت في هذه المبادرة نفعاً، فكن مبادراً وانشرها لغيرك
