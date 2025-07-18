@@ -33,7 +33,7 @@ const YouTubeInstructions = () => {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold text-primary mb-4">
-              📌 شرح: كيف تشاهد فيديوهات يوتيوب بدون إعلانات باستخدام متصفح Brave
+              📌 شرح: كيف تشاهد فيديوهات يوتيوب بدون إعلانات باستخدام متصفح بريف
             </h1>
             
             <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-l-4 border-l-primary">
@@ -43,7 +43,7 @@ const YouTubeInstructions = () => {
                   <h2 className="text-xl font-semibold text-primary">✅ الطريقة تعتمد على:</h2>
                 </div>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  &gt; نسخ رابط الفيديو من أي مكان وفتحه داخل متصفح Brave، لأنه يمنع الإعلانات تلقائياً.
+                  &gt; نسخ رابط الفيديو من أي مكان وفتحه داخل متصفح بريف، لأنه يمنع الإعلانات تلقائياً.
                 </p>
               </CardContent>
             </Card>
@@ -61,7 +61,7 @@ const YouTubeInstructions = () => {
               <CardContent className="p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mt-1">1</div>
-                  <p className="text-muted-foreground">اذهب إلى تطبيق YouTube أو الموقع.</p>
+                  <p className="text-muted-foreground">اذهب إلى تطبيق يوتيوب أو الموقع.</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mt-1">2</div>
@@ -83,13 +83,13 @@ const YouTubeInstructions = () => {
               <CardHeader className="bg-gradient-to-r from-green-50 to-green-100">
                 <CardTitle className="flex items-center gap-3 text-xl text-green-700">
                   <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
-                  🔹 الخطوة 2: فتح متصفح Brave
+                  🔹 الخطوة 2: فتح متصفح بريف
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mt-1">1</div>
-                  <p className="text-muted-foreground">شغّل تطبيق Brave على هاتفك أو افتحه على جهاز الكمبيوتر.</p>
+                  <p className="text-muted-foreground">شغّل تطبيق متصفح بريف على هاتفك أو افتحه على جهاز الكمبيوتر.</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mt-1">2</div>
@@ -117,19 +117,19 @@ const YouTubeInstructions = () => {
               </CardHeader>
               <CardContent className="p-6">
                 <p className="text-muted-foreground mb-6">
-                  سيفتح الفيديو في YouTube لكن من خلال Brave.
+                  سيفتح الفيديو في يوتيوب لكن من خلال متصفح بريف.
                 </p>
                 
                 <div className="mb-6 flex justify-center">
                   <img 
                     src="/lovable-uploads/d6fe8e7b-1653-4451-9b52-f328787cd0ff.png" 
-                    alt="شعار متصفح Brave" 
+                    alt="شعار متصفح بريف" 
                     className="h-24 w-24 object-contain"
                   />
                 </div>
                 
                 <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg">
-                  <h4 className="font-semibold text-lg mb-4 text-primary">Brave سيقوم تلقائياً بـ:</h4>
+                  <h4 className="font-semibold text-lg mb-4 text-primary">متصفح بريف سيقوم تلقائياً بـ:</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <span className="text-green-600 font-bold">✅</span>
