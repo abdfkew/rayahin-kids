@@ -8,48 +8,63 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Enhanced gradient backgrounds */
+    --background: linear-gradient(135deg, 345 100% 97%, 25 100% 96%);
+    --foreground: 345 15% 15%;
 
+    /* Premium card styling */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 345 15% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 345 15% 15%;
 
-    /* Improved primary colors for better contrast */
-    --primary: 220 70% 50%;
+    /* Vibrant primary colors with golden touch */
+    --primary: 25 90% 48%;
     --primary-foreground: 0 0% 100%;
 
-    /* Enhanced secondary with better visibility */
-    --secondary: 160 50% 40%;
+    /* Rich emerald secondary */
+    --secondary: 140 70% 35%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Refined accent for better readability */
-    --accent: 200 80% 45%;
+    /* Elegant deep blue accent */
+    --accent: 210 95% 40%;
     --accent-foreground: 0 0% 100%;
 
-    /* Soft backgrounds */
-    --muted: 45 100% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Warm neutral backgrounds */
+    --muted: 25 50% 96%;
+    --muted-foreground: 345 8% 45%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 25 95% 53%;
+    /* Subtle elegant borders */
+    --border: 25 30% 88%;
+    --input: 25 30% 88%;
+    --ring: 25 90% 48%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
     
-    /* Custom colors for the initiative */
-    --rayahen-orange: 25 95% 53%;
-    --rayahen-green: 140 60% 45%;
-    --rayahen-blue: 210 85% 55%;
-    --rayahen-yellow: 48 100% 67%;
-    --rayahen-light-green: 140 40% 85%;
-    --rayahen-light-orange: 25 85% 90%;
-    --rayahen-light-blue: 210 60% 90%;
+    /* Premium color palette */
+    --rayahen-orange: 25 90% 48%;
+    --rayahen-green: 140 70% 35%;
+    --rayahen-blue: 210 95% 40%;
+    --rayahen-yellow: 45 95% 60%;
+    --rayahen-light-green: 140 45% 92%;
+    --rayahen-light-orange: 25 75% 93%;
+    --rayahen-light-blue: 210 70% 92%;
+    
+    /* Gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(25 90% 48%) 0%, hsl(35 85% 55%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(140 70% 35%) 0%, hsl(160 65% 42%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(210 95% 40%) 0%, hsl(220 90% 45%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(25 50% 96%) 0%, hsl(35 40% 94%) 100%);
+    
+    /* Shadow system */
+    --shadow-sm: 0 2px 8px hsl(25 20% 20% / 0.08);
+    --shadow-md: 0 4px 16px hsl(25 20% 20% / 0.12);
+    --shadow-lg: 0 8px 32px hsl(25 20% 20% / 0.16);
+    --shadow-glow: 0 0 24px hsl(25 90% 48% / 0.25);
 
     --sidebar-background: 0 0% 98%;
 
@@ -69,41 +84,61 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Dark mode enhanced backgrounds */
+    --background: linear-gradient(135deg, 345 25% 8%, 25 20% 6%);
+    --foreground: 25 20% 95%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    /* Premium dark cards */
+    --card: 345 20% 10%;
+    --card-foreground: 25 15% 92%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 345 20% 10%;
+    --popover-foreground: 25 15% 92%;
 
-    --primary: 25 95% 53%;
-    --primary-foreground: 0 0% 100%;
+    /* Glowing primary in dark mode */
+    --primary: 25 85% 55%;
+    --primary-foreground: 345 25% 8%;
 
+    /* Rich secondary for dark mode */
     --secondary: 140 60% 45%;
     --secondary-foreground: 0 0% 100%;
 
+    /* Bright accent for dark mode */
     --accent: 210 85% 55%;
     --accent-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    /* Dark muted tones */
+    --muted: 345 15% 15%;
+    --muted-foreground: 25 10% 70%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 25 95% 53%;
+    /* Elegant dark borders */
+    --border: 345 15% 18%;
+    --input: 345 15% 18%;
+    --ring: 25 85% 55%;
     
-    --rayahen-orange: 25 95% 53%;
+    /* Dark mode color palette */
+    --rayahen-orange: 25 85% 55%;
     --rayahen-green: 140 60% 45%;
     --rayahen-blue: 210 85% 55%;
-    --rayahen-yellow: 48 100% 67%;
-    --rayahen-light-green: 140 40% 85%;
-    --rayahen-light-orange: 25 85% 90%;
-    --rayahen-light-blue: 210 60% 90%;
+    --rayahen-yellow: 45 90% 65%;
+    --rayahen-light-green: 140 25% 25%;
+    --rayahen-light-orange: 25 35% 20%;
+    --rayahen-light-blue: 210 35% 20%;
+    
+    /* Dark gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(25 85% 55%) 0%, hsl(35 80% 60%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(140 60% 45%) 0%, hsl(160 55% 50%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(210 85% 55%) 0%, hsl(220 80% 60%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(345 15% 15%) 0%, hsl(25 20% 12%) 100%);
+    
+    /* Dark shadow system */
+    --shadow-sm: 0 2px 8px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 16px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 8px 32px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 24px hsl(25 85% 55% / 0.3);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -121,6 +156,51 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: var(--gradient-warm);
+    min-height: 100vh;
+  }
+  
+  /* Enhanced component styles */
+  .card {
+    @apply shadow-md hover:shadow-lg transition-all duration-300;
+    background: hsl(var(--card));
+  }
+  
+  .button-primary {
+    background: var(--gradient-primary);
+    @apply shadow-md hover:shadow-glow transition-all duration-300;
+  }
+  
+  .button-secondary {
+    background: var(--gradient-secondary);
+    @apply shadow-md hover:shadow-lg transition-all duration-300;
+  }
+  
+  .button-accent {
+    background: var(--gradient-accent);
+    @apply shadow-md hover:shadow-lg transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: var(--shadow-md);
+    }
+    to {
+      box-shadow: var(--shadow-glow);
+    }
   }
 }
