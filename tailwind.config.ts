@@ -56,10 +56,13 @@ export default {
 					orange: 'hsl(var(--rayahen-orange))',
 					green: 'hsl(var(--rayahen-green))',
 					blue: 'hsl(var(--rayahen-blue))',
+					purple: 'hsl(var(--rayahen-purple))',
 					yellow: 'hsl(var(--rayahen-yellow))',
+					pink: 'hsl(var(--rayahen-pink))',
 					'light-green': 'hsl(var(--rayahen-light-green))',
 					'light-orange': 'hsl(var(--rayahen-light-orange))',
-					'light-blue': 'hsl(var(--rayahen-light-blue))'
+					'light-blue': 'hsl(var(--rayahen-light-blue))',
+					'light-purple': 'hsl(var(--rayahen-light-purple))'
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',

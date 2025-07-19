@@ -8,145 +8,149 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Enhanced gradient backgrounds */
-    --background: linear-gradient(135deg, 345 100% 97%, 25 100% 96%);
-    --foreground: 345 15% 15%;
+    /* Magical Childhood Colors - Light Mode */
+    --background: 204 100% 99%;
+    --foreground: 220 15% 20%;
 
-    /* Premium card styling */
+    /* Dreamy card styling */
     --card: 0 0% 100%;
-    --card-foreground: 345 15% 15%;
+    --card-foreground: 220 15% 20%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 345 15% 15%;
+    --popover-foreground: 220 15% 20%;
 
-    /* Vibrant primary colors with golden touch */
-    --primary: 25 90% 48%;
+    /* Coral Sunset Primary - warm and inviting */
+    --primary: 14 100% 64%;
     --primary-foreground: 0 0% 100%;
 
-    /* Rich emerald secondary */
-    --secondary: 140 70% 35%;
+    /* Ocean Breeze Secondary - calming teal */
+    --secondary: 172 100% 41%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Elegant deep blue accent */
-    --accent: 210 95% 40%;
-    --accent-foreground: 0 0% 100%;
+    /* Golden Hour Accent - warm yellow */
+    --accent: 45 100% 62%;
+    --accent-foreground: 220 15% 20%;
 
-    /* Warm neutral backgrounds */
-    --muted: 25 50% 96%;
-    --muted-foreground: 345 8% 45%;
+    /* Soft Cloud backgrounds */
+    --muted: 204 40% 96%;
+    --muted-foreground: 220 8% 50%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Subtle elegant borders */
-    --border: 25 30% 88%;
-    --input: 25 30% 88%;
-    --ring: 25 90% 48%;
+    /* Gentle borders */
+    --border: 204 30% 90%;
+    --input: 204 30% 90%;
+    --ring: 14 100% 64%;
 
-    --radius: 0.875rem;
+    --radius: 1rem;
     
-    /* Premium color palette */
-    --rayahen-orange: 25 90% 48%;
-    --rayahen-green: 140 70% 35%;
-    --rayahen-blue: 210 95% 40%;
-    --rayahen-yellow: 45 95% 60%;
-    --rayahen-light-green: 140 45% 92%;
-    --rayahen-light-orange: 25 75% 93%;
-    --rayahen-light-blue: 210 70% 92%;
+    /* Magical Rayaheen Palette */
+    --rayahen-orange: 14 100% 64%;      /* Coral Sunset */
+    --rayahen-green: 142 71% 45%;       /* Forest Green */
+    --rayahen-blue: 204 100% 59%;       /* Sky Blue */
+    --rayahen-purple: 267 84% 70%;      /* Lavender Magic */
+    --rayahen-yellow: 45 100% 62%;      /* Golden Hour */
+    --rayahen-pink: 330 100% 82%;       /* Cotton Candy */
+    --rayahen-light-green: 142 50% 94%; /* Mint Fresh */
+    --rayahen-light-orange: 14 100% 93%; /* Peach Cream */
+    --rayahen-light-blue: 204 70% 94%;  /* Cloud Blue */
+    --rayahen-light-purple: 267 60% 95%; /* Fairy Dust */
     
-    /* Gradient definitions */
-    --gradient-primary: linear-gradient(135deg, hsl(25 90% 48%) 0%, hsl(35 85% 55%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(140 70% 35%) 0%, hsl(160 65% 42%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(210 95% 40%) 0%, hsl(220 90% 45%) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(25 50% 96%) 0%, hsl(35 40% 94%) 100%);
+    /* Enchanting Gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(14 100% 64%) 0%, hsl(330 100% 82%) 50%, hsl(267 84% 70%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(172 100% 41%) 0%, hsl(142 71% 45%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(45 100% 62%) 0%, hsl(14 100% 64%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(204 100% 99%) 0%, hsl(14 100% 98%) 30%, hsl(267 60% 98%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(14 100% 94%) 0%, hsl(204 70% 94%) 50%, hsl(142 50% 94%) 100%);
     
-    /* Shadow system */
-    --shadow-sm: 0 2px 8px hsl(25 20% 20% / 0.08);
-    --shadow-md: 0 4px 16px hsl(25 20% 20% / 0.12);
-    --shadow-lg: 0 8px 32px hsl(25 20% 20% / 0.16);
-    --shadow-glow: 0 0 24px hsl(25 90% 48% / 0.25);
+    /* Dreamy Shadow system */
+    --shadow-sm: 0 2px 12px hsl(267 84% 70% / 0.1);
+    --shadow-md: 0 6px 24px hsl(14 100% 64% / 0.15);
+    --shadow-lg: 0 12px 40px hsl(172 100% 41% / 0.2);
+    --shadow-glow: 0 0 32px hsl(330 100% 82% / 0.3);
+    --shadow-magical: 0 8px 32px hsl(267 84% 70% / 0.25);
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 99%;
+    --sidebar-foreground: 220 15% 20%;
+    --sidebar-primary: 14 100% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 204 40% 96%;
+    --sidebar-accent-foreground: 220 15% 20%;
+    --sidebar-border: 204 30% 90%;
+    --sidebar-ring: 14 100% 64%;
   }
 
   .dark {
-    /* Dark mode enhanced backgrounds */
-    --background: linear-gradient(135deg, 345 25% 8%, 25 20% 6%);
-    --foreground: 25 20% 95%;
+    /* Moonlit Childhood - Dark Mode */
+    --background: 220 30% 8%;
+    --foreground: 204 20% 90%;
 
-    /* Premium dark cards */
-    --card: 345 20% 10%;
-    --card-foreground: 25 15% 92%;
+    /* Starry Night cards */
+    --card: 220 25% 12%;
+    --card-foreground: 204 15% 88%;
 
-    --popover: 345 20% 10%;
-    --popover-foreground: 25 15% 92%;
+    --popover: 220 25% 12%;
+    --popover-foreground: 204 15% 88%;
 
-    /* Glowing primary in dark mode */
-    --primary: 25 85% 55%;
-    --primary-foreground: 345 25% 8%;
+    /* Glowing Coral in darkness */
+    --primary: 14 90% 58%;
+    --primary-foreground: 220 30% 8%;
 
-    /* Rich secondary for dark mode */
-    --secondary: 140 60% 45%;
+    /* Mystical Teal for dark mode */
+    --secondary: 172 80% 45%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Bright accent for dark mode */
-    --accent: 210 85% 55%;
-    --accent-foreground: 0 0% 100%;
+    /* Golden Glow accent */
+    --accent: 45 95% 65%;
+    --accent-foreground: 220 30% 8%;
 
-    /* Dark muted tones */
-    --muted: 345 15% 15%;
-    --muted-foreground: 25 10% 70%;
+    /* Midnight muted tones */
+    --muted: 220 20% 16%;
+    --muted-foreground: 204 10% 65%;
 
     --destructive: 0 75% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Elegant dark borders */
-    --border: 345 15% 18%;
-    --input: 345 15% 18%;
-    --ring: 25 85% 55%;
+    /* Mystical borders */
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 14 90% 58%;
     
-    /* Dark mode color palette */
-    --rayahen-orange: 25 85% 55%;
-    --rayahen-green: 140 60% 45%;
-    --rayahen-blue: 210 85% 55%;
-    --rayahen-yellow: 45 90% 65%;
-    --rayahen-light-green: 140 25% 25%;
-    --rayahen-light-orange: 25 35% 20%;
-    --rayahen-light-blue: 210 35% 20%;
+    /* Dark Magic Palette */
+    --rayahen-orange: 14 90% 58%;       /* Glowing Coral */
+    --rayahen-green: 142 65% 50%;       /* Emerald Night */
+    --rayahen-blue: 204 85% 65%;        /* Moonbeam Blue */
+    --rayahen-purple: 267 80% 75%;      /* Mystic Purple */
+    --rayahen-yellow: 45 95% 65%;       /* Starlight Gold */
+    --rayahen-pink: 330 85% 75%;        /* Dream Pink */
+    --rayahen-light-green: 142 30% 25%; /* Forest Shadow */
+    --rayahen-light-orange: 14 40% 20%; /* Ember Glow */
+    --rayahen-light-blue: 204 35% 22%;  /* Midnight Blue */
+    --rayahen-light-purple: 267 30% 25%; /* Twilight */
     
-    /* Dark gradient definitions */
-    --gradient-primary: linear-gradient(135deg, hsl(25 85% 55%) 0%, hsl(35 80% 60%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(140 60% 45%) 0%, hsl(160 55% 50%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(210 85% 55%) 0%, hsl(220 80% 60%) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(345 15% 15%) 0%, hsl(25 20% 12%) 100%);
+    /* Enchanted Dark Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(14 90% 58%) 0%, hsl(330 85% 75%) 50%, hsl(267 80% 75%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(172 80% 45%) 0%, hsl(142 65% 50%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(45 95% 65%) 0%, hsl(14 90% 58%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(220 30% 8%) 0%, hsl(220 25% 12%) 50%, hsl(267 30% 10%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(14 40% 20%) 0%, hsl(204 35% 22%) 50%, hsl(142 30% 25%) 100%);
     
-    /* Dark shadow system */
-    --shadow-sm: 0 2px 8px hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 16px hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 8px 32px hsl(0 0% 0% / 0.5);
-    --shadow-glow: 0 0 24px hsl(25 85% 55% / 0.3);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Mystical Dark Shadows */
+    --shadow-sm: 0 2px 12px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 6px 24px hsl(14 90% 58% / 0.2);
+    --shadow-lg: 0 12px 40px hsl(267 80% 75% / 0.3);
+    --shadow-glow: 0 0 32px hsl(330 85% 75% / 0.4);
+    --shadow-magical: 0 8px 32px hsl(172 80% 45% / 0.3);
+    
+    --sidebar-background: 220 25% 12%;
+    --sidebar-foreground: 204 15% 88%;
+    --sidebar-primary: 14 90% 58%;
+    --sidebar-primary-foreground: 220 30% 8%;
+    --sidebar-accent: 220 20% 16%;
+    --sidebar-accent-foreground: 204 15% 88%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 14 90% 58%;
   }
 }
 
@@ -161,25 +165,30 @@ All colors MUST be HSL.
     min-height: 100vh;
   }
   
-  /* Enhanced component styles */
+  /* Magical component styles */
   .card {
-    @apply shadow-md hover:shadow-lg transition-all duration-300;
+    @apply shadow-md hover:shadow-magical transition-all duration-500;
     background: hsl(var(--card));
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--border) / 0.8);
   }
   
   .button-primary {
     background: var(--gradient-primary);
-    @apply shadow-md hover:shadow-glow transition-all duration-300;
+    @apply shadow-md hover:shadow-glow transition-all duration-500 hover:scale-105;
+    border: none;
   }
   
   .button-secondary {
     background: var(--gradient-secondary);
-    @apply shadow-md hover:shadow-lg transition-all duration-300;
+    @apply shadow-md hover:shadow-magical transition-all duration-500 hover:scale-105;
+    border: none;
   }
   
   .button-accent {
     background: var(--gradient-accent);
-    @apply shadow-md hover:shadow-lg transition-all duration-300;
+    @apply shadow-md hover:shadow-lg transition-all duration-500 hover:scale-105;
+    border: none;
   }
 }
 
