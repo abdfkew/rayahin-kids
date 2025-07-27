@@ -130,6 +130,12 @@ const AgeGroup3to5 = () => {
       description: 'كرتون معاذ والأصدقاء.',
       link: 'https://youtube.com/playlist?list=PL2Otts-WVUlw8-6amHwpBC3-cl1GbKWBU&si=dMQ7gwkcF_pxHnw-',
       type: 'كرتون'
+    },
+    {
+      name: 'برنامج أسماء الله الحسنى',
+      description: 'سلسلة تبسط معاني أسماء الله الحسنى بأسلوب إيماني ورائع للصغار.',
+      link: 'https://youtube.com/playlist?list=PLcitu3ZrbYgRXYg5_q5LTJHFeinSnXZc6&si=z3lNaBHLmRR-F1s-',
+      type: 'برنامج'
     }
   ];
 

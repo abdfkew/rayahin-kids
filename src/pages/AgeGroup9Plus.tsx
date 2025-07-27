@@ -324,6 +324,12 @@ const AgeGroup9Plus = () => {
       link: 'https://youtu.be/Ethb0ADv-T8?feature=shared',
       type: 'كرتون'
     },
+    {
+      name: 'برنامج أسماء الله الحسنى',
+      description: 'سلسلة تبسط معاني أسماء الله الحسنى بأسلوب إيماني ورائع للصغار.',
+      link: 'https://youtube.com/playlist?list=PLcitu3ZrbYgRXYg5_q5LTJHFeinSnXZc6&si=z3lNaBHLmRR-F1s-',
+      type: 'برنامج'
+    },
     // All the segments, programs and songs from the 6+ age groups apply here too
     {
       name: 'فاصل فاكهة أو خضار وفائدة',
