@@ -25,7 +25,6 @@ const Index = () => {
           await navigator.share({
             title: 'مبادرة رياحين - للمحتوى الآمن للطفل',
             text: '🍃اكتشفوا عالم رياحين،\n🚪بوابتكم لمحتوى طفولي آمن،\nمصمم بعناية ليجمع بين المتعة والفائدة،\nخالٍ من الموسيقى،\nومناسب لفلذات أكبادكم 🏡🌳\n[موقع مبادرة رياحين] 🔗\nhttps://rayahin-kids.lovable.app/',
-            url: url,
           });
         } catch (shareError) {
           // User canceled the share, that's fine
