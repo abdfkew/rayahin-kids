@@ -10,14 +10,14 @@ All colors MUST be HSL.
   :root {
     /* Rayahin Bold Natural Design - Light Mode */
     --background: 80 40% 97%;
-    --foreground: 160 60% 15%;
+    --foreground: 160 80% 12%;
 
     /* Rich cream cards with natural elegance */
     --card: 45 50% 96%;
-    --card-foreground: 160 60% 15%;
+    --card-foreground: 160 85% 10%;
 
     --popover: 45 50% 96%;
-    --popover-foreground: 160 60% 15%;
+    --popover-foreground: 160 85% 10%;
 
     /* Bold Forest Primary - vibrant and confident */
     --primary: 160 70% 25%;
@@ -29,11 +29,11 @@ All colors MUST be HSL.
 
     /* Golden Warmth Accent - rich and inviting */
     --accent: 35 80% 65%;
-    --accent-foreground: 160 60% 15%;
+    --accent-foreground: 160 90% 8%;
 
     /* Soft Natural backgrounds with character */
     --muted: 80 30% 90%;
-    --muted-foreground: 160 40% 35%;
+    --muted-foreground: 160 70% 25%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -72,11 +72,11 @@ All colors MUST be HSL.
     --shadow-magical: 0 12px 40px hsl(160 70% 25% / 0.3);
 
     --sidebar-background: 80 40% 97%;
-    --sidebar-foreground: 160 60% 15%;
+    --sidebar-foreground: 160 85% 10%;
     --sidebar-primary: 160 70% 25%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 80 30% 90%;
-    --sidebar-accent-foreground: 160 60% 15%;
+    --sidebar-accent-foreground: 160 85% 10%;
     --sidebar-border: 80 40% 80%;
     --sidebar-ring: 160 70% 25%;
   }
