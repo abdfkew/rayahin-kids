@@ -295,12 +295,6 @@ const AgeGroup9Plus = () => {
       type: 'كرتون'
     },
     {
-      name: 'كرتون هايدي',
-      description: 'كرتون هايدي.',
-      link: 'https://youtube.com/playlist?list=PL2cnYLw6c5JKupDGH6T8dKWPNLnZcqnFl&feature=shared',
-      type: 'كرتون'
-    },
-    {
       name: 'كرتون قصص من التاريخ',
       description: 'كرتون قصص من التاريخ.',
       link: 'https://youtube.com/playlist?list=PLB7rtFFiP_CzasGOU1L2-KTNoWmafFAGy&si=cghSrkQi_QnTrDTd',
