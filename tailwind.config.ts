@@ -77,10 +77,12 @@ export default {
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
-				md: 'calc(var(--radius) - 3px)',
-				sm: 'calc(var(--radius) - 6px)',
-				xl: 'calc(var(--radius) + 0.5rem)',
-				'2xl': 'calc(var(--radius) + 1rem)'
+				md: 'calc(var(--radius) - 4px)',
+				sm: 'calc(var(--radius) - 8px)',
+				xl: 'calc(var(--radius) + 0.75rem)',
+				'2xl': 'calc(var(--radius) + 1.5rem)',
+				'3xl': 'calc(var(--radius) + 2.5rem)',
+				'full': '9999px'
 			},
 			keyframes: {
 				'accordion-down': {
