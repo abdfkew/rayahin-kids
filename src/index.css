@@ -8,73 +8,73 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Rayahin Spectacular Design - Ultra Modern Light Mode */
-    --background: 220 50% 98%;
-    --foreground: 230 15% 15%;
+    /* Rayahin Nature Design - Powerful Green Theme */
+    --background: 120 40% 96%;
+    --foreground: 150 40% 12%;
 
-    /* Crystal Glass Cards with Premium Feel */
-    --card: 0 0% 100%;
-    --card-foreground: 230 15% 15%;
+    /* Natural Glass Cards with Organic Feel */
+    --card: 120 30% 98%;
+    --card-foreground: 150 40% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 230 15% 15%;
+    --popover: 120 30% 98%;
+    --popover-foreground: 150 40% 15%;
 
-    /* Electric Emerald Primary - Bold & Vibrant */
-    --primary: 150 85% 45%;
+    /* Forest Green Primary - Bold & Natural */
+    --primary: 140 80% 35%;
     --primary-foreground: 0 0% 100%;
 
-    /* Cosmic Purple Secondary - Mystical & Rich */
-    --secondary: 270 80% 55%;
+    /* Deep Forest Secondary - Rich & Earthy */
+    --secondary: 160 70% 25%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Golden Sunset Accent - Warm & Luxurious */
-    --accent: 35 95% 60%;
-    --accent-foreground: 230 15% 15%;
+    /* Sage Green Accent - Sophisticated & Natural */
+    --accent: 100 50% 45%;
+    --accent-foreground: 0 0% 100%;
 
-    /* Soft Cloud backgrounds with depth */
-    --muted: 220 30% 95%;
-    --muted-foreground: 230 15% 40%;
+    /* Natural backgrounds with organic depth */
+    --muted: 120 25% 92%;
+    --muted-foreground: 150 30% 35%;
 
     --destructive: 0 90% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Premium Glass borders */
-    --border: 220 40% 90%;
-    --input: 220 40% 95%;
-    --ring: 150 85% 45%;
+    /* Organic borders */
+    --border: 120 20% 85%;
+    --input: 120 25% 90%;
+    --ring: 140 80% 35%;
 
     --radius: 1.5rem;
     
-    /* Rayahin Spectacular Palette - Ultra Vibrant */
-    --rayahen-orange: 25 100% 60%;      /* Electric Orange */
-    --rayahen-green: 150 85% 45%;       /* Electric Emerald */
-    --rayahen-blue: 210 100% 55%;       /* Electric Blue */
-    --rayahen-purple: 270 80% 55%;      /* Cosmic Purple */
-    --rayahen-yellow: 50 100% 65%;      /* Golden Lightning */
-    --rayahen-pink: 330 85% 65%;        /* Electric Pink */
-    --rayahen-light-green: 150 60% 85%; /* Mint Glow */
-    --rayahen-light-orange: 35 80% 88%; /* Peach Glow */
-    --rayahen-light-blue: 210 60% 88%;  /* Sky Glow */
-    --rayahen-light-purple: 270 40% 90%; /* Lavender Glow */
+    /* Rayahin Nature Palette - Powerful Green Spectrum */
+    --rayahen-green: 140 80% 35%;       /* Forest Primary */
+    --rayahen-dark-green: 160 70% 25%;  /* Deep Forest */
+    --rayahen-sage: 100 50% 45%;        /* Sage Green */
+    --rayahen-mint: 150 60% 55%;        /* Fresh Mint */
+    --rayahen-olive: 80 40% 40%;        /* Rich Olive */
+    --rayahen-emerald: 150 90% 40%;     /* Bright Emerald */
+    --rayahen-light-green: 120 40% 75%; /* Soft Green */
+    --rayahen-moss: 90 50% 30%;         /* Deep Moss */
+    --rayahen-lime: 80 80% 60%;         /* Vibrant Lime */
+    --rayahen-pine: 170 60% 20%;        /* Pine Green */
     
-    /* Spectacular Dynamic Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(150 85% 45%) 0%, hsl(180 90% 50%) 35%, hsl(210 100% 55%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(270 80% 55%) 0%, hsl(300 85% 60%) 35%, hsl(330 85% 65%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(35 95% 60%) 0%, hsl(50 100% 65%) 35%, hsl(25 100% 60%) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(220 50% 98%) 0%, hsl(210 40% 96%) 30%, hsl(200 50% 94%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(150 85% 45%) 0%, hsl(180 90% 50%) 25%, hsl(210 100% 55%) 50%, hsl(270 80% 55%) 75%, hsl(330 85% 65%) 100%);
-    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.5) 100%);
-    --gradient-rainbow: linear-gradient(90deg, hsl(150 85% 45%) 0%, hsl(180 90% 50%) 16.66%, hsl(210 100% 55%) 33.33%, hsl(270 80% 55%) 50%, hsl(300 85% 60%) 66.66%, hsl(330 85% 65%) 83.33%, hsl(35 95% 60%) 100%);
+    /* Powerful Natural Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(140 80% 35%) 0%, hsl(150 90% 40%) 35%, hsl(160 70% 25%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(160 70% 25%) 0%, hsl(170 60% 20%) 35%, hsl(150 60% 30%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(100 50% 45%) 0%, hsl(120 60% 50%) 35%, hsl(80 40% 40%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(120 40% 96%) 0%, hsl(130 35% 94%) 30%, hsl(110 45% 92%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(140 80% 35%) 0%, hsl(150 90% 40%) 20%, hsl(160 70% 25%) 40%, hsl(100 50% 45%) 60%, hsl(120 60% 50%) 80%, hsl(80 80% 60%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,255,240,0.8) 50%, rgba(230,250,230,0.7) 100%);
+    --gradient-forest: linear-gradient(90deg, hsl(140 80% 35%) 0%, hsl(150 90% 40%) 16.66%, hsl(160 70% 25%) 33.33%, hsl(100 50% 45%) 50%, hsl(120 60% 50%) 66.66%, hsl(80 40% 40%) 83.33%, hsl(150 60% 55%) 100%);
     
-    /* Ultra Premium Shadow System */
-    --shadow-sm: 0 2px 20px hsl(150 85% 45% / 0.15);
-    --shadow-md: 0 8px 40px hsl(150 85% 45% / 0.25);
-    --shadow-lg: 0 20px 60px hsl(270 80% 55% / 0.3);
-    --shadow-glow: 0 0 60px hsl(35 95% 60% / 0.6);
-    --shadow-magical: 0 15px 50px hsl(150 85% 45% / 0.4);
-    --shadow-rainbow: 0 10px 40px hsl(180 90% 50% / 0.3);
-    --shadow-glass: 0 8px 32px rgba(0,0,0,0.1);
-    --shadow-floating: 0 25px 80px hsl(270 80% 55% / 0.35);
+    /* Natural Shadow System */
+    --shadow-sm: 0 2px 20px hsl(140 80% 35% / 0.15);
+    --shadow-md: 0 8px 40px hsl(140 80% 35% / 0.25);
+    --shadow-lg: 0 20px 60px hsl(160 70% 25% / 0.3);
+    --shadow-glow: 0 0 60px hsl(100 50% 45% / 0.6);
+    --shadow-magical: 0 15px 50px hsl(140 80% 35% / 0.4);
+    --shadow-forest: 0 10px 40px hsl(150 90% 40% / 0.3);
+    --shadow-glass: 0 8px 32px rgba(60,120,60,0.15);
+    --shadow-floating: 0 25px 80px hsl(160 70% 25% / 0.35);
 
     --sidebar-background: 80 40% 97%;
     --sidebar-foreground: 160 85% 10%;
@@ -87,71 +87,71 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Rayahin Ultra Dark Mode - Cyber Night */
-    --background: 230 35% 8%;
+    /* Rayahin Nature Dark Mode - Deep Forest Night */
+    --background: 150 40% 8%;
     --foreground: 0 0% 95%;
 
-    /* Premium Dark Glass Cards */
-    --card: 230 25% 12%;
+    /* Dark Forest Glass Cards */
+    --card: 150 35% 12%;
     --card-foreground: 0 0% 95%;
 
-    --popover: 230 25% 12%;
+    --popover: 150 35% 12%;
     --popover-foreground: 0 0% 95%;
 
-    /* Neon Emerald Primary */
-    --primary: 150 100% 60%;
-    --primary-foreground: 230 35% 8%;
+    /* Glowing Forest Primary */
+    --primary: 140 100% 65%;
+    --primary-foreground: 150 40% 8%;
 
-    /* Electric Purple Secondary */
-    --secondary: 270 100% 70%;
-    --secondary-foreground: 230 35% 8%;
+    /* Deep Pine Secondary */
+    --secondary: 160 90% 35%;
+    --secondary-foreground: 0 0% 100%;
 
-    /* Golden Cyber accent */
-    --accent: 50 100% 70%;
-    --accent-foreground: 230 35% 8%;
+    /* Bright Sage accent */
+    --accent: 100 80% 60%;
+    --accent-foreground: 150 40% 8%;
 
-    /* Dark Cyber backgrounds */
-    --muted: 230 20% 15%;
+    /* Dark Forest backgrounds */
+    --muted: 150 30% 15%;
     --muted-foreground: 0 0% 70%;
 
     --destructive: 0 100% 65%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Cyber borders */
-    --border: 230 20% 22%;
-    --input: 230 20% 18%;
-    --ring: 150 100% 60%;
+    /* Forest borders */
+    --border: 150 25% 22%;
+    --input: 150 30% 18%;
+    --ring: 140 100% 65%;
     
-    /* Cyber Dark Palette - Ultra Futuristic */
-    --rayahen-orange: 25 100% 70%;      /* Cyber Orange */
-    --rayahen-green: 150 100% 60%;      /* Neon Emerald */
-    --rayahen-blue: 210 100% 70%;       /* Electric Blue */
-    --rayahen-purple: 270 100% 70%;     /* Cyber Purple */
-    --rayahen-yellow: 50 100% 70%;      /* Golden Cyber */
-    --rayahen-pink: 330 100% 70%;       /* Electric Pink */
-    --rayahen-light-green: 150 50% 35%; /* Dark Emerald */
-    --rayahen-light-orange: 25 50% 30%; /* Dark Orange */
-    --rayahen-light-blue: 210 50% 30%;  /* Dark Blue */
-    --rayahen-light-purple: 270 50% 30%; /* Dark Purple */
+    /* Dark Forest Palette - Natural Night */
+    --rayahen-green: 140 100% 65%;      /* Glowing Forest */
+    --rayahen-dark-green: 160 90% 35%;  /* Deep Pine */
+    --rayahen-sage: 100 80% 60%;        /* Bright Sage */
+    --rayahen-mint: 150 80% 70%;        /* Glowing Mint */
+    --rayahen-olive: 80 70% 55%;        /* Bright Olive */
+    --rayahen-emerald: 150 100% 60%;    /* Neon Emerald */
+    --rayahen-light-green: 120 60% 40%; /* Dark Soft Green */
+    --rayahen-moss: 90 80% 45%;         /* Bright Moss */
+    --rayahen-lime: 80 100% 70%;        /* Electric Lime */
+    --rayahen-pine: 170 80% 30%;        /* Glowing Pine */
     
-    /* Ultra Cyber Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(150 100% 60%) 0%, hsl(180 100% 65%) 35%, hsl(210 100% 70%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(270 100% 70%) 0%, hsl(300 100% 75%) 35%, hsl(330 100% 70%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(50 100% 70%) 0%, hsl(35 100% 65%) 35%, hsl(25 100% 70%) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(230 35% 8%) 0%, hsl(230 25% 12%) 50%, hsl(230 20% 15%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(150 100% 60%) 0%, hsl(180 100% 65%) 20%, hsl(210 100% 70%) 40%, hsl(270 100% 70%) 60%, hsl(300 100% 75%) 80%, hsl(330 100% 70%) 100%);
-    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 100%);
-    --gradient-rainbow: linear-gradient(90deg, hsl(150 100% 60%) 0%, hsl(180 100% 65%) 16.66%, hsl(210 100% 70%) 33.33%, hsl(270 100% 70%) 50%, hsl(300 100% 75%) 66.66%, hsl(330 100% 70%) 83.33%, hsl(50 100% 70%) 100%);
+    /* Glowing Forest Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(140 100% 65%) 0%, hsl(150 100% 60%) 35%, hsl(160 90% 35%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(160 90% 35%) 0%, hsl(170 80% 30%) 35%, hsl(150 80% 40%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(100 80% 60%) 0%, hsl(120 80% 65%) 35%, hsl(80 70% 55%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(150 40% 8%) 0%, hsl(150 35% 12%) 50%, hsl(150 30% 15%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(140 100% 65%) 0%, hsl(150 100% 60%) 20%, hsl(160 90% 35%) 40%, hsl(100 80% 60%) 60%, hsl(120 80% 65%) 80%, hsl(80 100% 70%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(240,255,240,0.1) 50%, rgba(230,250,230,0.05) 100%);
+    --gradient-forest: linear-gradient(90deg, hsl(140 100% 65%) 0%, hsl(150 100% 60%) 16.66%, hsl(160 90% 35%) 33.33%, hsl(100 80% 60%) 50%, hsl(120 80% 65%) 66.66%, hsl(80 70% 55%) 83.33%, hsl(150 80% 70%) 100%);
     
-    /* Cyber Glow Shadows */
+    /* Forest Glow Shadows */
     --shadow-sm: 0 4px 20px hsl(0 0% 0% / 0.8);
-    --shadow-md: 0 8px 40px hsl(150 100% 60% / 0.5);
-    --shadow-lg: 0 20px 60px hsl(270 100% 70% / 0.4);
-    --shadow-glow: 0 0 60px hsl(50 100% 70% / 0.7);
-    --shadow-magical: 0 15px 50px hsl(150 100% 60% / 0.5);
-    --shadow-rainbow: 0 10px 40px hsl(180 100% 65% / 0.4);
+    --shadow-md: 0 8px 40px hsl(140 100% 65% / 0.5);
+    --shadow-lg: 0 20px 60px hsl(160 90% 35% / 0.4);
+    --shadow-glow: 0 0 60px hsl(100 80% 60% / 0.7);
+    --shadow-magical: 0 15px 50px hsl(140 100% 65% / 0.5);
+    --shadow-forest: 0 10px 40px hsl(150 100% 60% / 0.4);
     --shadow-glass: 0 8px 32px rgba(0,0,0,0.5);
-    --shadow-floating: 0 25px 80px hsl(270 100% 70% / 0.4);
+    --shadow-floating: 0 25px 80px hsl(160 90% 35% / 0.4);
     
     --sidebar-background: 160 30% 12%;
     --sidebar-foreground: 80 40% 90%;
@@ -238,7 +238,7 @@ All colors MUST be HSL.
 
 @layer utilities {
   .gradient-text {
-    background: var(--gradient-rainbow);
+    background: var(--gradient-forest);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -320,16 +320,16 @@ All colors MUST be HSL.
     left: 0;
     right: 0;
     bottom: 0;
-    background: var(--gradient-rainbow);
+    background: var(--gradient-forest);
     opacity: 0.1;
     animation: shimmer 3s linear infinite;
   }
   
-  .cyber-border {
+  .nature-border {
     border: 2px solid transparent;
     background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
-                var(--gradient-rainbow) border-box;
-    box-shadow: var(--shadow-rainbow);
+                var(--gradient-forest) border-box;
+    box-shadow: var(--shadow-forest);
   }
   
   .neon-glow {

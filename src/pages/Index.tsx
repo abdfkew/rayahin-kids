@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
+import { LeafShapeLeft, LeafShapeRight, FloatingLeaves, OrganicPattern } from '@/components/NaturalShapes';
 
 const Index = () => {
   const { toast } = useToast();
@@ -40,7 +41,12 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange via-background to-rayahen-light-green">
+    <div className="min-h-screen hero-gradient relative overflow-hidden">
+      <LeafShapeLeft />
+      <LeafShapeRight />
+      <FloatingLeaves />
+      <OrganicPattern />
+      <div className="relative z-10">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
@@ -347,6 +353,7 @@ const Index = () => {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 };
