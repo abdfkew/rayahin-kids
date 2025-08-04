@@ -40,7 +40,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange via-background to-rayahen-light-green">
+    <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
@@ -87,29 +87,29 @@ const Index = () => {
           </div>
 
           {/* Statistics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-            <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-orange mb-2">150+</div>
-                <div className="text-sm text-muted-foreground">عمل متنوع</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+            <Card className="bg-rayahen-light-orange border-rayahen-orange border-2">
+              <CardContent className="p-8 text-center">
+                <div className="text-5xl font-bold text-rayahen-orange mb-3">150+</div>
+                <div className="text-lg font-semibold text-foreground">عمل متنوع</div>
               </CardContent>
             </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
-                <div className="text-sm text-muted-foreground">فئات عمرية</div>
+            <Card className="bg-rayahen-light-green border-rayahen-green border-2">
+              <CardContent className="p-8 text-center">
+                <div className="text-5xl font-bold text-rayahen-green mb-3">3</div>
+                <div className="text-lg font-semibold text-foreground">فئات عمرية</div>
               </CardContent>
             </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-blue to-white shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
-                <div className="text-sm text-muted-foreground">محتوى آمن</div>
+            <Card className="bg-rayahen-light-blue border-rayahen-blue border-2">
+              <CardContent className="p-8 text-center">
+                <div className="text-5xl font-bold text-rayahen-blue mb-3">100%</div>
+                <div className="text-lg font-semibold text-foreground">محتوى آمن</div>
               </CardContent>
             </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-orange mb-2">200+</div>
-                <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
+            <Card className="bg-rayahen-light-purple border-rayahen-purple border-2">
+              <CardContent className="p-8 text-center">
+                <div className="text-5xl font-bold text-rayahen-purple mb-3">200+</div>
+                <div className="text-lg font-semibold text-foreground">أناشيد متنوعة</div>
               </CardContent>
             </Card>
           </div>
@@ -117,9 +117,9 @@ const Index = () => {
       </section>
 
       {/* Current State of Children's Content */}
-      <section className="py-16 bg-white">
+      <section className="py-20 bg-rayahen-light-blue">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-rayahen-orange">
+          <h2 className="text-4xl font-bold text-center mb-16 text-rayahen-blue">
             واقع محتوى الطفل حالياً
           </h2>
           
@@ -163,12 +163,12 @@ const Index = () => {
       </section>
 
       {/* Solution Section */}
-      <section className="py-16 bg-gradient-to-r from-rayahen-light-green to-rayahen-light-blue">
+      <section className="py-20 bg-rayahen-light-green">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6 text-rayahen-orange">
+          <h2 className="text-4xl font-bold mb-8 text-rayahen-green">
             الحل: مبادرة رياحين
           </h2>
-          <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
+          <p className="text-2xl text-foreground max-w-5xl mx-auto leading-relaxed font-medium">
             نقدم محتوى مختار بعناية من أعمال هادفة نسعى فيها إلى غرس القيم الإسلامية والتربوية، 
             ونجمع فيها بين التسلية والفائدة في موقع آمن للأطفال.
           </p>
@@ -176,7 +176,7 @@ const Index = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 bg-white">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="text-center hover:shadow-lg transition-shadow">
@@ -233,12 +233,12 @@ const Index = () => {
       </section>
 
       {/* Age Groups Section */}
-      <section className="py-16 bg-gradient-to-b from-rayahen-light-orange to-rayahen-light-green">
+      <section className="py-20 bg-rayahen-light-orange">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-6 text-rayahen-orange">
+          <h2 className="text-4xl font-bold text-center mb-8 text-rayahen-orange">
             الفئات العمرية
           </h2>
-          <p className="text-xl text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
+          <p className="text-2xl text-center text-foreground mb-16 max-w-4xl mx-auto font-medium">
             اختر الفئة العمرية المناسبة لطفلك للحصول على محتوى مخصص وآمن
           </p>
 
