@@ -164,7 +164,7 @@ const AgeGroup3to5 = () => {
   const stats = getStats();
 
   return (
-    <div className="min-h-screen bg-rayahen-light-orange">
+    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange to-background">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -175,8 +175,8 @@ const AgeGroup3to5 = () => {
               </Button>
             </Link>
             <div>
-              <h1 className="text-4xl font-bold text-rayahen-orange">الفئة العمرية 3-5 سنوات</h1>
-              <p className="text-xl font-medium text-foreground">محتوى تعليمي وترفيهي مناسب للأطفال الصغار</p>
+              <h1 className="text-3xl font-bold text-rayahen-orange">الفئة العمرية 3-5 سنوات</h1>
+              <p className="text-muted-foreground">محتوى تعليمي وترفيهي مناسب للأطفال الصغار</p>
             </div>
           </div>
         </div>
@@ -232,7 +232,7 @@ const AgeGroup3to5 = () => {
         </div>
 
         {/* Statistics */}
-        <Card className="bg-rayahen-light-blue border-rayahen-blue border-2">
+        <Card className="bg-gradient-to-r from-rayahen-light-orange to-rayahen-light-blue">
           <CardHeader>
             <CardTitle className="text-center">إحصائيات المحتوى</CardTitle>
           </CardHeader>

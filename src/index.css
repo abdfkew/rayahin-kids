@@ -160,32 +160,35 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply text-foreground bg-background;
+    @apply text-foreground;
+    background: var(--gradient-warm);
     min-height: 100vh;
-    font-size: 16px;
   }
   
-  /* Clean component styles */
+  /* Magical component styles */
   .card {
-    @apply shadow-sm hover:shadow-md transition-all duration-300;
+    @apply shadow-md hover:shadow-magical transition-all duration-500;
     background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--border) / 0.8);
   }
   
-  h1 {
-    @apply text-3xl font-bold;
+  .button-primary {
+    background: var(--gradient-primary);
+    @apply shadow-md hover:shadow-glow transition-all duration-500 hover:scale-105;
+    border: none;
   }
   
-  h2 {
-    @apply text-2xl font-bold;
+  .button-secondary {
+    background: var(--gradient-secondary);
+    @apply shadow-md hover:shadow-magical transition-all duration-500 hover:scale-105;
+    border: none;
   }
   
-  h3 {
-    @apply text-xl font-semibold;
-  }
-  
-  p {
-    @apply text-base leading-relaxed;
+  .button-accent {
+    background: var(--gradient-accent);
+    @apply shadow-md hover:shadow-lg transition-all duration-500 hover:scale-105;
+    border: none;
   }
 }
 
