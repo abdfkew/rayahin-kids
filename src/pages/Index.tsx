@@ -40,19 +40,19 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange via-background to-rayahen-light-green">
       {/* Header */}
-      <header className="bg-card shadow-lg border-b-2 border-primary/20">
-        <div className="container mx-auto px-6 py-6">
-          <div className="flex items-center gap-4">
+      <header className="bg-white shadow-sm border-b">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center gap-3">
             <img 
               src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png" 
               alt="شعار مبادرة رياحين" 
-              className="h-16 w-16 rounded-xl"
+              className="h-12 w-12 rounded-lg"
             />
             <div>
-              <h1 className="text-3xl font-bold text-primary">مبادرة رياحين</h1>
-              <p className="text-lg text-muted-foreground font-medium">للمحتوى الآمن للأطفال</p>
+              <h1 className="text-xl font-bold text-rayahen-orange">مبادرة رياحين</h1>
+              <p className="text-sm text-muted-foreground">للمحتوى الآمن للأطفال</p>
             </div>
           </div>
         </div>
@@ -61,55 +61,55 @@ const Index = () => {
       {/* Hero Section */}
       <section className="py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-5xl font-bold text-primary mb-8">
+          <h2 className="text-4xl font-bold text-rayahen-orange mb-6">
             أهلاً بكم في مبادرة رياحين
           </h2>
-          <p className="text-2xl text-foreground mb-10 max-w-4xl mx-auto leading-relaxed font-medium">
+          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
             المبادرة الأولى من نوعها للمحتوى الآمن للطفل حسب شرائح عمرية. 
             معنا يحصل طفلك على محتوى متنوع وهادف ومسلي من الكرتون الإسلامي 
             والبرامج والفواصل والأناشيد التي تناسب عمره.
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-12">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground h-14 px-8 text-xl font-semibold">
-              <a href="https://t.me/A1OAB" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
-                <ExternalLink className="h-6 w-6" />
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
+              <a href="https://t.me/A1OAB" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <ExternalLink className="h-5 w-5" />
                 حساب رياحين
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground h-14 px-8 text-xl font-semibold">
-              <Link to="/youtube-instructions" className="flex items-center gap-3">
-                <Youtube className="h-6 w-6" />
+            <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
+              <Link to="/youtube-instructions" className="flex items-center gap-2">
+                <Youtube className="h-5 w-5" />
                 طريقة مشاهدة الأعمال دون إعلانات يوتيوب
               </Link>
             </Button>
           </div>
 
           {/* Statistics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
-            <Card className="bg-card shadow-xl border-2 border-primary/20">
-              <CardContent className="p-8 text-center">
-                <div className="text-5xl font-bold text-primary mb-4">150+</div>
-                <div className="text-lg text-foreground font-semibold">عمل متنوع</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-orange mb-2">150+</div>
+                <div className="text-sm text-muted-foreground">عمل متنوع</div>
               </CardContent>
             </Card>
-            <Card className="bg-card shadow-xl border-2 border-secondary/20">
-              <CardContent className="p-8 text-center">
-                <div className="text-5xl font-bold text-secondary mb-4">3</div>
-                <div className="text-lg text-foreground font-semibold">فئات عمرية</div>
+            <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
+                <div className="text-sm text-muted-foreground">فئات عمرية</div>
               </CardContent>
             </Card>
-            <Card className="bg-card shadow-xl border-2 border-accent/20">
-              <CardContent className="p-8 text-center">
-                <div className="text-5xl font-bold text-accent mb-4">100%</div>
-                <div className="text-lg text-foreground font-semibold">محتوى آمن</div>
+            <Card className="bg-gradient-to-br from-rayahen-light-blue to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
+                <div className="text-sm text-muted-foreground">محتوى آمن</div>
               </CardContent>
             </Card>
-            <Card className="bg-card shadow-xl border-2 border-primary/20">
-              <CardContent className="p-8 text-center">
-                <div className="text-5xl font-bold text-primary mb-4">200+</div>
-                <div className="text-lg text-foreground font-semibold">أناشيد متنوعة</div>
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-orange mb-2">200+</div>
+                <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
               </CardContent>
             </Card>
           </div>
@@ -117,41 +117,41 @@ const Index = () => {
       </section>
 
       {/* Current State of Children's Content */}
-      <section className="py-20 bg-card">
-        <div className="container mx-auto px-6">
-          <h2 className="text-4xl font-bold text-center mb-16 text-primary">
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-rayahen-orange">
             واقع محتوى الطفل حالياً
           </h2>
           
-          <div className="grid md:grid-cols-2 gap-10">
-            <Card className="border-l-8 border-l-primary shadow-lg">
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="border-l-4 border-l-rayahen-orange">
               <CardHeader>
-                <CardTitle className="text-2xl text-primary font-bold">القنوات الفضائية</CardTitle>
+                <CardTitle className="text-xl text-rayahen-orange">القنوات الفضائية</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-3 h-3 bg-primary rounded-full mt-3"></div>
-                  <p className="text-foreground text-lg">كلفة عالية لإنتاج المحتوى النظيف</p>
+              <CardContent className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">كلفة عالية لإنتاج المحتوى النظيف</p>
                 </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-3 h-3 bg-primary rounded-full mt-3"></div>
-                  <p className="text-foreground text-lg">هيمنة المحتوى غير المناسب</p>
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">هيمنة المحتوى غير المناسب</p>
                 </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-3 h-3 bg-primary rounded-full mt-3"></div>
-                  <p className="text-foreground text-lg">قلة البدائل الآمنة</p>
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">قلة البدائل الآمنة</p>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="border-l-8 border-l-secondary shadow-lg">
+            <Card className="border-l-4 border-l-rayahen-blue">
               <CardHeader>
-                <CardTitle className="text-2xl text-secondary font-bold">وسائل التواصل</CardTitle>
+                <CardTitle className="text-xl text-rayahen-blue">وسائل التواصل</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="flex items-start gap-4">
-                  <div className="w-3 h-3 bg-secondary rounded-full mt-3"></div>
-                  <p className="text-foreground text-lg">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rayahen-blue rounded-full mt-2"></div>
+                  <p className="text-muted-foreground">
                     قلة الأعمال الهادفة النظيفة ويصعب عليها الوصول للناس 
                     بسبب خوارزميات وسائل التواصل
                   </p>
@@ -163,12 +163,12 @@ const Index = () => {
       </section>
 
       {/* Solution Section */}
-      <section className="py-20 bg-muted">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-8 text-primary">
+      <section className="py-16 bg-gradient-to-r from-rayahen-light-green to-rayahen-light-blue">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-6 text-rayahen-orange">
             الحل: مبادرة رياحين
           </h2>
-          <p className="text-2xl text-foreground max-w-5xl mx-auto leading-relaxed font-medium">
+          <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
             نقدم محتوى مختار بعناية من أعمال هادفة نسعى فيها إلى غرس القيم الإسلامية والتربوية، 
             ونجمع فيها بين التسلية والفائدة في موقع آمن للأطفال.
           </p>
