@@ -61,25 +61,25 @@ const Index = () => {
       {/* Hero Section */}
       <section className="py-16">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-rayahen-orange mb-6">
+          <h2 className="text-5xl font-bold text-rayahen-orange mb-8 text-center">
             أهلاً بكم في مبادرة رياحين
           </h2>
-          <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-2xl text-center text-foreground mb-12 max-w-4xl mx-auto leading-relaxed font-medium text-center">
             المبادرة الأولى من نوعها للمحتوى الآمن للطفل حسب شرائح عمرية. 
             معنا يحصل طفلك على محتوى متنوع وهادف ومسلي من الكرتون الإسلامي 
             والبرامج والفواصل والأناشيد التي تناسب عمره.
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
             <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
-              <a href="https://t.me/A1OAB" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+              <a href="https://t.me/A1OAB" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
                 <ExternalLink className="h-5 w-5" />
                 حساب رياحين
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
-              <Link to="/youtube-instructions" className="flex items-center gap-2">
+              <Link to="/youtube-instructions" className="flex items-center justify-center gap-2">
                 <Youtube className="h-5 w-5" />
                 طريقة مشاهدة الأعمال دون إعلانات يوتيوب
               </Link>
@@ -131,15 +131,15 @@ const Index = () => {
               <CardContent className="space-y-3">
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
-                  <p className="text-muted-foreground">كلفة عالية لإنتاج المحتوى النظيف</p>
+                  <p className="text-foreground font-medium text-center flex-1">كلفة عالية لإنتاج المحتوى النظيف</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
-                  <p className="text-muted-foreground">هيمنة المحتوى غير المناسب</p>
+                  <p className="text-foreground font-medium text-center flex-1">هيمنة المحتوى غير المناسب</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-rayahen-orange rounded-full mt-2"></div>
-                  <p className="text-muted-foreground">قلة البدائل الآمنة</p>
+                  <p className="text-foreground font-medium text-center flex-1">قلة البدائل الآمنة</p>
                 </div>
               </CardContent>
             </Card>
@@ -151,7 +151,7 @@ const Index = () => {
               <CardContent>
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 bg-rayahen-blue rounded-full mt-2"></div>
-                  <p className="text-muted-foreground">
+                  <p className="text-foreground font-medium text-center flex-1">
                     قلة الأعمال الهادفة النظيفة ويصعب عليها الوصول للناس 
                     بسبب خوارزميات وسائل التواصل
                   </p>
@@ -182,8 +182,8 @@ const Index = () => {
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
                 <Shield className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-xl font-bold mb-3 text-rayahen-blue text-center">محتوى آمن</h3>
+                <p className="text-foreground font-medium text-center">
                   خالٍ من الموسيقى والمحتوى غير المناسب، مراجع من جهات موثوقة
                 </p>
               </CardContent>
@@ -192,8 +192,8 @@ const Index = () => {
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
                 <Target className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-xl font-bold mb-3 text-rayahen-green text-center">هادف ومفيد</h3>
+                <p className="text-foreground font-medium text-center">
                   يجمع بين التسلية والفائدة التعليمية والتربوية
                 </p>
               </CardContent>
@@ -202,8 +202,8 @@ const Index = () => {
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
                 <Star className="h-12 w-12 text-rayahen-orange mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-rayahen-orange">جودة مرضية</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-xl font-bold mb-3 text-rayahen-orange text-center">جودة مرضية</h3>
+                <p className="text-foreground font-medium text-center">
                   أعمال جودتها بين الممتازة والمقبولة
                 </p>
               </CardContent>
@@ -212,8 +212,8 @@ const Index = () => {
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
                 <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-xl font-bold mb-3 text-rayahen-blue text-center">مقسم بالعمر</h3>
+                <p className="text-foreground font-medium text-center">
                   محتوى مناسب لكل فئة عمرية
                 </p>
               </CardContent>
@@ -222,8 +222,8 @@ const Index = () => {
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
                 <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-xl font-bold mb-3 text-rayahen-green text-center">متنوع</h3>
+                <p className="text-foreground font-medium text-center">
                   كرتون، أناشيد، فواصل، وبرامج تعليمية متنوعة
                 </p>
               </CardContent>
@@ -251,7 +251,7 @@ const Index = () => {
                 <CardTitle className="text-xl text-rayahen-orange">3-5 سنوات</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
+                <p className="text-foreground font-medium text-center">
                   محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                 </p>
                 <Button asChild className="w-full bg-rayahen-orange hover:bg-rayahen-orange/90">
@@ -268,7 +268,7 @@ const Index = () => {
                 <CardTitle className="text-xl text-rayahen-green">6-8 سنوات</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
+                <p className="text-foreground font-medium text-center">
                   محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                 </p>
                 <Button asChild className="w-full bg-rayahen-green hover:bg-rayahen-green/90">
@@ -285,7 +285,7 @@ const Index = () => {
                 <CardTitle className="text-xl text-rayahen-blue">9+ سنوات</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
+                <p className="text-foreground font-medium text-center">
                   محتوى مخصص للأطفال الأكبر سناً
                 </p>
                 <Button asChild className="w-full bg-rayahen-blue hover:bg-rayahen-blue/90">
