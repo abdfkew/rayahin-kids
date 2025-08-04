@@ -160,9 +160,10 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply text-foreground;
-    background: var(--gradient-warm);
+    @apply text-foreground text-lg;
+    background: hsl(var(--background));
     min-height: 100vh;
+    font-weight: 500;
   }
   
   /* Magical component styles */
@@ -174,21 +175,51 @@ All colors MUST be HSL.
   }
   
   .button-primary {
-    background: var(--gradient-primary);
-    @apply shadow-md hover:shadow-glow transition-all duration-500 hover:scale-105;
+    background: hsl(var(--primary));
+    @apply shadow-md hover:shadow-glow transition-all duration-300 hover:scale-105;
     border: none;
+    color: hsl(var(--primary-foreground));
+    font-weight: 600;
+    font-size: 1.125rem;
   }
   
   .button-secondary {
-    background: var(--gradient-secondary);
-    @apply shadow-md hover:shadow-magical transition-all duration-500 hover:scale-105;
+    background: hsl(var(--secondary));
+    @apply shadow-md hover:shadow-magical transition-all duration-300 hover:scale-105;
     border: none;
+    color: hsl(var(--secondary-foreground));
+    font-weight: 600;
+    font-size: 1.125rem;
   }
   
   .button-accent {
-    background: var(--gradient-accent);
-    @apply shadow-md hover:shadow-lg transition-all duration-500 hover:scale-105;
+    background: hsl(var(--accent));
+    @apply shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105;
     border: none;
+    color: hsl(var(--accent-foreground));
+    font-weight: 600;
+    font-size: 1.125rem;
+  }
+  
+  /* Typography improvements */
+  h1 { 
+    @apply text-2xl font-bold;
+    color: hsl(var(--foreground));
+  }
+  
+  h2 { 
+    @apply text-4xl font-bold;
+    color: hsl(var(--foreground));
+  }
+  
+  h3 { 
+    @apply text-xl font-semibold;
+    color: hsl(var(--foreground));
+  }
+  
+  p {
+    @apply text-lg leading-relaxed;
+    color: hsl(var(--muted-foreground));
   }
 }
 
