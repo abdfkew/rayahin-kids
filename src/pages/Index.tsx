@@ -87,21 +87,21 @@ const Index = () => {
           </div>
 
           {/* Statistics */}
-          <div className="flex flex-col gap-8 mt-12">
-            {/* First row - facing statistics */}
-            <div className="flex flex-col md:flex-row justify-between items-center gap-8 max-w-4xl mx-auto">
-              <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg transform md:-rotate-2 hover:rotate-0 transition-transform duration-300">
+          <div className="space-y-8 mt-12">
+            {/* Main facing statistics - same row */}
+            <div className="flex justify-center items-center gap-8 md:gap-16">
+              <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg">
                 <CardContent className="p-8 text-center">
                   <div className="text-4xl font-bold text-rayahen-orange mb-2">150+</div>
                   <div className="text-lg text-muted-foreground">عمل متنوع</div>
                 </CardContent>
               </Card>
               
-              <div className="hidden md:flex text-6xl text-rayahen-orange opacity-30">
-                ⇔
+              <div className="text-4xl text-rayahen-orange opacity-50">
+                ↔
               </div>
               
-              <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg transform md:rotate-2 hover:rotate-0 transition-transform duration-300">
+              <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
                 <CardContent className="p-8 text-center">
                   <div className="text-4xl font-bold text-rayahen-orange mb-2">200+</div>
                   <div className="text-lg text-muted-foreground">أناشيد متنوعة</div>
@@ -109,8 +109,8 @@ const Index = () => {
               </Card>
             </div>
             
-            {/* Second row - other statistics */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            {/* Other statistics */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-md mx-auto">
               <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg">
                 <CardContent className="p-6 text-center">
                   <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
