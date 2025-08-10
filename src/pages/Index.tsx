@@ -88,23 +88,24 @@ const Index = () => {
 
           {/* Statistics */}
           <div className="space-y-8 mt-12">
-            {/* Main facing statistics - same row */}
-            <div className="flex justify-center items-center gap-8 md:gap-16">
-              <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg">
-                <CardContent className="p-8 text-center">
-                  <div className="text-4xl font-bold text-rayahen-orange mb-2">150+</div>
-                  <div className="text-lg text-muted-foreground">عمل متنوع</div>
+            {/* Main facing statistics - enhanced design */}
+            <div className="flex justify-center items-center gap-4 md:gap-8">
+              <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-xl transform hover:scale-105 transition-all duration-300 border-rayahen-orange/20">
+                <CardContent className="p-6 md:p-8 text-center">
+                  <div className="text-3xl md:text-4xl font-bold text-rayahen-orange mb-2">150+</div>
+                  <div className="text-base md:text-lg text-muted-foreground font-medium">عمل متنوع</div>
                 </CardContent>
               </Card>
               
-              <div className="text-4xl text-rayahen-orange opacity-50">
-                ↔
+              <div className="flex flex-col items-center gap-2">
+                <div className="text-2xl md:text-3xl text-rayahen-orange animate-pulse">⟷</div>
+                <div className="text-xs text-rayahen-orange/60 font-medium">مقابل</div>
               </div>
               
-              <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
-                <CardContent className="p-8 text-center">
-                  <div className="text-4xl font-bold text-rayahen-orange mb-2">200+</div>
-                  <div className="text-lg text-muted-foreground">أناشيد متنوعة</div>
+              <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-xl transform hover:scale-105 transition-all duration-300 border-rayahen-green/20">
+                <CardContent className="p-6 md:p-8 text-center">
+                  <div className="text-3xl md:text-4xl font-bold text-rayahen-green mb-2">200+</div>
+                  <div className="text-base md:text-lg text-muted-foreground font-medium">أناشيد متنوعة</div>
                 </CardContent>
               </Card>
             </div>
