@@ -87,38 +87,31 @@ const Index = () => {
           </div>
 
           {/* Statistics */}
-          <div className="mt-16">
-            {/* Hero Statistics - Clean and Professional */}
-            <div className="text-center mb-8">
-              <h3 className="text-2xl font-bold text-rayahen-orange mb-2">أرقامنا</h3>
-              <p className="text-muted-foreground">إحصائيات مبادرة رياحين</p>
-            </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-4xl mx-auto">
-              {/* Works Statistics */}
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-rayahen-orange/10 text-center group hover:shadow-xl transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-bold text-rayahen-orange mb-2 group-hover:scale-110 transition-transform">150+</div>
-                <div className="text-sm font-medium text-muted-foreground">عمل متنوع</div>
-              </div>
-              
-              {/* Songs Statistics */}
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-rayahen-green/10 text-center group hover:shadow-xl transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-bold text-rayahen-green mb-2 group-hover:scale-110 transition-transform">200+</div>
-                <div className="text-sm font-medium text-muted-foreground">أناشيد متنوعة</div>
-              </div>
-              
-              {/* Age Groups */}
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-rayahen-blue/10 text-center group hover:shadow-xl transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-bold text-rayahen-blue mb-2 group-hover:scale-110 transition-transform">3</div>
-                <div className="text-sm font-medium text-muted-foreground">فئات عمرية</div>
-              </div>
-              
-              {/* Safe Content */}
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-rayahen-orange/10 text-center group hover:shadow-xl transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-bold text-rayahen-orange mb-2 group-hover:scale-110 transition-transform">100%</div>
-                <div className="text-sm font-medium text-muted-foreground">محتوى آمن</div>
-              </div>
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-orange mb-2">150+</div>
+                <div className="text-sm text-muted-foreground">عمل متنوع</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
+                <div className="text-sm text-muted-foreground">فئات عمرية</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-gradient-to-br from-rayahen-light-blue to-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
+                <div className="text-sm text-muted-foreground">محتوى آمن</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-orange mb-2">200+</div>
+                <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
