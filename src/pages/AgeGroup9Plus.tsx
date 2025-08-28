@@ -319,6 +319,12 @@ const AgeGroup9Plus = () => {
       type: 'كرتون'
     },
     {
+      name: 'كرتون الولد الصالح',
+      description: 'مسلسل رسوم متحركة يروي قصة صبي صغير يواجه مصاعب الحياة في مدينة كبيرة، ويتغلب عليها بتمسكه بقيمه وإيمانه وأخلاقه الحميدة.',
+      link: 'https://drive.google.com/drive/folders/10OQg29QFAo-vo5jlT3KFfcUX0dVUDWds',
+      type: 'كرتون'
+    },
+    {
       name: 'برنامج أسماء الله الحسنى',
       description: 'سلسلة تبسط معاني أسماء الله الحسنى بأسلوب إيماني ورائع للصغار.',
       link: 'https://youtube.com/playlist?list=PLcitu3ZrbYgRXYg5_q5LTJHFeinSnXZc6&si=z3lNaBHLmRR-F1s-',

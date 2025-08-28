@@ -136,6 +136,24 @@ const AgeGroup3to5 = () => {
       description: 'سلسلة تبسط معاني أسماء الله الحسنى بأسلوب إيماني ورائع للصغار.',
       link: 'https://youtube.com/playlist?list=PLcitu3ZrbYgRXYg5_q5LTJHFeinSnXZc6&si=z3lNaBHLmRR-F1s-',
       type: 'برنامج'
+    },
+    {
+      name: 'أدعية وأذكار مع عدنان',
+      description: 'للأطفال الصغار  سلسلة الأدعية والأذكار مع عدنان معلم القرآن.',
+      link: 'https://youtube.com/playlist?list=PLkCl7h8FSnn3QwU6RzaD1qzjPA7zFyXkj&si=QyqF6fj2o8jP2w_Z',
+      type: 'فاصل'
+    },
+    {
+      name: 'كرتون عالم باسل',
+      description: 'برنامج رسوم متحركة تعليمي وترفيهي، ويسعى لتقديم معلومات وقيم مفيدة بطريقة ممتعة للأطفال.',
+      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWRLdXQe7PsEbRVopIOHiPPc&feature=shared',
+      type: 'كرتون'
+    },
+    {
+      name: 'مجموعة أناشيد عالم باسل',
+      description: 'مجموعة أناشيد مسلية وهادفة من عالم باسل.',
+      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWRWGFmyMg9amc5P25-0GZ-o&feature=shared',
+      type: 'أناشيد'
     }
   ];
 
