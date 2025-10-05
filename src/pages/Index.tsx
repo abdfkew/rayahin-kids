@@ -94,6 +94,12 @@ const Index = () => {
                 <div className="text-sm text-muted-foreground">عمل متنوع</div>
               </CardContent>
             </Card>
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
+              <CardContent className="p-6 text-center">
+                <div className="text-3xl font-bold text-rayahen-orange mb-2">400+</div>
+                <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
+              </CardContent>
+            </Card>
             <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg">
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
@@ -104,12 +110,6 @@ const Index = () => {
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
                 <div className="text-sm text-muted-foreground">محتوى آمن</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-orange to-rayahen-light-green shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-orange mb-2">400+</div>
-                <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
               </CardContent>
             </Card>
           </div>
