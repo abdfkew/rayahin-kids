@@ -19,12 +19,6 @@ const AgeGroup9Plus = () => {
   const works: Work[] = [
     // Cartoons for 9+ age group
     {
-      name: 'كرتون أبطال الخير',
-      description: 'أبطال يسعون للخير.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH3fIEQC9ngD9c4Xg3-Dd5qF&si=7RyzVaNneOaqAcjL',
-      type: 'كرتون'
-    },
-    {
       name: 'كرتون لبيب وحبيب',
       description: 'شريران في الغابة مع الحيوانات.',
       link: 'https://youtube.com/playlist?list=PLIPFGKUJIZPydALBwV0h8ba0IjZQGUNV7&si=X9KqLodNpfs2s2CR',
@@ -63,7 +57,7 @@ const AgeGroup9Plus = () => {
     {
       name: 'كرتون المحقق تعلوب',
       description: 'المحقق تعلوب يساعد الناس ويحل قضايا ويلاحق المجرمين.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH0kvFCeS7ByP40SucEWVhyu&si=iCW61eXsgfdbFI1U',
+      link: 'https://youtube.com/playlist?list=PL7mw5OpVcxHwlypEKy6hN4csqam5JYEeg&si=d5hXiVYKmThzqdYO',
       type: 'كرتون'
     },
     {
@@ -87,19 +81,13 @@ const AgeGroup9Plus = () => {
     {
       name: 'كرتون مغامرات أنس',
       description: 'أنس الطفل الشقي مع والده.',
-      link: 'https://www.youtube.com/playlist?list=PLy_aRu0jXPH2rcSr3DKX1EGihjSiI4oDl',
+      link: 'https://t.me/+j5usuIV4rCcxYWQ0',
       type: 'كرتون'
     },
     {
       name: 'كرتون أبطال العجلات',
       description: 'العمل من جزء واحد متصل الأحداث.',
       link: 'https://www.youtube.com/watch?v=bIFkWRRh3CQ',
-      type: 'كرتون'
-    },
-    {
-      name: 'كرتون قنفوذ السريع',
-      description: 'قنفذ سريع للغاية ويحب الخير.',
-      link: 'https://www.youtube.com/playlist?list=PLy_aRu0jXPH0I_MxLw1QVPg9IpfyzYiW4',
       type: 'كرتون'
     },
     {
@@ -163,12 +151,6 @@ const AgeGroup9Plus = () => {
       type: 'كرتون'
     },
     {
-      name: 'كرتون الفريق نون',
-      description: 'تخوض الشخصيات مغامرات للتعرف على الإعجاز العلمي في القرآن.',
-      link: 'https://www.youtube.com/playlist?list=PLWlTzsByCq6DSZEWIkhEmeWw76qOnFyyW',
-      type: 'كرتون'
-    },
-    {
       name: 'كرتون ابن ماجد',
       description: 'أحداث متسلسلة في كل حلقة لمغامرات الشخصيات في البحر.',
       link: 'https://www.youtube.com/playlist?list=PLEmGwyAXPir1WZIHDDahGfZ3RqQolwB_W',
@@ -201,13 +183,7 @@ const AgeGroup9Plus = () => {
     {
       name: 'كرتون حامل المسك',
       description: 'الأبطال الكشافة يخوضون مغامرات ويساعدهم المشرف في حل مشاكلهم من بعض آيات القرآن.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH0Li4nOLJt-NGwhDGNSRlgc&si=8Exr55wj4wGwaZRO',
-      type: 'كرتون'
-    },
-    {
-      name: 'كرتون شادي وهادي',
-      description: 'مغامرات منوعة.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH06PS8sV7WIoiIQnRUHgyRd&si=Gre24e8EsBZ1FiIh',
+      link: 'https://t.me/+j0quoaJggE8wMGI0',
       type: 'كرتون'
     },
     {
@@ -231,7 +207,7 @@ const AgeGroup9Plus = () => {
     {
       name: 'كرتون المفتش زكي',
       description: 'يلاحق دائمًا زكي المفتش المجرم لكنه يفلت منه.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH3mKS4O-VmBWbotWXidzzZe&si=xxGWxu0t71LArlqt',
+      link: 'https://youtube.com/playlist?list=PLvsRpwRnV--hE5uCemtebIVfyssdOnd2-&si=SJNcU7DOrgvgA9cV',
       type: 'كرتون'
     },
     {
@@ -325,6 +301,42 @@ const AgeGroup9Plus = () => {
       type: 'كرتون'
     },
     {
+      name: 'كرتون حكاية الجرة (الأمانة)',
+      description: 'العمل حول قصة عائلة فقيرة تجد كنزًا (جرة ذهب) في منزل اشترته، فتواجه صراعًا أخلاقيًا بين الاحتفاظ بالمال أو رده لصاحبه الأصلي بدافع التمسك بقيمة الأمانة.',
+      link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWQgHEUZG96QADa0SdA6Chf4&si=dcHht92zF4mr-4wb',
+      type: 'كرتون'
+    },
+    {
+      name: 'فيلم كرتون القرصان الأسود',
+      description: 'فيلم كرتون القرصان الأسود.',
+      link: 'https://youtu.be/t81e1NT1B7Y?si=OwzRSu5Ek9ppxuJK',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون حكايات نطوط',
+      description: 'كرتون "حكايات نطوط" هو مسلسل كرتوني كوميدي يروي مغامرات نطوط القرد الذي يسعى للعثور على وظيفة مناسبة ويتنقل نطوط بين مهن مختلفة.',
+      link: 'https://t.me/eayyrw',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون ماهر صديق البيئة',
+      description: 'كرتون ماهر صديق البيئة.',
+      link: 'https://t.me/+RE8yyrIDd2w3Yzdk',
+      type: 'كرتون'
+    },
+    {
+      name: 'فيلم كرتون الراكون وليد',
+      description: 'فيلم كرتون الراكون وليد.',
+      link: 'https://t.me/+7HL9wd13RWFlNzg0',
+      type: 'كرتون'
+    },
+    {
+      name: 'فيلم كرتون حارس الغابة',
+      description: 'فيلم كرتون حارس الغابة.',
+      link: 'https://t.me/+aJI3qJAm4vZjYTI0',
+      type: 'كرتون'
+    },
+    {
       name: 'برنامج أسماء الله الحسنى',
       description: 'سلسلة تبسط معاني أسماء الله الحسنى بأسلوب إيماني ورائع للصغار.',
       link: 'https://youtube.com/playlist?list=PLcitu3ZrbYgRXYg5_q5LTJHFeinSnXZc6&si=z3lNaBHLmRR-F1s-',
@@ -398,9 +410,69 @@ const AgeGroup9Plus = () => {
       type: 'فاصل'
     },
     {
-      name: 'فاصل دبدوب',
-      description: 'اضحك على مواقف دبدوب الظريفة.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH3WTms90TU8ASRTppS7MB4e&si=eYi8j4sp0s-9TCxC',
+      name: 'فاصل كرتوني بيت المرح',
+      description: 'فاصل كرتوني بيت المرح.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm3tlrZm3ErhAgfWmaATDnhA&si=7p1yOhIpiJB9zsyx',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني إسلامنا',
+      description: 'فاصل كرتوني إسلامنا.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1Avx9HS-wRMmBafYJSEwsH&si=Z4eDt16HGjw8x1sk',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني مغامرات سلمى',
+      description: 'فاصل كرتوني مغامرات سلمى.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2zAxUxq_5o6hg8nXtfkOG4&si=7k0n1LiPX_bs_UsN',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني عظماء الإسلام',
+      description: 'فاصل كرتوني عظماء الإسلام.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1x621KME1f5N2pZ8ltP6XC&si=3L_tXZUN1vynkad1',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني قصص من القران الكريم',
+      description: 'فاصل كرتوني قصص من القران الكريم.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1D9pM7kXa_5nvvBFB4ey5s&si=25n2h22E6HwLB-fq',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني قصص الأنبياء',
+      description: 'فاصل كرتوني قصص الأنبياء.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm0CXXl-HuAn7XDIUQJuw0Tp&si=km0GAHi8RU0TNoT-',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني قصص من حياة النبي',
+      description: 'فاصل كرتوني قصص من حياة النبي.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2LmGpB4u7ZcCTNcVwu5iaW&si=ei6tzh-X1PVIQVFF',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني رحلات الحافلة العجيبة',
+      description: 'فاصل كرتوني رحلات الحافلة العجيبة.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2XQ0pA8YMont0nEndnXhPQ&si=PID4fzG_LS936kI7',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني مكارم الأخلاق',
+      description: 'فاصل كرتوني مكارم الأخلاق.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm3xqabM5vUw69-sqWywSFz7&si=qiK8gFmvA3OWFW06',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني بيئتنا خضراء',
+      description: 'فاصل كرتوني بيئتنا خضراء.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1QDLrWHC8Xv4v65ifoeguH&si=oqYEsv_tfM241_mx',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني بنين وبنات',
+      description: 'فاصل كرتوني بنين وبنات.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm0a30PidJL9DBuXsMcJtqkP&si=_0sGyKUVcHkj2F74',
       type: 'فاصل'
     },
     {
@@ -524,6 +596,12 @@ const AgeGroup9Plus = () => {
       link: 'https://youtube.com/playlist?list=PLWM77VifTogCROL5DGQXEZ0VBCa-gPkZh&si=-6vT4rdK0QXTvKhZ',
       type: 'برنامج'
     },
+    {
+      name: 'برنامج نصائح سمسم',
+      description: 'برنامج نصائح سمسم.',
+      link: 'https://youtube.com/playlist?list=PLtjWCOtcUAsnyLxYJSUAcwOgBE-IzazaJ&si=G4oVMm_0naXm6moV',
+      type: 'برنامج'
+    },
     // Songs
     {
       name: 'أناشيد المجموعة 1',
@@ -565,6 +643,18 @@ const AgeGroup9Plus = () => {
       name: 'أناشيد بمناسبة رمضان',
       description: 'أناشيد متنوعة لعظم رمضان واستقباله كما ينبغي.',
       link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWQKOoh8Dn5p91wmvLxK-mE5&si=EFTILqv2iUgNjBuM',
+      type: 'أناشيد'
+    },
+    {
+      name: 'كليبات سلسلة فنار',
+      description: 'كليبات سلسلة فنار.',
+      link: 'https://youtube.com/playlist?list=PLJLEQ92sgU-0njzzHyExcHpinl6M6YIYv&si=_KoZCs_kQO8kEDJr',
+      type: 'أناشيد'
+    },
+    {
+      name: 'أناشيد راديو دال',
+      description: 'مجموعة أناشيد من راديو دال للأطفال تتميز بالصوت الطفولي المحبب النقي بدون موسيقى أو إيقاعات وتوصل رسائل هادفة تعزز القيم.',
+      link: 'https://t.me/daldaall',
       type: 'أناشيد'
     }
   ];

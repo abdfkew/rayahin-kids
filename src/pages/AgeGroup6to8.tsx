@@ -81,7 +81,7 @@ const AgeGroup6to8 = () => {
     {
       name: 'كرتون مدينة النخيل',
       description: 'الأصدقاء في المدينة الهادئة والمسالمة.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH3mdU90Uz0ZfJPV1W4c_v3T&si=Ms-RsqXfAwVx4P1J',
+      link: 'https://youtube.com/playlist?list=PLBlU2PbfSN6Z6W9w3P_nI2BulvHche4gL&si=EcOGeGRQtjjQgmKE',
       type: 'كرتون'
     },
     {
@@ -124,18 +124,6 @@ const AgeGroup6to8 = () => {
       name: 'كرتون الحصان الحكيم',
       description: 'الحصان الحكيم مع باقي الحيوانات مواقف تمثيلية تعليمية.',
       link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWRRyKLZha820Lw6p4IW061_&si=nEUO_V6BQG90rDKR',
-      type: 'كرتون'
-    },
-    {
-      name: 'كرتون التوأم المدهش',
-      description: 'مغامرات مشوقة للتوأم.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH1ogvPv1_ktUB7rvWI3-utq&si=oDRh3nV56Pd7C_MT',
-      type: 'كرتون'
-    },
-    {
-      name: 'كرتون أديب في الفضاء',
-      description: 'أديب يشرح بعض الظواهر الفلكية.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH2KK6LZoVTDb8tOmSMmo4jO&si=5iaVeD1ZZT2szzj4',
       type: 'كرتون'
     },
     {
@@ -303,7 +291,43 @@ const AgeGroup6to8 = () => {
     {
       name: 'كرتون بابار',
       description: 'كرتون بابار.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH3XpPtJec8ITR06rJoLFPX4&si=PeSHfekrvHLnpdf8',
+      link: 'https://t.me/+aLRASZbBEKgwNTg0',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون خضور',
+      description: 'كرتون خضور.',
+      link: 'https://t.me/+JJQShVTvQl03OTQ0',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون حكاية نادر',
+      description: 'كرتون حكاية نادر.',
+      link: 'https://t.me/+8WqUguoL3QdhNWE0',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون جزيرة الطيور',
+      description: 'كرتون جزيرة الطيور.',
+      link: 'https://t.me/+n8vNiafBx9ljNzY0',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون أصدقاء نادر',
+      description: 'كرتون أصدقاء نادر.',
+      link: 'https://t.me/+jcX5Lb4Wo3thNWFk',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون مغامرات فوق العادة',
+      description: 'كرتون مغامرات فوق العادة.',
+      link: 'https://t.me/+c8EK46xEFNk3MjFk',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون اكتشف مع حمد',
+      description: 'كرتون اكتشف مع حمد.',
+      link: 'https://t.me/+Pl-lc1VlVik0NDlk',
       type: 'كرتون'
     },
     {
@@ -404,9 +428,69 @@ const AgeGroup6to8 = () => {
       type: 'فاصل'
     },
     {
-      name: 'فاصل دبدوب',
-      description: 'اضحك على مواقف دبدوب الظريفة.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH3WTms90TU8ASRTppS7MB4e&si=eYi8j4sp0s-9TCxC',
+      name: 'فاصل كرتوني بيت المرح',
+      description: 'فاصل كرتوني بيت المرح.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm3tlrZm3ErhAgfWmaATDnhA&si=7p1yOhIpiJB9zsyx',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني إسلامنا',
+      description: 'فاصل كرتوني إسلامنا.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1Avx9HS-wRMmBafYJSEwsH&si=Z4eDt16HGjw8x1sk',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني مغامرات سلمى',
+      description: 'فاصل كرتوني مغامرات سلمى.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2zAxUxq_5o6hg8nXtfkOG4&si=7k0n1LiPX_bs_UsN',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني عظماء الإسلام',
+      description: 'فاصل كرتوني عظماء الإسلام.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1x621KME1f5N2pZ8ltP6XC&si=3L_tXZUN1vynkad1',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني قصص من القران الكريم',
+      description: 'فاصل كرتوني قصص من القران الكريم.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1D9pM7kXa_5nvvBFB4ey5s&si=25n2h22E6HwLB-fq',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني قصص الأنبياء',
+      description: 'فاصل كرتوني قصص الأنبياء.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm0CXXl-HuAn7XDIUQJuw0Tp&si=km0GAHi8RU0TNoT-',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني قصص من حياة النبي',
+      description: 'فاصل كرتوني قصص من حياة النبي.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2LmGpB4u7ZcCTNcVwu5iaW&si=ei6tzh-X1PVIQVFF',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني رحلات الحافلة العجيبة',
+      description: 'فاصل كرتوني رحلات الحافلة العجيبة.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2XQ0pA8YMont0nEndnXhPQ&si=PID4fzG_LS936kI7',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني مكارم الأخلاق',
+      description: 'فاصل كرتوني مكارم الأخلاق.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm3xqabM5vUw69-sqWywSFz7&si=qiK8gFmvA3OWFW06',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني بيئتنا خضراء',
+      description: 'فاصل كرتوني بيئتنا خضراء.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1QDLrWHC8Xv4v65ifoeguH&si=oqYEsv_tfM241_mx',
+      type: 'فاصل'
+    },
+    {
+      name: 'فاصل كرتوني بنين وبنات',
+      description: 'فاصل كرتوني بنين وبنات.',
+      link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm0a30PidJL9DBuXsMcJtqkP&si=_0sGyKUVcHkj2F74',
       type: 'فاصل'
     },
     {
@@ -530,6 +614,12 @@ const AgeGroup6to8 = () => {
       link: 'https://youtube.com/playlist?list=PLWM77VifTogCROL5DGQXEZ0VBCa-gPkZh&si=-6vT4rdK0QXTvKhZ',
       type: 'برنامج'
     },
+    {
+      name: 'برنامج نصائح سمسم',
+      description: 'برنامج نصائح سمسم.',
+      link: 'https://youtube.com/playlist?list=PLtjWCOtcUAsnyLxYJSUAcwOgBE-IzazaJ&si=G4oVMm_0naXm6moV',
+      type: 'برنامج'
+    },
     // Songs
     {
       name: 'أناشيد المجموعة 1',
@@ -571,6 +661,18 @@ const AgeGroup6to8 = () => {
       name: 'أناشيد بمناسبة رمضان',
       description: 'أناشيد متنوعة لعظم رمضان واستقباله كما ينبغي.',
       link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWQKOoh8Dn5p91wmvLxK-mE5&si=EFTILqv2iUgNjBuM',
+      type: 'أناشيد'
+    },
+    {
+      name: 'كليبات سلسلة فنار',
+      description: 'كليبات سلسلة فنار.',
+      link: 'https://youtube.com/playlist?list=PLJLEQ92sgU-0njzzHyExcHpinl6M6YIYv&si=_KoZCs_kQO8kEDJr',
+      type: 'أناشيد'
+    },
+    {
+      name: 'أناشيد راديو دال',
+      description: 'مجموعة أناشيد من راديو دال للأطفال تتميز بالصوت الطفولي المحبب النقي بدون موسيقى أو إيقاعات وتوصل رسائل هادفة تعزز القيم.',
+      link: 'https://t.me/daldaall',
       type: 'أناشيد'
     }
   ];

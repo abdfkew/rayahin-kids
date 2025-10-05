@@ -66,12 +66,6 @@ const AgeGroup3to5 = () => {
       type: 'كرتون'
     },
     {
-      name: 'كرتون الصوص الذهبي',
-      description: 'مغامرات الصوص الذهبي.',
-      link: 'https://youtube.com/playlist?list=PLy_aRu0jXPH1T_4ys1Z5tt5TQwkcRgrap&si=IV3UtLdcXkNsokRA',
-      type: 'كرتون'
-    },
-    {
       name: 'كرتون سكاكر',
       description: 'كرتون تعليمي ترفيهي.',
       link: 'https://youtube.com/playlist?list=PLkCl7h8FSnn1g7BbVb0CXlU9VAXUpSVw8&si=Gk_rr2-UDuigu6Vw',
@@ -93,6 +87,18 @@ const AgeGroup3to5 = () => {
       name: 'كرتون كوالا',
       description: 'كرتون مدبلج بطريقة تجعله مفيدًا، توجد عدة مقاطع في كل مقطع عدة حلقات ويكتفى بواحدة.',
       link: 'https://youtube.com/playlist?list=PLJ1GltoI8ofd1dxqim6aBiCfsNKPZfKUH&si=Y9cxTrLBhSpl_12I',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون كوالا حلقات منفصلة',
+      description: 'كرتون كوالا حلقات منفصلة.',
+      link: 'https://t.me/+hS-XCOOOTsQ5MzRk',
+      type: 'كرتون'
+    },
+    {
+      name: 'كرتون كتكت والأصدقاء',
+      description: 'كرتون كتكت والأصدقاء.',
+      link: 'https://t.me/+fhHm-MjK8AEwZWY0',
       type: 'كرتون'
     },
     {
