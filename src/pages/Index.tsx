@@ -88,9 +88,9 @@ const Index = () => {
 
           {/* Statistics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-            <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-orange/30">
+            <Card className="bg-gradient-to-br from-rayahen-light-red to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-red/30">
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-orange mb-2">185+</div>
+                <div className="text-3xl font-bold text-rayahen-red mb-2">185+</div>
                 <div className="text-sm text-muted-foreground">عمل متنوع</div>
               </CardContent>
             </Card>

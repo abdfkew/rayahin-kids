@@ -10,13 +10,48 @@ interface Work {
   name: string;
   description: string;
   link: string;
-  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد';
+  androidLink?: string;
+  iosLink?: string;
+  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد' | 'تطبيقات';
 }
 
 const AgeGroup3to5 = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
 
   const works: Work[] = [
+    // Applications
+    {
+      name: 'تطبيق عدنان معلم القرآن',
+      description: 'هو برنامج تعليمي موجه للأطفال يهدف إلى تعليمهم قراءة القرآن الكريم وحفظه وتجويده بطريقة تفاعلية وممتعة، من خلال الاستماع والتكرار والرسوم المتحركة والألعاب التعليمية، مما يجعل تعلم القرآن تجربة مشوقة وسهلة الفهم للصغار.',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=com.tagmedia.adnan',
+      iosLink: 'https://apps.apple.com/us/app/%D8%B9%D8%AF%D9%86%D8%A7%D9%86-%D9%85%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86/id565905501',
+      type: 'تطبيقات'
+    },
+    {
+      name: 'تطبيق تعليم الأطفال الوضوء و الصلاة',
+      description: 'يهدف إلى تعليم الأطفال صفة الوضوء والصلاة بأسلوب مبسط وعرض جذاب، يشمل مجموعة من الوسائط الإلكترونية والرسومات والتدريبات التي تسهل وتقرب الفهم للمسلم الصغير. هذا وقد احتوى التطبيق على عرض مرئي لتعليم الوضوء، وآخر لتعليم الصلاة حسب الصلوات الخمس.',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=com.zadgroup.salahkidsedu',
+      iosLink: 'https://apps.apple.com/us/app/%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1-%D9%88-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9/id513666601',
+      type: 'تطبيقات'
+    },
+    {
+      name: 'لعبة قدوتي',
+      description: 'منصة تفاعلية تهدف إلى تعليم النشء واليافعين السيرة النبوية بطريقة شيقة ونافعة؛ تعزز لديهم عمق التعرف على شخصية النبي صلى الله عليه وسلم وعظيم منزلته عن الله عز وجل، وما اختصه به من شمائل وخصائص؛ لتملأ قلوبهم حبا له وتحثهم على اتباع سنته والتخلق بأخلاقه',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=net.qudwaty.app',
+      iosLink: 'https://apps.apple.com/kw/app/qudwaty/id6711348873',
+      type: 'تطبيقات'
+    },
+    {
+      name: 'لعبة كنز الأثاب',
+      description: 'انضم إلى مغامرة مثيرة في كنز الأثاب، لعبة سردية شيقة تتبع رحلة ثلاثة أبطال شبان. استكشف وتعرف على شخصيات رائعة بينما تساعدهم في اكتشاف وحل ألعاب مسلية.',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=com.zadgroup.sacredfig',
+      iosLink: 'https://apps.apple.com/sa/app/kanz-al-athab/id6447755919',
+      type: 'تطبيقات'
+    },
     {
       name: 'برنامج مسرح الأرقام',
       description: 'برنامج قصير لتعليم الأرقام.',
@@ -182,7 +217,8 @@ const AgeGroup3to5 = () => {
     const segments = works.filter(work => work.type === 'فاصل').length;
     const programs = works.filter(work => work.type === 'برنامج').length;
     const songs = works.filter(work => work.type === 'أناشيد').length;
-    return { cartoon, segments, programs, songs };
+    const apps = works.filter(work => work.type === 'تطبيقات').length;
+    return { cartoon, segments, programs, songs, apps };
   };
 
   const stats = getStats();
@@ -207,7 +243,7 @@ const AgeGroup3to5 = () => {
 
         {/* Filter Buttons */}
         <div className="flex gap-2 mb-6 flex-wrap">
-          {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد'].map((filter) => (
+          {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'تطبيقات'].map((filter) => (
             <Button
               key={filter}
               variant={selectedFilter === filter ? 'default' : 'outline'}
@@ -235,21 +271,56 @@ const AgeGroup3to5 = () => {
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {work.description}
                 </p>
-                <Button 
-                  asChild 
-                  className="w-full"
-                  variant="outline"
-                >
-                  <a 
-                    href={work.link} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
+                {work.type === 'تطبيقات' ? (
+                  <div className="flex gap-2">
+                    <Button 
+                      asChild 
+                      className="flex-1"
+                      variant="outline"
+                    >
+                      <a 
+                        href={work.androidLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        تنزيل للآندرويد
+                      </a>
+                    </Button>
+                    <Button 
+                      asChild 
+                      className="flex-1"
+                      variant="outline"
+                    >
+                      <a 
+                        href={work.iosLink} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        تنزيل للأيفون
+                      </a>
+                    </Button>
+                  </div>
+                ) : (
+                  <Button 
+                    asChild 
+                    className="w-full"
+                    variant="outline"
                   >
-                    <ExternalLink className="h-4 w-4" />
-                    مشاهدة العمل
-                  </a>
-                </Button>
+                    <a 
+                      href={work.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      مشاهدة العمل
+                    </a>
+                  </Button>
+                )}
               </CardContent>
             </Card>
           ))}
@@ -261,7 +332,7 @@ const AgeGroup3to5 = () => {
             <CardTitle className="text-center">إحصائيات المحتوى</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-orange">{stats.cartoon}</div>
                 <div className="text-sm text-muted-foreground">كرتون</div>
@@ -277,6 +348,10 @@ const AgeGroup3to5 = () => {
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-yellow">{stats.songs}</div>
                 <div className="text-sm text-muted-foreground">أناشيد</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-rayahen-purple">{stats.apps}</div>
+                <div className="text-sm text-muted-foreground">تطبيقات</div>
               </div>
             </div>
           </CardContent>
