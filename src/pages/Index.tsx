@@ -88,25 +88,25 @@ const Index = () => {
 
           {/* Statistics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-            <Card className="bg-gradient-to-br from-rayahen-light-orange via-rayahen-pink to-rayahen-light-purple shadow-lg hover:shadow-magical transition-all duration-300 border-rayahen-orange/20">
+            <Card className="bg-gradient-to-br from-rayahen-light-orange to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-orange/30">
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-rayahen-orange mb-2">185+</div>
                 <div className="text-sm text-muted-foreground">عمل متنوع</div>
               </CardContent>
             </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-purple via-rayahen-pink to-rayahen-light-orange shadow-lg hover:shadow-magical transition-all duration-300 border-rayahen-purple/20">
+            <Card className="bg-gradient-to-br from-rayahen-light-purple to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-purple/30">
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-rayahen-purple mb-2">400+</div>
                 <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
               </CardContent>
             </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-green via-rayahen-light-blue to-white shadow-lg hover:shadow-magical transition-all duration-300 border-rayahen-green/20">
+            <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-green/30">
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
                 <div className="text-sm text-muted-foreground">فئات عمرية</div>
               </CardContent>
             </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-blue via-white to-rayahen-light-green shadow-lg hover:shadow-magical transition-all duration-300 border-rayahen-blue/20">
+            <Card className="bg-gradient-to-br from-rayahen-light-blue to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-blue/30">
               <CardContent className="p-6 text-center">
                 <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
                 <div className="text-sm text-muted-foreground">محتوى آمن</div>
