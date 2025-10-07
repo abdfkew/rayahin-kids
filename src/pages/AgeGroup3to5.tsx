@@ -19,39 +19,6 @@ const AgeGroup3to5 = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
 
   const works: Work[] = [
-    // Applications
-    {
-      name: 'تطبيق عدنان معلم القرآن',
-      description: 'هو برنامج تعليمي موجه للأطفال يهدف إلى تعليمهم قراءة القرآن الكريم وحفظه وتجويده بطريقة تفاعلية وممتعة، من خلال الاستماع والتكرار والرسوم المتحركة والألعاب التعليمية، مما يجعل تعلم القرآن تجربة مشوقة وسهلة الفهم للصغار.',
-      link: '',
-      androidLink: 'https://play.google.com/store/apps/details?id=com.tagmedia.adnan',
-      iosLink: 'https://apps.apple.com/us/app/%D8%B9%D8%AF%D9%86%D8%A7%D9%86-%D9%85%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86/id565905501',
-      type: 'تطبيقات'
-    },
-    {
-      name: 'تطبيق تعليم الأطفال الوضوء و الصلاة',
-      description: 'يهدف إلى تعليم الأطفال صفة الوضوء والصلاة بأسلوب مبسط وعرض جذاب، يشمل مجموعة من الوسائط الإلكترونية والرسومات والتدريبات التي تسهل وتقرب الفهم للمسلم الصغير. هذا وقد احتوى التطبيق على عرض مرئي لتعليم الوضوء، وآخر لتعليم الصلاة حسب الصلوات الخمس.',
-      link: '',
-      androidLink: 'https://play.google.com/store/apps/details?id=com.zadgroup.salahkidsedu',
-      iosLink: 'https://apps.apple.com/us/app/%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1-%D9%88-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9/id513666601',
-      type: 'تطبيقات'
-    },
-    {
-      name: 'لعبة قدوتي',
-      description: 'منصة تفاعلية تهدف إلى تعليم النشء واليافعين السيرة النبوية بطريقة شيقة ونافعة؛ تعزز لديهم عمق التعرف على شخصية النبي صلى الله عليه وسلم وعظيم منزلته عن الله عز وجل، وما اختصه به من شمائل وخصائص؛ لتملأ قلوبهم حبا له وتحثهم على اتباع سنته والتخلق بأخلاقه',
-      link: '',
-      androidLink: 'https://play.google.com/store/apps/details?id=net.qudwaty.app',
-      iosLink: 'https://apps.apple.com/kw/app/qudwaty/id6711348873',
-      type: 'تطبيقات'
-    },
-    {
-      name: 'لعبة كنز الأثاب',
-      description: 'انضم إلى مغامرة مثيرة في كنز الأثاب، لعبة سردية شيقة تتبع رحلة ثلاثة أبطال شبان. استكشف وتعرف على شخصيات رائعة بينما تساعدهم في اكتشاف وحل ألعاب مسلية.',
-      link: '',
-      androidLink: 'https://play.google.com/store/apps/details?id=com.zadgroup.sacredfig',
-      iosLink: 'https://apps.apple.com/sa/app/kanz-al-athab/id6447755919',
-      type: 'تطبيقات'
-    },
     {
       name: 'برنامج مسرح الأرقام',
       description: 'برنامج قصير لتعليم الأرقام.',
@@ -195,6 +162,39 @@ const AgeGroup3to5 = () => {
       description: 'مجموعة أناشيد مسلية وهادفة من عالم باسل.',
       link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWRWGFmyMg9amc5P25-0GZ-o&feature=shared',
       type: 'أناشيد'
+    },
+    // Applications
+    {
+      name: 'تطبيق عدنان معلم القرآن',
+      description: 'هو برنامج تعليمي موجه للأطفال يهدف إلى تعليمهم قراءة القرآن الكريم وحفظه وتجويده بطريقة تفاعلية وممتعة، من خلال الاستماع والتكرار والرسوم المتحركة والألعاب التعليمية، مما يجعل تعلم القرآن تجربة مشوقة وسهلة الفهم للصغار.',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=com.tagmedia.adnan',
+      iosLink: 'https://apps.apple.com/us/app/%D8%B9%D8%AF%D9%86%D8%A7%D9%86-%D9%85%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86/id565905501',
+      type: 'تطبيقات'
+    },
+    {
+      name: 'تطبيق تعليم الأطفال الوضوء و الصلاة',
+      description: 'يهدف إلى تعليم الأطفال صفة الوضوء والصلاة بأسلوب مبسط وعرض جذاب، يشمل مجموعة من الوسائط الإلكترونية والرسومات والتدريبات التي تسهل وتقرب الفهم للمسلم الصغير. هذا وقد احتوى التطبيق على عرض مرئي لتعليم الوضوء، وآخر لتعليم الصلاة حسب الصلوات الخمس.',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=com.zadgroup.salahkidsedu',
+      iosLink: 'https://apps.apple.com/us/app/%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1-%D9%88-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9/id513666601',
+      type: 'تطبيقات'
+    },
+    {
+      name: 'لعبة قدوتي',
+      description: 'منصة تفاعلية تهدف إلى تعليم النشء واليافعين السيرة النبوية بطريقة شيقة ونافعة؛ تعزز لديهم عمق التعرف على شخصية النبي صلى الله عليه وسلم وعظيم منزلته عن الله عز وجل، وما اختصه به من شمائل وخصائص؛ لتملأ قلوبهم حبا له وتحثهم على اتباع سنته والتخلق بأخلاقه',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=net.qudwaty.app',
+      iosLink: 'https://apps.apple.com/kw/app/qudwaty/id6711348873',
+      type: 'تطبيقات'
+    },
+    {
+      name: 'لعبة كنز الأثاب',
+      description: 'انضم إلى مغامرة مثيرة في كنز الأثاب، لعبة سردية شيقة تتبع رحلة ثلاثة أبطال شبان. استكشف وتعرف على شخصيات رائعة بينما تساعدهم في اكتشاف وحل ألعاب مسلية.',
+      link: '',
+      androidLink: 'https://play.google.com/store/apps/details?id=com.zadgroup.sacredfig',
+      iosLink: 'https://apps.apple.com/sa/app/kanz-al-athab/id6447755919',
+      type: 'تطبيقات'
     }
   ];
 
