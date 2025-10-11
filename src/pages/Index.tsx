@@ -228,7 +228,7 @@ const Index = () => {
                 <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
                 <p className="text-muted-foreground">
-                  كرتون، أناشيد، فواصل، وبرامج تعليمية متنوعة
+                  كرتون، أناشيد، فواصل، برامج تعليمية متنوعة، إضافة إلى تطبيقات مفيدة
                 </p>
               </CardContent>
             </Card>
