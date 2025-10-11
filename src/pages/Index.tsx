@@ -90,25 +90,25 @@ const Index = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
             <Card className="bg-gradient-to-br from-rayahen-light-red to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-red/30">
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-red mb-2">185+</div>
+                <div className="text-3xl font-bold text-rayahen-red mb-2 drop-shadow-[0_0_8px_rgba(239,68,68,0.4)]">185+</div>
                 <div className="text-sm text-muted-foreground">عمل متنوع</div>
               </CardContent>
             </Card>
             <Card className="bg-gradient-to-br from-rayahen-light-purple to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-purple/30">
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-purple mb-2">400+</div>
+                <div className="text-3xl font-bold text-rayahen-purple mb-2 drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]">400+</div>
                 <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
               </CardContent>
             </Card>
             <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-green/30">
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
+                <div className="text-3xl font-bold text-rayahen-green mb-2 drop-shadow-[0_0_8px_rgba(34,197,94,0.4)]">3</div>
                 <div className="text-sm text-muted-foreground">فئات عمرية</div>
               </CardContent>
             </Card>
             <Card className="bg-gradient-to-br from-rayahen-light-blue to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-blue/30">
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
+                <div className="text-3xl font-bold text-rayahen-blue mb-2 drop-shadow-[0_0_8px_rgba(59,130,246,0.4)]">100%</div>
                 <div className="text-sm text-muted-foreground">محتوى آمن</div>
               </CardContent>
             </Card>
@@ -185,7 +185,7 @@ const Index = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Shield className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <Shield className="h-12 w-12 text-rayahen-blue mx-auto mb-4 drop-shadow-[0_0_8px_rgba(59,130,246,0.3)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
                 <p className="text-muted-foreground">
                   خالٍ من الموسيقى والمحتوى غير المناسب، مراجع من جهات موثوقة
@@ -195,7 +195,7 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Target className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <Target className="h-12 w-12 text-rayahen-green mx-auto mb-4 drop-shadow-[0_0_8px_rgba(34,197,94,0.3)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
                 <p className="text-muted-foreground">
                   يجمع بين التسلية والفائدة التعليمية والتربوية
@@ -205,7 +205,7 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Star className="h-12 w-12 text-rayahen-orange mx-auto mb-4" />
+                <Star className="h-12 w-12 text-rayahen-orange mx-auto mb-4 drop-shadow-[0_0_8px_rgba(249,115,22,0.3)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-orange">جودة مرضية</h3>
                 <p className="text-muted-foreground">
                   أعمال جودتها بين الممتازة والمقبولة
@@ -215,7 +215,7 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4 drop-shadow-[0_0_8px_rgba(59,130,246,0.3)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
                 <p className="text-muted-foreground">
                   محتوى مناسب لكل فئة عمرية
@@ -225,7 +225,7 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4 drop-shadow-[0_0_8px_rgba(34,197,94,0.3)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
                 <p className="text-muted-foreground">
                   كرتون، أناشيد، فواصل، برامج تعليمية متنوعة، إضافة إلى تطبيقات مفيدة
