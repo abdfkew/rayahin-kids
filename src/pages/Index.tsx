@@ -166,7 +166,10 @@ const Index = () => {
       <section className="py-16 bg-gradient-to-r from-rayahen-light-green to-rayahen-light-blue">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-6 text-rayahen-orange flex items-center justify-center gap-3 flex-row-reverse">
-            <Lightbulb className="h-8 w-8 text-yellow-500" />
+            <div className="relative">
+              <Lightbulb className="h-10 w-10 text-yellow-500 drop-shadow-[0_0_12px_rgba(234,179,8,0.6)] animate-pulse" fill="currentColor" />
+              <div className="absolute inset-0 bg-yellow-400/20 blur-xl rounded-full"></div>
+            </div>
             الحل: مبادرة رياحين
           </h2>
           <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
