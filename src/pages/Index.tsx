@@ -124,7 +124,7 @@ const Index = () => {
           </h2>
           
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-l-4 border-l-rayahen-orange">
+            <Card className="border-l-4 border-l-rayahen-orange backdrop-blur-lg bg-white/40 border border-white/50 shadow-xl">
               <CardHeader>
                 <CardTitle className="text-xl text-rayahen-orange">القنوات الفضائية</CardTitle>
               </CardHeader>
@@ -144,7 +144,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-l-4 border-l-rayahen-blue">
+            <Card className="border-l-4 border-l-rayahen-blue backdrop-blur-lg bg-white/40 border border-white/50 shadow-xl">
               <CardHeader>
                 <CardTitle className="text-xl text-rayahen-blue">وسائل التواصل</CardTitle>
               </CardHeader>
@@ -183,9 +183,9 @@ const Index = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-xl transition-all backdrop-blur-lg bg-white/40 border border-white/50">
               <CardContent className="p-8">
-                <Shield className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <Shield className="h-12 w-12 text-rayahen-blue mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(59,130,246,0.4)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
                 <p className="text-muted-foreground">
                   خالٍ من الموسيقى والمحتوى غير المناسب، مراجع من جهات موثوقة
@@ -193,9 +193,9 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-xl transition-all backdrop-blur-lg bg-white/40 border border-white/50">
               <CardContent className="p-8">
-                <Target className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <Target className="h-12 w-12 text-rayahen-green mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(34,197,94,0.4)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
                 <p className="text-muted-foreground">
                   يجمع بين التسلية والفائدة التعليمية والتربوية
@@ -203,9 +203,9 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-xl transition-all backdrop-blur-lg bg-white/40 border border-white/50">
               <CardContent className="p-8">
-                <Star className="h-12 w-12 text-rayahen-orange mx-auto mb-4" />
+                <Star className="h-12 w-12 text-rayahen-orange mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(249,115,22,0.4)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-orange">جودة مرضية</h3>
                 <p className="text-muted-foreground">
                   أعمال جودتها بين الممتازة والمقبولة
@@ -213,9 +213,9 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-xl transition-all backdrop-blur-lg bg-white/40 border border-white/50">
               <CardContent className="p-8">
-                <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(59,130,246,0.4)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
                 <p className="text-muted-foreground">
                   محتوى مناسب لكل فئة عمرية
@@ -223,9 +223,9 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-xl transition-all backdrop-blur-lg bg-white/40 border border-white/50">
               <CardContent className="p-8">
-                <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(34,197,94,0.4)]" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
                 <p className="text-muted-foreground">
                   كرتون، أناشيد، فواصل، برامج تعليمية متنوعة، إضافة إلى تطبيقات مفيدة
@@ -247,7 +247,7 @@ const Index = () => {
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <Card className="text-center hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 backdrop-blur-lg bg-white/40 border border-white/50">
               <CardHeader className="pb-4">
                 <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-orange rounded-full flex items-center justify-center">
                   <span className="text-2xl font-bold text-white">3-5</span>
@@ -264,7 +264,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <Card className="text-center hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 backdrop-blur-lg bg-white/40 border border-white/50">
               <CardHeader className="pb-4">
                 <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-green rounded-full flex items-center justify-center">
                   <span className="text-2xl font-bold text-white">6-8</span>
@@ -281,7 +281,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <Card className="text-center hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 backdrop-blur-lg bg-white/40 border border-white/50">
               <CardHeader className="pb-4">
                 <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-blue rounded-full flex items-center justify-center">
                   <span className="text-2xl font-bold text-white">9+</span>
