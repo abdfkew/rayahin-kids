@@ -165,7 +165,7 @@ const Index = () => {
       {/* Solution Section */}
       <section className="py-16 bg-gradient-to-r from-rayahen-light-green to-rayahen-light-blue">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6 text-rayahen-orange flex items-center justify-center gap-3">
+          <h2 className="text-3xl font-bold mb-6 text-rayahen-orange flex items-center justify-center gap-3 flex-row-reverse">
             <Lightbulb className="h-8 w-8 text-yellow-500" />
             الحل: مبادرة رياحين
           </h2>
