@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check } from 'lucide-react';
+import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 
@@ -165,7 +165,8 @@ const Index = () => {
       {/* Solution Section */}
       <section className="py-16 bg-gradient-to-r from-rayahen-light-green to-rayahen-light-blue">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6 text-rayahen-orange">
+          <h2 className="text-3xl font-bold mb-6 text-rayahen-orange flex items-center justify-center gap-3">
+            <Lightbulb className="h-8 w-8 text-yellow-500" />
             الحل: مبادرة رياحين
           </h2>
           <p className="text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
