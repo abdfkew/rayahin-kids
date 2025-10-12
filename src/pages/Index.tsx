@@ -5,6 +5,10 @@ import { Badge } from '@/components/ui/badge';
 import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
+import { ShieldIcon3D } from '@/components/3d/ShieldIcon3D';
+import { TargetIcon3D } from '@/components/3d/TargetIcon3D';
+import { UsersIcon3D } from '@/components/3d/UsersIcon3D';
+import { MusicIcon3D } from '@/components/3d/MusicIcon3D';
 
 const Index = () => {
   const { toast } = useToast();
@@ -185,7 +189,7 @@ const Index = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Shield className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <ShieldIcon3D />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
                 <p className="text-muted-foreground">
                   خالٍ من الموسيقى والمحتوى غير المناسب، مراجع من جهات موثوقة
@@ -195,7 +199,7 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Target className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <TargetIcon3D />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
                 <p className="text-muted-foreground">
                   يجمع بين التسلية والفائدة التعليمية والتربوية
@@ -205,7 +209,7 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
+                <UsersIcon3D />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
                 <p className="text-muted-foreground">
                   محتوى مناسب لكل فئة عمرية
@@ -215,7 +219,7 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Music className="h-12 w-12 text-rayahen-green mx-auto mb-4" />
+                <MusicIcon3D />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
                 <p className="text-muted-foreground">
                   كرتون، أناشيد، فواصل، برامج تعليمية متنوعة، إضافة إلى تطبيقات مفيدة
