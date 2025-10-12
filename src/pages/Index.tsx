@@ -185,15 +185,33 @@ const Index = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit">
-                  <Shield className="h-16 w-16 text-rayahen-blue mx-auto relative z-10" 
+                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
+                  <Shield className="h-16 w-16 text-blue-700 absolute" 
                     style={{
-                      filter: 'drop-shadow(0 4px 6px rgba(59, 130, 246, 0.4)) drop-shadow(0 8px 12px rgba(59, 130, 246, 0.3)) drop-shadow(0 12px 20px rgba(59, 130, 246, 0.2))',
-                      transform: 'perspective(800px) rotateX(10deg)',
+                      transform: 'translateZ(0px)',
+                      strokeWidth: 2.5,
+                      filter: 'drop-shadow(4px 4px 8px rgba(29, 78, 216, 0.6))'
+                    }} 
+                  />
+                  <Shield className="h-16 w-16 text-blue-500 absolute" 
+                    style={{
+                      transform: 'translate(2px, 2px)',
+                      strokeWidth: 2.3,
+                      opacity: 0.8
+                    }} 
+                  />
+                  <Shield className="h-16 w-16 text-blue-300 absolute" 
+                    style={{
+                      transform: 'translate(4px, 4px)',
+                      strokeWidth: 2,
+                      opacity: 0.5
+                    }} 
+                  />
+                  <Shield className="h-16 w-16 text-rayahen-blue relative z-10" 
+                    style={{
                       strokeWidth: 2.5
                     }} 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
                 <p className="text-muted-foreground">
@@ -204,15 +222,33 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit">
-                  <Target className="h-16 w-16 text-rayahen-green mx-auto relative z-10" 
+                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
+                  <Target className="h-16 w-16 text-green-700 absolute" 
                     style={{
-                      filter: 'drop-shadow(0 4px 6px rgba(34, 197, 94, 0.4)) drop-shadow(0 8px 12px rgba(34, 197, 94, 0.3)) drop-shadow(0 12px 20px rgba(34, 197, 94, 0.2))',
-                      transform: 'perspective(800px) rotateX(10deg)',
+                      transform: 'translateZ(0px)',
+                      strokeWidth: 2.5,
+                      filter: 'drop-shadow(4px 4px 8px rgba(21, 128, 61, 0.6))'
+                    }} 
+                  />
+                  <Target className="h-16 w-16 text-green-500 absolute" 
+                    style={{
+                      transform: 'translate(2px, 2px)',
+                      strokeWidth: 2.3,
+                      opacity: 0.8
+                    }} 
+                  />
+                  <Target className="h-16 w-16 text-green-300 absolute" 
+                    style={{
+                      transform: 'translate(4px, 4px)',
+                      strokeWidth: 2,
+                      opacity: 0.5
+                    }} 
+                  />
+                  <Target className="h-16 w-16 text-rayahen-green relative z-10" 
+                    style={{
                       strokeWidth: 2.5
                     }} 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
                 <p className="text-muted-foreground">
@@ -223,15 +259,33 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit">
-                  <Users className="h-16 w-16 text-rayahen-blue mx-auto relative z-10" 
+                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
+                  <Users className="h-16 w-16 text-blue-700 absolute" 
                     style={{
-                      filter: 'drop-shadow(0 4px 6px rgba(59, 130, 246, 0.4)) drop-shadow(0 8px 12px rgba(59, 130, 246, 0.3)) drop-shadow(0 12px 20px rgba(59, 130, 246, 0.2))',
-                      transform: 'perspective(800px) rotateX(10deg)',
+                      transform: 'translateZ(0px)',
+                      strokeWidth: 2.5,
+                      filter: 'drop-shadow(4px 4px 8px rgba(29, 78, 216, 0.6))'
+                    }} 
+                  />
+                  <Users className="h-16 w-16 text-blue-500 absolute" 
+                    style={{
+                      transform: 'translate(2px, 2px)',
+                      strokeWidth: 2.3,
+                      opacity: 0.8
+                    }} 
+                  />
+                  <Users className="h-16 w-16 text-blue-300 absolute" 
+                    style={{
+                      transform: 'translate(4px, 4px)',
+                      strokeWidth: 2,
+                      opacity: 0.5
+                    }} 
+                  />
+                  <Users className="h-16 w-16 text-rayahen-blue relative z-10" 
+                    style={{
                       strokeWidth: 2.5
                     }} 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
                 <p className="text-muted-foreground">
@@ -242,15 +296,33 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit">
-                  <Music className="h-16 w-16 text-rayahen-green mx-auto relative z-10" 
+                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
+                  <Music className="h-16 w-16 text-green-700 absolute" 
                     style={{
-                      filter: 'drop-shadow(0 4px 6px rgba(34, 197, 94, 0.4)) drop-shadow(0 8px 12px rgba(34, 197, 94, 0.3)) drop-shadow(0 12px 20px rgba(34, 197, 94, 0.2))',
-                      transform: 'perspective(800px) rotateX(10deg)',
+                      transform: 'translateZ(0px)',
+                      strokeWidth: 2.5,
+                      filter: 'drop-shadow(4px 4px 8px rgba(21, 128, 61, 0.6))'
+                    }} 
+                  />
+                  <Music className="h-16 w-16 text-green-500 absolute" 
+                    style={{
+                      transform: 'translate(2px, 2px)',
+                      strokeWidth: 2.3,
+                      opacity: 0.8
+                    }} 
+                  />
+                  <Music className="h-16 w-16 text-green-300 absolute" 
+                    style={{
+                      transform: 'translate(4px, 4px)',
+                      strokeWidth: 2,
+                      opacity: 0.5
+                    }} 
+                  />
+                  <Music className="h-16 w-16 text-rayahen-green relative z-10" 
+                    style={{
                       strokeWidth: 2.5
                     }} 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
                 <p className="text-muted-foreground">
