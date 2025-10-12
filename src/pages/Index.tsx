@@ -205,16 +205,6 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <Star className="h-12 w-12 text-rayahen-orange mx-auto mb-4" />
-                <h3 className="text-xl font-bold mb-3 text-rayahen-orange">جودة مرضية</h3>
-                <p className="text-muted-foreground">
-                  أعمال جودتها بين الممتازة والمقبولة
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center hover:shadow-lg transition-shadow">
-              <CardContent className="p-8">
                 <Users className="h-12 w-12 text-rayahen-blue mx-auto mb-4" />
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
                 <p className="text-muted-foreground">
