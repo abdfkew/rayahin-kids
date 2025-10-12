@@ -5,10 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
-import { ShieldIcon3D } from '@/components/3d/ShieldIcon3D';
-import { TargetIcon3D } from '@/components/3d/TargetIcon3D';
-import { UsersIcon3D } from '@/components/3d/UsersIcon3D';
-import { MusicIcon3D } from '@/components/3d/MusicIcon3D';
 
 const Index = () => {
   const { toast } = useToast();
@@ -189,7 +185,16 @@ const Index = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <ShieldIcon3D />
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Shield className="h-16 w-16 text-rayahen-blue mx-auto relative z-10" 
+                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(59, 130, 246, 0.4)) drop-shadow(0 8px 12px rgba(59, 130, 246, 0.3)) drop-shadow(0 12px 20px rgba(59, 130, 246, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
+                      strokeWidth: 2.5
+                    }} 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue/30 to-transparent blur-xl scale-110 -z-10" />
+                </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
                 <p className="text-muted-foreground">
                   خالٍ من الموسيقى والمحتوى غير المناسب، مراجع من جهات موثوقة
@@ -199,7 +204,16 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <TargetIcon3D />
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Target className="h-16 w-16 text-rayahen-green mx-auto relative z-10" 
+                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(34, 197, 94, 0.4)) drop-shadow(0 8px 12px rgba(34, 197, 94, 0.3)) drop-shadow(0 12px 20px rgba(34, 197, 94, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
+                      strokeWidth: 2.5
+                    }} 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green/30 to-transparent blur-xl scale-110 -z-10" />
+                </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
                 <p className="text-muted-foreground">
                   يجمع بين التسلية والفائدة التعليمية والتربوية
@@ -209,7 +223,16 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <UsersIcon3D />
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Users className="h-16 w-16 text-rayahen-blue mx-auto relative z-10" 
+                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(59, 130, 246, 0.4)) drop-shadow(0 8px 12px rgba(59, 130, 246, 0.3)) drop-shadow(0 12px 20px rgba(59, 130, 246, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
+                      strokeWidth: 2.5
+                    }} 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue/30 to-transparent blur-xl scale-110 -z-10" />
+                </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
                 <p className="text-muted-foreground">
                   محتوى مناسب لكل فئة عمرية
@@ -219,7 +242,16 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <MusicIcon3D />
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Music className="h-16 w-16 text-rayahen-green mx-auto relative z-10" 
+                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(34, 197, 94, 0.4)) drop-shadow(0 8px 12px rgba(34, 197, 94, 0.3)) drop-shadow(0 12px 20px rgba(34, 197, 94, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
+                      strokeWidth: 2.5
+                    }} 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green/30 to-transparent blur-xl scale-110 -z-10" />
+                </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
                 <p className="text-muted-foreground">
                   كرتون، أناشيد، فواصل، برامج تعليمية متنوعة، إضافة إلى تطبيقات مفيدة
