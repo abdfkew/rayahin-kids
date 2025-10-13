@@ -345,56 +345,128 @@ const Index = () => {
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <CardHeader className="pb-4">
-                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-orange rounded-full flex items-center justify-center">
-                  <span className="text-2xl font-bold text-white">3-5</span>
+            {/* Card 1: 3-5 Years */}
+            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+              <Card className="relative text-center overflow-hidden border-2 border-rayahen-orange/20 hover:border-rayahen-orange/40 transition-all duration-300" 
+                    style={{ 
+                      borderRadius: '24px 8px 24px 8px',
+                      boxShadow: '0 8px 24px rgba(253, 115, 87, 0.15), 0 4px 12px rgba(253, 115, 87, 0.1)'
+                    }}>
+                {/* Decorative Background Element */}
+                <div className="absolute top-0 right-0 w-32 h-32 opacity-5">
+                  <Star className="w-full h-full text-rayahen-orange" fill="currentColor" />
                 </div>
-                <CardTitle className="text-xl text-rayahen-orange">3-5 سنوات</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
-                  محتوى تعليمي وترفيهي مناسب للأطفال الصغار
-                </p>
-                <Button asChild className="w-full bg-rayahen-orange hover:bg-rayahen-orange/90">
-                  <Link to="/age-3-5" className="animate-fade-in">استكشف المحتوى</Link>
-                </Button>
-              </CardContent>
-            </Card>
+                
+                <CardHeader className="pb-4 relative">
+                  {/* Enhanced 3D Circle Badge - Partially Integrated */}
+                  <div className="mx-auto -mt-10 mb-6 w-20 h-20 relative">
+                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-orange to-rayahen-red rounded-full shadow-[0_8px_20px_rgba(253,115,87,0.4)]" 
+                         style={{ 
+                           transform: 'translateY(0px)',
+                           boxShadow: '0 8px 20px rgba(253, 115, 87, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.3)'
+                         }}>
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="text-3xl font-bold text-white drop-shadow-md">3-5</span>
+                      </div>
+                    </div>
+                  </div>
+                  <CardTitle className="text-xl font-bold text-rayahen-orange">3-5 سنوات</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 pb-6">
+                  <p className="text-muted-foreground leading-relaxed">
+                    محتوى تعليمي وترفيهي مناسب للأطفال الصغار
+                  </p>
+                  <Button asChild className="w-full bg-gradient-to-r from-rayahen-orange to-rayahen-red hover:shadow-lg hover:scale-105 transition-all duration-300 group">
+                    <Link to="/age-3-5" className="flex items-center justify-center gap-2">
+                      استكشف المحتوى
+                      <Star className="h-4 w-4 group-hover:rotate-12 transition-transform" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
 
-            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <CardHeader className="pb-4">
-                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-green rounded-full flex items-center justify-center">
-                  <span className="text-2xl font-bold text-white">6-8</span>
+            {/* Card 2: 6-8 Years */}
+            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+              <Card className="relative text-center overflow-hidden border-2 border-rayahen-green/20 hover:border-rayahen-green/40 transition-all duration-300" 
+                    style={{ 
+                      borderRadius: '8px 24px 8px 24px',
+                      boxShadow: '0 8px 24px rgba(52, 168, 83, 0.15), 0 4px 12px rgba(52, 168, 83, 0.1)'
+                    }}>
+                {/* Decorative Background Element */}
+                <div className="absolute top-0 left-0 w-32 h-32 opacity-5">
+                  <Heart className="w-full h-full text-rayahen-green" fill="currentColor" />
                 </div>
-                <CardTitle className="text-xl text-rayahen-green">6-8 سنوات</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
-                  محتوى تعليمي وترفيهي مناسب للأطفال الصغار
-                </p>
-                <Button asChild className="w-full bg-rayahen-green hover:bg-rayahen-green/90">
-                  <Link to="/age-6-8" className="animate-fade-in">استكشف المحتوى</Link>
-                </Button>
-              </CardContent>
-            </Card>
+                
+                <CardHeader className="pb-4 relative">
+                  {/* Enhanced 3D Circle Badge - Partially Integrated */}
+                  <div className="mx-auto -mt-10 mb-6 w-20 h-20 relative">
+                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green to-emerald-600 rounded-full shadow-[0_8px_20px_rgba(52,168,83,0.4)]" 
+                         style={{ 
+                           transform: 'translateY(0px)',
+                           boxShadow: '0 8px 20px rgba(52, 168, 83, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.3)'
+                         }}>
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="text-3xl font-bold text-white drop-shadow-md">6-8</span>
+                      </div>
+                    </div>
+                  </div>
+                  <CardTitle className="text-xl font-bold text-rayahen-green">6-8 سنوات</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 pb-6">
+                  <p className="text-muted-foreground leading-relaxed">
+                    محتوى تعليمي وترفيهي مناسب للأطفال الصغار
+                  </p>
+                  <Button asChild className="w-full bg-gradient-to-r from-rayahen-green to-emerald-600 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
+                    <Link to="/age-6-8" className="flex items-center justify-center gap-2">
+                      استكشف المحتوى
+                      <Heart className="h-4 w-4 group-hover:scale-110 transition-transform" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
 
-            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-              <CardHeader className="pb-4">
-                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-blue rounded-full flex items-center justify-center">
-                  <span className="text-2xl font-bold text-white">9+</span>
+            {/* Card 3: 9+ Years */}
+            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+              <Card className="relative text-center overflow-hidden border-2 border-rayahen-blue/20 hover:border-rayahen-blue/40 transition-all duration-300" 
+                    style={{ 
+                      borderRadius: '24px 8px 24px 8px',
+                      boxShadow: '0 8px 24px rgba(66, 153, 225, 0.15), 0 4px 12px rgba(66, 153, 225, 0.1)'
+                    }}>
+                {/* Decorative Background Element */}
+                <div className="absolute bottom-0 right-0 w-32 h-32 opacity-5">
+                  <Star className="w-full h-full text-rayahen-blue" fill="currentColor" />
                 </div>
-                <CardTitle className="text-xl text-rayahen-blue">9+ سنوات</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
-                  محتوى مخصص للأطفال الأكبر سناً
-                </p>
-                <Button asChild className="w-full bg-rayahen-blue hover:bg-rayahen-blue/90">
-                  <Link to="/age-9-plus" className="animate-fade-in">استكشف المحتوى</Link>
-                </Button>
-              </CardContent>
-            </Card>
+                
+                <CardHeader className="pb-4 relative">
+                  {/* Enhanced 3D Circle Badge - Partially Integrated */}
+                  <div className="mx-auto -mt-10 mb-6 w-20 h-20 relative">
+                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue to-blue-700 rounded-full shadow-[0_8px_20px_rgba(66,153,225,0.4)]" 
+                         style={{ 
+                           transform: 'translateY(0px)',
+                           boxShadow: '0 8px 20px rgba(66, 153, 225, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.3)'
+                         }}>
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="text-3xl font-bold text-white drop-shadow-md">9+</span>
+                      </div>
+                    </div>
+                  </div>
+                  <CardTitle className="text-xl font-bold text-rayahen-blue">9+ سنوات</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 pb-6">
+                  <p className="text-muted-foreground leading-relaxed">
+                    محتوى مخصص للأطفال الأكبر سناً
+                  </p>
+                  <Button asChild className="w-full bg-gradient-to-r from-rayahen-blue to-blue-700 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
+                    <Link to="/age-9-plus" className="flex items-center justify-center gap-2">
+                      استكشف المحتوى
+                      <Star className="h-4 w-4 group-hover:rotate-12 transition-transform" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </div>
       </section>
