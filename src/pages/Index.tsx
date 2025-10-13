@@ -335,7 +335,7 @@ const Index = () => {
       </section>
 
       {/* Age Groups Section */}
-      <section className="py-16 bg-gradient-to-b from-rayahen-light-orange to-rayahen-light-green">
+      <section className="py-16 bg-gradient-to-b from-rayahen-light-blue to-rayahen-light-green">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-6 text-rayahen-orange">
             الفئات العمرية
