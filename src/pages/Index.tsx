@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Shield, Target, Users, Music, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
+import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 
@@ -185,33 +185,15 @@ const Index = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
-                  <Shield className="h-16 w-16 text-blue-700 absolute" 
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Shield className="h-16 w-16 text-rayahen-blue mx-auto relative z-10" 
                     style={{
-                      transform: 'translateZ(0px)',
-                      strokeWidth: 2.5,
-                      filter: 'drop-shadow(4px 4px 8px rgba(29, 78, 216, 0.6))'
-                    }} 
-                  />
-                  <Shield className="h-16 w-16 text-blue-500 absolute" 
-                    style={{
-                      transform: 'translate(2px, 2px)',
-                      strokeWidth: 2.3,
-                      opacity: 0.8
-                    }} 
-                  />
-                  <Shield className="h-16 w-16 text-blue-300 absolute" 
-                    style={{
-                      transform: 'translate(4px, 4px)',
-                      strokeWidth: 2,
-                      opacity: 0.5
-                    }} 
-                  />
-                  <Shield className="h-16 w-16 text-rayahen-blue relative z-10" 
-                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(59, 130, 246, 0.4)) drop-shadow(0 8px 12px rgba(59, 130, 246, 0.3)) drop-shadow(0 12px 20px rgba(59, 130, 246, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
                       strokeWidth: 2.5
                     }} 
                   />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">محتوى آمن</h3>
                 <p className="text-muted-foreground">
@@ -222,33 +204,15 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
-                  <Target className="h-16 w-16 text-green-700 absolute" 
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Target className="h-16 w-16 text-rayahen-green mx-auto relative z-10" 
                     style={{
-                      transform: 'translateZ(0px)',
-                      strokeWidth: 2.5,
-                      filter: 'drop-shadow(4px 4px 8px rgba(21, 128, 61, 0.6))'
-                    }} 
-                  />
-                  <Target className="h-16 w-16 text-green-500 absolute" 
-                    style={{
-                      transform: 'translate(2px, 2px)',
-                      strokeWidth: 2.3,
-                      opacity: 0.8
-                    }} 
-                  />
-                  <Target className="h-16 w-16 text-green-300 absolute" 
-                    style={{
-                      transform: 'translate(4px, 4px)',
-                      strokeWidth: 2,
-                      opacity: 0.5
-                    }} 
-                  />
-                  <Target className="h-16 w-16 text-rayahen-green relative z-10" 
-                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(34, 197, 94, 0.4)) drop-shadow(0 8px 12px rgba(34, 197, 94, 0.3)) drop-shadow(0 12px 20px rgba(34, 197, 94, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
                       strokeWidth: 2.5
                     }} 
                   />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">هادف ومفيد</h3>
                 <p className="text-muted-foreground">
@@ -259,33 +223,15 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
-                  <Users className="h-16 w-16 text-blue-700 absolute" 
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Users className="h-16 w-16 text-rayahen-blue mx-auto relative z-10" 
                     style={{
-                      transform: 'translateZ(0px)',
-                      strokeWidth: 2.5,
-                      filter: 'drop-shadow(4px 4px 8px rgba(29, 78, 216, 0.6))'
-                    }} 
-                  />
-                  <Users className="h-16 w-16 text-blue-500 absolute" 
-                    style={{
-                      transform: 'translate(2px, 2px)',
-                      strokeWidth: 2.3,
-                      opacity: 0.8
-                    }} 
-                  />
-                  <Users className="h-16 w-16 text-blue-300 absolute" 
-                    style={{
-                      transform: 'translate(4px, 4px)',
-                      strokeWidth: 2,
-                      opacity: 0.5
-                    }} 
-                  />
-                  <Users className="h-16 w-16 text-rayahen-blue relative z-10" 
-                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(59, 130, 246, 0.4)) drop-shadow(0 8px 12px rgba(59, 130, 246, 0.3)) drop-shadow(0 12px 20px rgba(59, 130, 246, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
                       strokeWidth: 2.5
                     }} 
                   />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-blue">مقسم بالعمر</h3>
                 <p className="text-muted-foreground">
@@ -296,33 +242,15 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
-                  <Music className="h-16 w-16 text-green-700 absolute" 
+                <div className="relative mb-4 mx-auto w-fit">
+                  <Music className="h-16 w-16 text-rayahen-green mx-auto relative z-10" 
                     style={{
-                      transform: 'translateZ(0px)',
-                      strokeWidth: 2.5,
-                      filter: 'drop-shadow(4px 4px 8px rgba(21, 128, 61, 0.6))'
-                    }} 
-                  />
-                  <Music className="h-16 w-16 text-green-500 absolute" 
-                    style={{
-                      transform: 'translate(2px, 2px)',
-                      strokeWidth: 2.3,
-                      opacity: 0.8
-                    }} 
-                  />
-                  <Music className="h-16 w-16 text-green-300 absolute" 
-                    style={{
-                      transform: 'translate(4px, 4px)',
-                      strokeWidth: 2,
-                      opacity: 0.5
-                    }} 
-                  />
-                  <Music className="h-16 w-16 text-rayahen-green relative z-10" 
-                    style={{
+                      filter: 'drop-shadow(0 4px 6px rgba(34, 197, 94, 0.4)) drop-shadow(0 8px 12px rgba(34, 197, 94, 0.3)) drop-shadow(0 12px 20px rgba(34, 197, 94, 0.2))',
+                      transform: 'perspective(800px) rotateX(10deg)',
                       strokeWidth: 2.5
                     }} 
                   />
+                  <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green/30 to-transparent blur-xl scale-110 -z-10" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
                 <p className="text-muted-foreground">
@@ -345,122 +273,56 @@ const Index = () => {
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Card 1: 3-5 Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-              <Card className="relative text-center overflow-hidden border-2 border-rayahen-orange/20 hover:border-rayahen-orange/40 transition-all duration-300" 
-                    style={{ 
-                      borderRadius: '24px 8px 24px 8px',
-                      boxShadow: '0 8px 24px rgba(253, 115, 87, 0.15), 0 4px 12px rgba(253, 115, 87, 0.1)'
-                    }}>
-                {/* Decorative Gradient Background */}
-                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-orange/10 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-rayahen-pink/10 to-transparent rounded-full blur-xl"></div>
-                
-                <CardHeader className="pb-4 relative pt-8">
-                  {/* Enhanced 3D Circle Badge */}
-                  <div className="mx-auto mb-6 w-24 h-24 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-orange to-rayahen-red rounded-full" 
-                         style={{ 
-                           boxShadow: '0 10px 25px rgba(253, 115, 87, 0.35), inset 0 -5px 10px rgba(0, 0, 0, 0.2), inset 0 3px 6px rgba(255, 255, 255, 0.4)'
-                         }}>
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white drop-shadow-lg">3-5</span>
-                      </div>
-                    </div>
-                  </div>
-                  <CardTitle className="text-xl font-bold text-rayahen-orange">3-5 سنوات</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 pb-6">
-                  <p className="text-muted-foreground leading-relaxed">
-                    محتوى تعليمي وترفيهي مناسب للأطفال الصغار
-                  </p>
-                  <Button asChild className="w-full bg-gradient-to-r from-rayahen-orange to-rayahen-red hover:shadow-lg hover:scale-105 transition-all duration-300 group">
-                    <Link to="/age-3-5" className="flex items-center justify-center gap-2">
-                      استكشف المحتوى
-                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <CardHeader className="pb-4">
+                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-orange rounded-full flex items-center justify-center">
+                  <span className="text-2xl font-bold text-white">3-5</span>
+                </div>
+                <CardTitle className="text-xl text-rayahen-orange">3-5 سنوات</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  محتوى تعليمي وترفيهي مناسب للأطفال الصغار
+                </p>
+                <Button asChild className="w-full bg-rayahen-orange hover:bg-rayahen-orange/90">
+                  <Link to="/age-3-5" className="animate-fade-in">استكشف المحتوى</Link>
+                </Button>
+              </CardContent>
+            </Card>
 
-            {/* Card 2: 6-8 Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-              <Card className="relative text-center overflow-hidden border-2 border-rayahen-green/20 hover:border-rayahen-green/40 transition-all duration-300" 
-                    style={{ 
-                      borderRadius: '8px 24px 8px 24px',
-                      boxShadow: '0 8px 24px rgba(52, 168, 83, 0.15), 0 4px 12px rgba(52, 168, 83, 0.1)'
-                    }}>
-                {/* Decorative Gradient Background */}
-                <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-bl from-rayahen-green/10 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-emerald-300/10 to-transparent rounded-full blur-xl"></div>
-                
-                <CardHeader className="pb-4 relative pt-8">
-                  {/* Enhanced 3D Circle Badge */}
-                  <div className="mx-auto mb-6 w-24 h-24 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green to-emerald-600 rounded-full" 
-                         style={{ 
-                           boxShadow: '0 10px 25px rgba(52, 168, 83, 0.35), inset 0 -5px 10px rgba(0, 0, 0, 0.2), inset 0 3px 6px rgba(255, 255, 255, 0.4)'
-                         }}>
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white drop-shadow-lg">6-8</span>
-                      </div>
-                    </div>
-                  </div>
-                  <CardTitle className="text-xl font-bold text-rayahen-green">6-8 سنوات</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 pb-6">
-                  <p className="text-muted-foreground leading-relaxed">
-                    محتوى تعليمي وترفيهي مناسب للأطفال الصغار
-                  </p>
-                  <Button asChild className="w-full bg-gradient-to-r from-rayahen-green to-emerald-600 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
-                    <Link to="/age-6-8" className="flex items-center justify-center gap-2">
-                      استكشف المحتوى
-                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <CardHeader className="pb-4">
+                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-green rounded-full flex items-center justify-center">
+                  <span className="text-2xl font-bold text-white">6-8</span>
+                </div>
+                <CardTitle className="text-xl text-rayahen-green">6-8 سنوات</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  محتوى تعليمي وترفيهي مناسب للأطفال الصغار
+                </p>
+                <Button asChild className="w-full bg-rayahen-green hover:bg-rayahen-green/90">
+                  <Link to="/age-6-8" className="animate-fade-in">استكشف المحتوى</Link>
+                </Button>
+              </CardContent>
+            </Card>
 
-            {/* Card 3: 9+ Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
-              <Card className="relative text-center overflow-hidden border-2 border-rayahen-blue/20 hover:border-rayahen-blue/40 transition-all duration-300" 
-                    style={{ 
-                      borderRadius: '24px 8px 24px 8px',
-                      boxShadow: '0 8px 24px rgba(66, 153, 225, 0.15), 0 4px 12px rgba(66, 153, 225, 0.1)'
-                    }}>
-                {/* Decorative Gradient Background */}
-                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-blue/10 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-blue-300/10 to-transparent rounded-full blur-xl"></div>
-                
-                <CardHeader className="pb-4 relative pt-8">
-                  {/* Enhanced 3D Circle Badge */}
-                  <div className="mx-auto mb-6 w-24 h-24 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue to-blue-700 rounded-full" 
-                         style={{ 
-                           boxShadow: '0 10px 25px rgba(66, 153, 225, 0.35), inset 0 -5px 10px rgba(0, 0, 0, 0.2), inset 0 3px 6px rgba(255, 255, 255, 0.4)'
-                         }}>
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white drop-shadow-lg">9+</span>
-                      </div>
-                    </div>
-                  </div>
-                  <CardTitle className="text-xl font-bold text-rayahen-blue">9+ سنوات</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 pb-6">
-                  <p className="text-muted-foreground leading-relaxed">
-                    محتوى مخصص للأطفال الأكبر سناً
-                  </p>
-                  <Button asChild className="w-full bg-gradient-to-r from-rayahen-blue to-blue-700 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
-                    <Link to="/age-9-plus" className="flex items-center justify-center gap-2">
-                      استكشف المحتوى
-                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <Card className="text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <CardHeader className="pb-4">
+                <div className="mx-auto mb-4 w-16 h-16 bg-rayahen-blue rounded-full flex items-center justify-center">
+                  <span className="text-2xl font-bold text-white">9+</span>
+                </div>
+                <CardTitle className="text-xl text-rayahen-blue">9+ سنوات</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  محتوى مخصص للأطفال الأكبر سناً
+                </p>
+                <Button asChild className="w-full bg-rayahen-blue hover:bg-rayahen-blue/90">
+                  <Link to="/age-9-plus" className="animate-fade-in">استكشف المحتوى</Link>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
