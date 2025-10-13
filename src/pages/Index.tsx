@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Star, Shield, Target, Users, Music, Heart, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
+import { Shield, Target, Users, Music, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 
@@ -352,21 +352,19 @@ const Index = () => {
                       borderRadius: '24px 8px 24px 8px',
                       boxShadow: '0 8px 24px rgba(253, 115, 87, 0.15), 0 4px 12px rgba(253, 115, 87, 0.1)'
                     }}>
-                {/* Decorative Background Element */}
-                <div className="absolute top-0 right-0 w-32 h-32 opacity-5">
-                  <Star className="w-full h-full text-rayahen-orange" fill="currentColor" />
-                </div>
+                {/* Decorative Gradient Background */}
+                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-orange/10 to-transparent rounded-full blur-2xl"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-rayahen-pink/10 to-transparent rounded-full blur-xl"></div>
                 
-                <CardHeader className="pb-4 relative">
-                  {/* Enhanced 3D Circle Badge - Partially Integrated */}
-                  <div className="mx-auto -mt-10 mb-6 w-20 h-20 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-orange to-rayahen-red rounded-full shadow-[0_8px_20px_rgba(253,115,87,0.4)]" 
+                <CardHeader className="pb-4 relative pt-8">
+                  {/* Enhanced 3D Circle Badge */}
+                  <div className="mx-auto mb-6 w-24 h-24 relative">
+                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-orange to-rayahen-red rounded-full" 
                          style={{ 
-                           transform: 'translateY(0px)',
-                           boxShadow: '0 8px 20px rgba(253, 115, 87, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.3)'
+                           boxShadow: '0 10px 25px rgba(253, 115, 87, 0.35), inset 0 -5px 10px rgba(0, 0, 0, 0.2), inset 0 3px 6px rgba(255, 255, 255, 0.4)'
                          }}>
                       <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white drop-shadow-md">3-5</span>
+                        <span className="text-3xl font-bold text-white drop-shadow-lg">3-5</span>
                       </div>
                     </div>
                   </div>
@@ -379,7 +377,7 @@ const Index = () => {
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-orange to-rayahen-red hover:shadow-lg hover:scale-105 transition-all duration-300 group">
                     <Link to="/age-3-5" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
-                      <Star className="h-4 w-4 group-hover:rotate-12 transition-transform" />
+                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
                     </Link>
                   </Button>
                 </CardContent>
@@ -393,21 +391,19 @@ const Index = () => {
                       borderRadius: '8px 24px 8px 24px',
                       boxShadow: '0 8px 24px rgba(52, 168, 83, 0.15), 0 4px 12px rgba(52, 168, 83, 0.1)'
                     }}>
-                {/* Decorative Background Element */}
-                <div className="absolute top-0 left-0 w-32 h-32 opacity-5">
-                  <Heart className="w-full h-full text-rayahen-green" fill="currentColor" />
-                </div>
+                {/* Decorative Gradient Background */}
+                <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-bl from-rayahen-green/10 to-transparent rounded-full blur-2xl"></div>
+                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-emerald-300/10 to-transparent rounded-full blur-xl"></div>
                 
-                <CardHeader className="pb-4 relative">
-                  {/* Enhanced 3D Circle Badge - Partially Integrated */}
-                  <div className="mx-auto -mt-10 mb-6 w-20 h-20 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green to-emerald-600 rounded-full shadow-[0_8px_20px_rgba(52,168,83,0.4)]" 
+                <CardHeader className="pb-4 relative pt-8">
+                  {/* Enhanced 3D Circle Badge */}
+                  <div className="mx-auto mb-6 w-24 h-24 relative">
+                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green to-emerald-600 rounded-full" 
                          style={{ 
-                           transform: 'translateY(0px)',
-                           boxShadow: '0 8px 20px rgba(52, 168, 83, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.3)'
+                           boxShadow: '0 10px 25px rgba(52, 168, 83, 0.35), inset 0 -5px 10px rgba(0, 0, 0, 0.2), inset 0 3px 6px rgba(255, 255, 255, 0.4)'
                          }}>
                       <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white drop-shadow-md">6-8</span>
+                        <span className="text-3xl font-bold text-white drop-shadow-lg">6-8</span>
                       </div>
                     </div>
                   </div>
@@ -420,7 +416,7 @@ const Index = () => {
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-green to-emerald-600 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
                     <Link to="/age-6-8" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
-                      <Heart className="h-4 w-4 group-hover:scale-110 transition-transform" />
+                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
                     </Link>
                   </Button>
                 </CardContent>
@@ -434,21 +430,19 @@ const Index = () => {
                       borderRadius: '24px 8px 24px 8px',
                       boxShadow: '0 8px 24px rgba(66, 153, 225, 0.15), 0 4px 12px rgba(66, 153, 225, 0.1)'
                     }}>
-                {/* Decorative Background Element */}
-                <div className="absolute bottom-0 right-0 w-32 h-32 opacity-5">
-                  <Star className="w-full h-full text-rayahen-blue" fill="currentColor" />
-                </div>
+                {/* Decorative Gradient Background */}
+                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-blue/10 to-transparent rounded-full blur-2xl"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-blue-300/10 to-transparent rounded-full blur-xl"></div>
                 
-                <CardHeader className="pb-4 relative">
-                  {/* Enhanced 3D Circle Badge - Partially Integrated */}
-                  <div className="mx-auto -mt-10 mb-6 w-20 h-20 relative">
-                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue to-blue-700 rounded-full shadow-[0_8px_20px_rgba(66,153,225,0.4)]" 
+                <CardHeader className="pb-4 relative pt-8">
+                  {/* Enhanced 3D Circle Badge */}
+                  <div className="mx-auto mb-6 w-24 h-24 relative">
+                    <div className="absolute inset-0 bg-gradient-to-br from-rayahen-blue to-blue-700 rounded-full" 
                          style={{ 
-                           transform: 'translateY(0px)',
-                           boxShadow: '0 8px 20px rgba(66, 153, 225, 0.4), inset 0 -4px 8px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.3)'
+                           boxShadow: '0 10px 25px rgba(66, 153, 225, 0.35), inset 0 -5px 10px rgba(0, 0, 0, 0.2), inset 0 3px 6px rgba(255, 255, 255, 0.4)'
                          }}>
                       <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white drop-shadow-md">9+</span>
+                        <span className="text-3xl font-bold text-white drop-shadow-lg">9+</span>
                       </div>
                     </div>
                   </div>
@@ -461,7 +455,7 @@ const Index = () => {
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-blue to-blue-700 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
                     <Link to="/age-9-plus" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
-                      <Star className="h-4 w-4 group-hover:rotate-12 transition-transform" />
+                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
                     </Link>
                   </Button>
                 </CardContent>
