@@ -356,10 +356,10 @@ const Index = () => {
                 <div className="absolute inset-0 gradient-overlay-orange pattern-dots-orange pointer-events-none"></div>
                 
                 {/* Decorative Gradient Blobs */}
-                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-orange/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-rayahen-pink/10 to-transparent rounded-full blur-xl pointer-events-none"></div>
+                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-orange/10 to-transparent rounded-full blur-2xl pointer-events-none z-0"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-rayahen-pink/10 to-transparent rounded-full blur-xl pointer-events-none z-0"></div>
                 
-                <CardHeader className="pb-4 relative pt-8">
+                <CardHeader className="pb-4 relative z-10 pt-8">
                   {/* Enhanced 3D Circle Badge */}
                   <div className="mx-auto mb-6 w-24 h-24 relative">
                     <div className="absolute inset-0 bg-gradient-to-br from-rayahen-orange to-rayahen-red rounded-full" 
@@ -373,7 +373,7 @@ const Index = () => {
                   </div>
                   <CardTitle className="text-xl font-bold text-rayahen-orange">3-5 سنوات</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4 pb-6">
+                <CardContent className="space-y-4 pb-6 relative z-10">
                   <p className="text-muted-foreground leading-relaxed">
                     محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                   </p>
@@ -398,10 +398,10 @@ const Index = () => {
                 <div className="absolute inset-0 gradient-overlay-green pattern-dots-green pointer-events-none"></div>
                 
                 {/* Decorative Gradient Blobs */}
-                <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-bl from-rayahen-green/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
-                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-emerald-300/10 to-transparent rounded-full blur-xl pointer-events-none"></div>
+                <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-bl from-rayahen-green/10 to-transparent rounded-full blur-2xl pointer-events-none z-0"></div>
+                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-emerald-300/10 to-transparent rounded-full blur-xl pointer-events-none z-0"></div>
                 
-                <CardHeader className="pb-4 relative pt-8">
+                <CardHeader className="pb-4 relative z-10 pt-8">
                   {/* Enhanced 3D Circle Badge */}
                   <div className="mx-auto mb-6 w-24 h-24 relative">
                     <div className="absolute inset-0 bg-gradient-to-br from-rayahen-green to-emerald-600 rounded-full" 
@@ -415,7 +415,7 @@ const Index = () => {
                   </div>
                   <CardTitle className="text-xl font-bold text-rayahen-green">6-8 سنوات</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4 pb-6">
+                <CardContent className="space-y-4 pb-6 relative z-10">
                   <p className="text-muted-foreground leading-relaxed">
                     محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                   </p>
@@ -440,8 +440,8 @@ const Index = () => {
                 <div className="absolute inset-0 gradient-overlay-blue pattern-dots-blue pointer-events-none"></div>
                 
                 {/* Decorative Gradient Blobs */}
-                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-blue/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-blue-300/10 to-transparent rounded-full blur-xl pointer-events-none"></div>
+                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-blue/10 to-transparent rounded-full blur-2xl pointer-events-none z-0"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-blue-300/10 to-transparent rounded-full blur-xl pointer-events-none z-0"></div>
                 
                 <CardHeader className="pb-4 relative pt-8">
                   {/* Enhanced 3D Circle Badge */}
