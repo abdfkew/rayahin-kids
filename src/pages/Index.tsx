@@ -40,7 +40,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange via-background to-rayahen-light-green">
+    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue via-background to-rayahen-light-green">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
