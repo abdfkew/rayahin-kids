@@ -8,70 +8,71 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Magical Childhood Colors - Light Mode */
+    /* Magical Childhood Colors - Light Mode - Enhanced */
     --background: 204 100% 99%;
-    --foreground: 220 15% 20%;
+    --foreground: 220 20% 15%;
 
     /* Dreamy card styling */
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 20%;
+    --card-foreground: 220 20% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 20%;
+    --popover-foreground: 220 20% 15%;
 
     /* Coral Sunset Primary - warm and inviting */
-    --primary: 14 100% 64%;
+    --primary: 14 100% 60%;
     --primary-foreground: 0 0% 100%;
 
     /* Ocean Breeze Secondary - calming teal */
-    --secondary: 172 100% 41%;
+    --secondary: 172 100% 38%;
     --secondary-foreground: 0 0% 100%;
 
     /* Golden Hour Accent - warm yellow */
-    --accent: 45 100% 62%;
-    --accent-foreground: 220 15% 20%;
+    --accent: 45 100% 58%;
+    --accent-foreground: 220 20% 15%;
 
     /* Soft Cloud backgrounds */
     --muted: 204 40% 96%;
-    --muted-foreground: 220 8% 50%;
+    --muted-foreground: 220 15% 40%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
     /* Gentle borders */
-    --border: 204 30% 90%;
-    --input: 204 30% 90%;
-    --ring: 14 100% 64%;
+    --border: 204 30% 88%;
+    --input: 204 30% 88%;
+    --ring: 14 100% 60%;
 
     --radius: 1rem;
     
-    /* Magical Rayaheen Palette */
-    --rayahen-orange: 14 100% 64%;      /* Coral Sunset */
-    --rayahen-red: 0 84% 60%;           /* Light Red */
-    --rayahen-green: 142 71% 45%;       /* Forest Green */
-    --rayahen-blue: 204 100% 59%;       /* Sky Blue */
-    --rayahen-purple: 267 84% 70%;      /* Lavender Magic */
-    --rayahen-yellow: 45 100% 62%;      /* Golden Hour */
-    --rayahen-pink: 330 100% 82%;       /* Cotton Candy */
-    --rayahen-light-green: 142 50% 94%; /* Mint Fresh */
-    --rayahen-light-orange: 14 100% 93%; /* Peach Cream */
-    --rayahen-light-red: 0 100% 95%;    /* Light Red Cream */
-    --rayahen-light-blue: 204 70% 94%;  /* Cloud Blue */
-    --rayahen-light-purple: 267 60% 95%; /* Fairy Dust */
+    /* Magical Rayaheen Palette - Enhanced Vibrancy */
+    --rayahen-orange: 14 100% 58%;      /* Vibrant Coral */
+    --rayahen-red: 0 90% 62%;           /* Bright Red */
+    --rayahen-green: 142 75% 42%;       /* Vivid Green */
+    --rayahen-blue: 204 100% 55%;       /* Bright Sky Blue */
+    --rayahen-purple: 267 85% 68%;      /* Rich Lavender */
+    --rayahen-yellow: 45 100% 58%;      /* Bright Gold */
+    --rayahen-pink: 330 100% 78%;       /* Playful Pink */
+    --rayahen-light-green: 142 55% 92%; /* Fresh Mint */
+    --rayahen-light-orange: 14 100% 91%; /* Soft Peach */
+    --rayahen-light-red: 0 100% 93%;    /* Light Coral */
+    --rayahen-light-blue: 204 75% 92%;  /* Soft Sky */
+    --rayahen-light-purple: 267 65% 93%; /* Soft Lavender */
     
-    /* Enchanting Gradient definitions */
-    --gradient-primary: linear-gradient(135deg, hsl(14 100% 64%) 0%, hsl(330 100% 82%) 50%, hsl(267 84% 70%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(172 100% 41%) 0%, hsl(142 71% 45%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(45 100% 62%) 0%, hsl(14 100% 64%) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(204 100% 99%) 0%, hsl(14 100% 98%) 30%, hsl(267 60% 98%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(14 100% 94%) 0%, hsl(204 70% 94%) 50%, hsl(142 50% 94%) 100%);
+    /* Enchanting Gradient definitions - Enhanced */
+    --gradient-primary: linear-gradient(135deg, hsl(14 100% 58%) 0%, hsl(330 100% 78%) 50%, hsl(267 85% 68%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(172 100% 38%) 0%, hsl(142 75% 42%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(45 100% 58%) 0%, hsl(14 100% 58%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(204 100% 99%) 0%, hsl(14 100% 97%) 30%, hsl(267 65% 97%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(14 100% 91%) 0%, hsl(204 75% 92%) 50%, hsl(142 55% 92%) 100%);
     
-    /* Dreamy Shadow system */
-    --shadow-sm: 0 2px 12px hsl(267 84% 70% / 0.1);
-    --shadow-md: 0 6px 24px hsl(14 100% 64% / 0.15);
-    --shadow-lg: 0 12px 40px hsl(172 100% 41% / 0.2);
-    --shadow-glow: 0 0 32px hsl(330 100% 82% / 0.3);
-    --shadow-magical: 0 8px 32px hsl(267 84% 70% / 0.25);
+    /* Dreamy Shadow system - Enhanced Depth */
+    --shadow-sm: 0 2px 16px hsl(267 85% 68% / 0.12);
+    --shadow-md: 0 6px 28px hsl(14 100% 58% / 0.18);
+    --shadow-lg: 0 12px 48px hsl(172 100% 38% / 0.25);
+    --shadow-glow: 0 0 40px hsl(330 100% 78% / 0.35);
+    --shadow-magical: 0 10px 40px hsl(267 85% 68% / 0.3);
+    --shadow-3d: 0 8px 16px hsl(220 20% 15% / 0.15), 0 4px 8px hsl(220 20% 15% / 0.1);
 
     --sidebar-background: 0 0% 99%;
     --sidebar-foreground: 220 15% 20%;
