@@ -353,8 +353,8 @@ const Index = () => {
                       boxShadow: '0 8px 24px rgba(253, 115, 87, 0.15), 0 4px 12px rgba(253, 115, 87, 0.1)'
                     }}>
                 {/* Decorative Gradient Background */}
-                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-orange/10 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-rayahen-pink/10 to-transparent rounded-full blur-xl"></div>
+                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-orange/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-rayahen-pink/10 to-transparent rounded-full blur-xl pointer-events-none"></div>
                 
                 <CardHeader className="pb-4 relative pt-8">
                   {/* Enhanced 3D Circle Badge */}
@@ -392,8 +392,8 @@ const Index = () => {
                       boxShadow: '0 8px 24px rgba(52, 168, 83, 0.15), 0 4px 12px rgba(52, 168, 83, 0.1)'
                     }}>
                 {/* Decorative Gradient Background */}
-                <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-bl from-rayahen-green/10 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-emerald-300/10 to-transparent rounded-full blur-xl"></div>
+                <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-bl from-rayahen-green/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+                <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-emerald-300/10 to-transparent rounded-full blur-xl pointer-events-none"></div>
                 
                 <CardHeader className="pb-4 relative pt-8">
                   {/* Enhanced 3D Circle Badge */}
@@ -431,8 +431,8 @@ const Index = () => {
                       boxShadow: '0 8px 24px rgba(66, 153, 225, 0.15), 0 4px 12px rgba(66, 153, 225, 0.1)'
                     }}>
                 {/* Decorative Gradient Background */}
-                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-blue/10 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-blue-300/10 to-transparent rounded-full blur-xl"></div>
+                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-rayahen-blue/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-blue-300/10 to-transparent rounded-full blur-xl pointer-events-none"></div>
                 
                 <CardHeader className="pb-4 relative pt-8">
                   {/* Enhanced 3D Circle Badge */}
