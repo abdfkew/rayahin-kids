@@ -377,7 +377,7 @@ const Index = () => {
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-orange to-rayahen-red hover:shadow-lg hover:scale-105 transition-all duration-300 group">
                     <Link to="/age-3-5" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
-                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
+                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform pointer-events-none" />
                     </Link>
                   </Button>
                 </CardContent>
@@ -416,7 +416,7 @@ const Index = () => {
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-green to-emerald-600 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
                     <Link to="/age-6-8" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
-                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
+                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform pointer-events-none" />
                     </Link>
                   </Button>
                 </CardContent>
@@ -455,7 +455,7 @@ const Index = () => {
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-blue to-blue-700 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
                     <Link to="/age-9-plus" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
-                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform" />
+                      <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform pointer-events-none" />
                     </Link>
                   </Button>
                 </CardContent>
