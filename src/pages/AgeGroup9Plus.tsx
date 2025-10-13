@@ -762,9 +762,35 @@ const AgeGroup9Plus = () => {
 
         {/* Works Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-          {filteredWorks.map((work, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader className="pb-3">
+          {filteredWorks.map((work, index) => {
+            const getPatternClass = (type: string) => {
+              switch (type) {
+                case 'كرتون': return 'pattern-dots-orange';
+                case 'فاصل': return 'pattern-grid-blue';
+                case 'برنامج': return 'pattern-dots-green';
+                case 'أناشيد': return 'pattern-grid-yellow';
+                case 'تطبيقات': return 'pattern-dots-purple';
+                default: return '';
+              }
+            };
+            
+            const getGradientClass = (type: string) => {
+              switch (type) {
+                case 'كرتون': return 'gradient-overlay-orange';
+                case 'فاصل': return 'gradient-overlay-blue';
+                case 'برنامج': return 'gradient-overlay-green';
+                case 'أناشيد': return 'gradient-overlay-yellow';
+                case 'تطبيقات': return 'gradient-overlay-purple';
+                default: return '';
+              }
+            };
+
+            return (
+            <Card key={index} className={`relative overflow-hidden hover:shadow-lg transition-shadow ${getPatternClass(work.type)}`}>
+              {/* Gradient Overlay */}
+              <div className={`absolute inset-0 ${getGradientClass(work.type)} pointer-events-none z-0`}></div>
+              
+              <CardHeader className="pb-3 relative z-10">
                 <div className="flex justify-between items-start gap-2">
                   <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
                   <Badge className={getTypeColor(work.type)}>
@@ -772,7 +798,7 @@ const AgeGroup9Plus = () => {
                   </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-3">
+              <CardContent className="space-y-3 relative z-10">
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {work.description}
                 </p>
@@ -828,7 +854,8 @@ const AgeGroup9Plus = () => {
                 )}
               </CardContent>
             </Card>
-          ))}
+            );
+          })}
         </div>
 
         {/* Statistics */}
