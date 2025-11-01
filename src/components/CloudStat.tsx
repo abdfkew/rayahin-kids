@@ -91,17 +91,19 @@ export const CloudStat = ({ value, label, color, delay = 0 }: CloudStatProps) =>
           
           {/* Content on top of cloud */}
           <div className="relative z-10 text-center px-4">
-            <div 
-              className="text-4xl md:text-5xl font-bold mb-1 drop-shadow-md"
-              style={{ color: color }}
-            >
-              {value}
-            </div>
-            <div 
-              className="text-sm md:text-base font-medium opacity-80"
-              style={{ color: color }}
-            >
-              {label}
+            <div className="bg-white/95 backdrop-blur-sm rounded-2xl py-3 px-4 shadow-lg">
+              <div 
+                className="text-4xl md:text-5xl font-bold mb-1"
+                style={{ color: color }}
+              >
+                {value}
+              </div>
+              <div 
+                className="text-sm md:text-base font-semibold"
+                style={{ color: color }}
+              >
+                {label}
+              </div>
             </div>
           </div>
         </div>
