@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ReactNode } from 'react';
 
 interface CloudStatProps {
@@ -10,110 +9,131 @@ interface CloudStatProps {
 
 export const CloudStat = ({ value, label, color, delay = 0 }: CloudStatProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay }}
-      whileHover={{ 
-        scale: 1.05,
-        y: -5,
-        transition: { duration: 0.3 }
-      }}
-      className="relative group"
-    >
-      {/* Floating Animation */}
-      <motion.div
-        animate={{ 
-          y: [0, -8, 0],
+    <div className="relative group perspective-1000">
+      {/* 3D Crystal Card Container */}
+      <div 
+        className="relative w-full aspect-square"
+        style={{
+          transformStyle: 'preserve-3d',
         }}
-        transition={{ 
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: delay * 0.5
-        }}
-        className="relative"
       >
-        {/* Cloud Shape Container */}
-        <div className="relative w-full aspect-[1.4/1] flex items-center justify-center">
-          {/* Shadow */}
+        {/* Deep Shadow Base */}
+        <div 
+          className="absolute inset-0 rounded-3xl blur-2xl opacity-30 transform translate-y-8"
+          style={{ backgroundColor: color }}
+        />
+        
+        {/* Main Card Body with 3D depth */}
+        <div className="relative w-full h-full">
+          {/* Back layer - darkest */}
           <div 
-            className="absolute bottom-0 w-[85%] h-3 rounded-full blur-md opacity-20"
-            style={{ backgroundColor: color }}
+            className="absolute inset-0 rounded-3xl transform translate-x-2 translate-y-2"
+            style={{ 
+              background: `linear-gradient(145deg, ${color}40, ${color}60)`,
+            }}
           />
           
-          {/* Main Cloud Body - Multiple circles creating cloud shape */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            {/* Bottom large circle */}
+          {/* Middle layer */}
+          <div 
+            className="absolute inset-0 rounded-3xl transform translate-x-1 translate-y-1"
+            style={{ 
+              background: `linear-gradient(145deg, ${color}50, ${color}70)`,
+            }}
+          />
+          
+          {/* Front face - main card */}
+          <div 
+            className="absolute inset-0 rounded-3xl overflow-hidden"
+            style={{ 
+              background: `linear-gradient(145deg, ${color}60, ${color}90)`,
+              boxShadow: `
+                0 20px 60px ${color}40,
+                inset 0 -8px 20px ${color}30,
+                inset 0 8px 20px rgba(255, 255, 255, 0.2)
+              `
+            }}
+          >
+            {/* Top light reflection */}
             <div 
-              className="absolute bottom-[15%] w-[70%] h-[50%] rounded-full"
-              style={{ 
-                background: `linear-gradient(135deg, ${color}20 0%, ${color}35 100%)`,
-                boxShadow: `0 8px 24px ${color}40, inset 0 -2px 8px ${color}30`
+              className="absolute top-0 left-0 right-0 h-1/3 opacity-30"
+              style={{
+                background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, transparent 100%)'
               }}
             />
             
-            {/* Left medium circle */}
+            {/* Side light reflection */}
             <div 
-              className="absolute left-[8%] bottom-[25%] w-[45%] h-[45%] rounded-full"
-              style={{ 
-                background: `linear-gradient(135deg, ${color}25 0%, ${color}40 100%)`,
-                boxShadow: `0 6px 18px ${color}35, inset 0 -2px 6px ${color}25`
+              className="absolute top-0 left-0 bottom-0 w-1/4 opacity-20"
+              style={{
+                background: 'linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%)'
               }}
             />
             
-            {/* Right medium circle */}
+            {/* Corner highlight */}
             <div 
-              className="absolute right-[8%] bottom-[25%] w-[45%] h-[45%] rounded-full"
-              style={{ 
-                background: `linear-gradient(135deg, ${color}25 0%, ${color}40 100%)`,
-                boxShadow: `0 6px 18px ${color}35, inset 0 -2px 6px ${color}25`
-              }}
-            />
-            
-            {/* Top center circle */}
-            <div 
-              className="absolute top-[15%] w-[55%] h-[45%] rounded-full"
-              style={{ 
-                background: `linear-gradient(135deg, ${color}30 0%, ${color}45 100%)`,
-                boxShadow: `0 4px 16px ${color}40, inset 0 2px 8px rgba(255, 255, 255, 0.3)`
-              }}
-            />
-
-            {/* Highlight shine on top */}
-            <div 
-              className="absolute top-[18%] left-[35%] w-[30%] h-[20%] rounded-full opacity-40 blur-sm"
-              style={{ 
+              className="absolute top-4 left-4 w-16 h-16 rounded-full opacity-40 blur-xl"
+              style={{
                 background: 'radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%)'
+              }}
+            />
+            
+            {/* Bottom dark accent */}
+            <div 
+              className="absolute bottom-0 left-0 right-0 h-1/4 opacity-20"
+              style={{
+                background: 'linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, transparent 100%)'
               }}
             />
           </div>
           
-          {/* Content on top of cloud */}
-          <div className="relative z-10 text-center px-4">
-            <div className="bg-white/95 backdrop-blur-sm rounded-2xl py-3 px-4 shadow-lg">
+          {/* Content Container - Centered */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center z-10 px-6">
+            {/* Value */}
+            <div 
+              className="text-5xl md:text-6xl font-bold mb-2 text-white drop-shadow-2xl"
+              style={{
+                textShadow: `
+                  0 2px 4px rgba(0, 0, 0, 0.3),
+                  0 4px 12px rgba(0, 0, 0, 0.2),
+                  0 0 20px ${color}80
+                `
+              }}
+            >
+              {value}
+            </div>
+            
+            {/* Label with subtle background */}
+            <div className="relative">
+              {/* Label background glow */}
               <div 
-                className="text-4xl md:text-5xl font-bold mb-1"
-                style={{ color: color }}
-              >
-                {value}
-              </div>
+                className="absolute inset-0 bg-white/20 backdrop-blur-sm rounded-full blur-sm"
+              />
               <div 
-                className="text-sm md:text-base font-semibold"
-                style={{ color: color }}
+                className="relative text-sm md:text-base font-bold text-white px-4 py-1 rounded-full"
+                style={{
+                  textShadow: '0 2px 8px rgba(0, 0, 0, 0.4)'
+                }}
               >
                 {label}
               </div>
             </div>
           </div>
+          
+          {/* Decorative corner cuts */}
+          <div 
+            className="absolute top-0 right-0 w-8 h-8 opacity-30"
+            style={{
+              background: 'linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.2) 50%)',
+            }}
+          />
+          <div 
+            className="absolute bottom-0 left-0 w-8 h-8 opacity-30"
+            style={{
+              background: 'linear-gradient(-45deg, transparent 50%, rgba(0, 0, 0, 0.2) 50%)',
+            }}
+          />
         </div>
-      </motion.div>
-
-      {/* Hover glow effect */}
-      <motion.div
-        className="absolute inset-0 rounded-full blur-2xl opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"
-        style={{ backgroundColor: color }}
-      />
-    </motion.div>
+      </div>
+    </div>
   );
 };
