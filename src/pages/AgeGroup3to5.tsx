@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Search } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 // Type definitions
 interface Work {
@@ -17,6 +18,7 @@ interface Work {
 
 const AgeGroup3to5 = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
   const works: Work[] = [
     {
@@ -206,9 +208,13 @@ const AgeGroup3to5 = () => {
     }
   ];
 
-  const filteredWorks = selectedFilter === 'الكل' 
-    ? works 
-    : works.filter(work => work.type === selectedFilter);
+  const filteredWorks = works.filter(work => {
+    const matchesFilter = selectedFilter === 'الكل' || work.type === selectedFilter;
+    const matchesSearch = searchQuery === '' || 
+      work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      work.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesFilter && matchesSearch;
+  });
 
   const getTypeColor = (type: string) => {
     switch (type) {
@@ -247,6 +253,18 @@ const AgeGroup3to5 = () => {
               <p className="text-muted-foreground">محتوى تعليمي وترفيهي مناسب للأطفال الصغار</p>
             </div>
           </div>
+        </div>
+
+        {/* Search Bar */}
+        <div className="relative mb-6">
+          <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input
+            type="text"
+            placeholder="ابحث عن الأعمال..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pr-10 py-6 text-lg rounded-2xl border-2 border-rayahen-orange/20 focus:border-rayahen-orange transition-colors bg-background/50 backdrop-blur-sm"
+          />
         </div>
 
         {/* Filter Buttons */}
