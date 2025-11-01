@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Shield, Target, Users, Music, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
+import { CloudStat } from '@/components/CloudStat';
 
 const Index = () => {
   const { toast } = useToast();
@@ -86,32 +87,32 @@ const Index = () => {
             </Button>
           </div>
 
-          {/* Statistics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-            <Card className="bg-gradient-to-br from-rayahen-light-red to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-red/30">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-red mb-2">185+</div>
-                <div className="text-sm text-muted-foreground">عمل متنوع</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-purple to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-purple/30">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-purple mb-2">400+</div>
-                <div className="text-sm text-muted-foreground">أناشيد متنوعة</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-green to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-green/30">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-green mb-2">3</div>
-                <div className="text-sm text-muted-foreground">فئات عمرية</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-rayahen-light-blue to-white shadow-lg hover:shadow-lg transition-all duration-300 border border-rayahen-blue/30">
-              <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-rayahen-blue mb-2">100%</div>
-                <div className="text-sm text-muted-foreground">محتوى آمن</div>
-              </CardContent>
-            </Card>
+          {/* Statistics - Cloud Style */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12 px-4">
+            <CloudStat 
+              value="185+" 
+              label="عمل متنوع" 
+              color="#FF6B6B"
+              delay={0}
+            />
+            <CloudStat 
+              value="400+" 
+              label="أناشيد متنوعة" 
+              color="#A855F7"
+              delay={0.1}
+            />
+            <CloudStat 
+              value="3" 
+              label="فئات عمرية" 
+              color="#10B981"
+              delay={0.2}
+            />
+            <CloudStat 
+              value="100%" 
+              label="محتوى آمن" 
+              color="#3B82F6"
+              delay={0.3}
+            />
           </div>
         </div>
       </section>
