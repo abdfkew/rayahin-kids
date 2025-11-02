@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Shield, Target, Users, Clapperboard, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
+import { Shield, Target, Users, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
+import clapperboard3D from '@/assets/clapperboard-3d.png';
 
 const Index = () => {
   const { toast } = useToast();
@@ -296,32 +297,11 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="relative mb-4 mx-auto w-fit h-20 flex items-center justify-center">
-                  <Clapperboard className="h-16 w-16 text-green-700 absolute" 
-                    style={{
-                      transform: 'translateZ(0px)',
-                      strokeWidth: 2.5,
-                      filter: 'drop-shadow(4px 4px 8px rgba(21, 128, 61, 0.6))'
-                    }} 
-                  />
-                  <Clapperboard className="h-16 w-16 text-green-500 absolute" 
-                    style={{
-                      transform: 'translate(2px, 2px)',
-                      strokeWidth: 2.3,
-                      opacity: 0.8
-                    }} 
-                  />
-                  <Clapperboard className="h-16 w-16 text-green-300 absolute" 
-                    style={{
-                      transform: 'translate(4px, 4px)',
-                      strokeWidth: 2,
-                      opacity: 0.5
-                    }} 
-                  />
-                  <Clapperboard className="h-16 w-16 text-rayahen-green relative z-10" 
-                    style={{
-                      strokeWidth: 2.5
-                    }} 
+                <div className="mb-4 mx-auto w-fit h-20 flex items-center justify-center">
+                  <img 
+                    src={clapperboard3D} 
+                    alt="متنوع" 
+                    className="h-20 w-20 object-contain"
                   />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
