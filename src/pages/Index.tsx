@@ -297,11 +297,11 @@ const Index = () => {
 
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
-                <div className="mb-4 mx-auto w-fit h-24 flex items-center justify-center">
+                <div className="mb-4 mx-auto w-fit flex items-center justify-center">
                   <img 
                     src={clapperboard3D} 
                     alt="متنوع" 
-                    className="h-24 w-24 object-contain"
+                    className="h-40 w-40 object-contain"
                   />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-rayahen-green">متنوع</h3>
