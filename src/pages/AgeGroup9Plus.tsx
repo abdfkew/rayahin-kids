@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -735,8 +736,36 @@ const AgeGroup9Plus = () => {
   const stats = getStats();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue to-background">
-      <div className="container mx-auto px-4 py-8">
+    <>
+      <Helmet>
+        <title>الفئة العمرية 9+ سنوات - مبادرة رياحين</title>
+        <meta name="description" content="محتوى متقدم للأطفال الأكبر سناً من 9 سنوات فما فوق - كرتون إسلامي، برامج هادفة، أناشيد، تطبيقات مفيدة" />
+        <link rel="canonical" href="https://rayahin-kids.lovable.app/age-9-plus" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "الفئة العمرية 9+ سنوات",
+            "description": "محتوى متقدم للأطفال الأكبر سناً - كرتون، برامج، أناشيد، تطبيقات مفيدة",
+            "url": "https://rayahin-kids.lovable.app/age-9-plus",
+            "breadcrumb": {
+              "@type": "BreadcrumbList",
+              "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://rayahin-kids.lovable.app"
+              }, {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "الفئة العمرية 9+ سنوات"
+              }]
+            }
+          })}
+        </script>
+      </Helmet>
+      <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue to-background">
+        <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
@@ -881,6 +910,7 @@ const AgeGroup9Plus = () => {
         </Card>
       </div>
     </div>
+    </>
   );
 };
 

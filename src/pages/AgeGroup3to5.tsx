@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -238,8 +239,36 @@ const AgeGroup3to5 = () => {
   const stats = getStats();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange to-background">
-      <div className="container mx-auto px-4 py-8">
+    <>
+      <Helmet>
+        <title>الفئة العمرية 3-5 سنوات - مبادرة رياحين</title>
+        <meta name="description" content="محتوى تعليمي وترفيهي مناسب للأطفال الصغار من 3-5 سنوات - كرتون إسلامي، برامج تعليمية، أناشيد هادفة، فواصل مسلية" />
+        <link rel="canonical" href="https://rayahin-kids.lovable.app/age-3-5" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "الفئة العمرية 3-5 سنوات",
+            "description": "محتوى تعليمي وترفيهي مناسب للأطفال الصغار - كرتون، أناشيد، فواصل تعليمية",
+            "url": "https://rayahin-kids.lovable.app/age-3-5",
+            "breadcrumb": {
+              "@type": "BreadcrumbList",
+              "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://rayahin-kids.lovable.app"
+              }, {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "الفئة العمرية 3-5 سنوات"
+              }]
+            }
+          })}
+        </script>
+      </Helmet>
+      <div className="min-h-screen bg-gradient-to-b from-rayahen-light-orange to-background">
+        <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
@@ -384,6 +413,7 @@ const AgeGroup3to5 = () => {
         </Card>
       </div>
     </div>
+    </>
   );
 };
 

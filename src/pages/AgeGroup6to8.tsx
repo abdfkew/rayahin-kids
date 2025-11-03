@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -753,8 +754,36 @@ const AgeGroup6to8 = () => {
   const stats = getStats();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rayahen-light-green to-background">
-      <div className="container mx-auto px-4 py-8">
+    <>
+      <Helmet>
+        <title>الفئة العمرية 6-8 سنوات - مبادرة رياحين</title>
+        <meta name="description" content="محتوى متنوع وشيق للأطفال من 6-8 سنوات - كرتون إسلامي، برامج تعليمية، أناشيد هادفة، فواصل مسلية" />
+        <link rel="canonical" href="https://rayahin-kids.lovable.app/age-6-8" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "الفئة العمرية 6-8 سنوات",
+            "description": "محتوى متنوع وشيق للأطفال - كرتون، برامج تعليمية، أناشيد هادفة",
+            "url": "https://rayahin-kids.lovable.app/age-6-8",
+            "breadcrumb": {
+              "@type": "BreadcrumbList",
+              "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "الرئيسية",
+                "item": "https://rayahin-kids.lovable.app"
+              }, {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "الفئة العمرية 6-8 سنوات"
+              }]
+            }
+          })}
+        </script>
+      </Helmet>
+      <div className="min-h-screen bg-gradient-to-b from-rayahen-light-green to-background">
+        <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
@@ -899,6 +928,7 @@ const AgeGroup6to8 = () => {
         </Card>
       </div>
     </div>
+    </>
   );
 };
 
