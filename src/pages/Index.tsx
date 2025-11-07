@@ -74,9 +74,9 @@ const Index = () => {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
-              <a href="https://t.me/A1OAB" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+              <a href="https://lnk.bio/Rayaahin" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 <ExternalLink className="h-5 w-5" />
-                حساب رياحين
+                حسابات رياحين
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
