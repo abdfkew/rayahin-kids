@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ExternalLink, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { surahWorks } from '@/data/surahData';
 
 // Type definitions
 interface Work {
@@ -14,7 +15,7 @@ interface Work {
   link: string;
   androidLink?: string;
   iosLink?: string;
-  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد' | 'تطبيقات';
+  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد' | 'تطبيقات' | 'سور';
 }
 
 const AgeGroup9Plus = () => {
@@ -705,7 +706,10 @@ const AgeGroup9Plus = () => {
     }
   ];
 
-  const filteredWorks = works.filter(work => {
+  // Combine regular works with surah works
+  const allWorks: Work[] = [...works, ...surahWorks];
+
+  const filteredWorks = allWorks.filter(work => {
     const matchesFilter = selectedFilter === 'الكل' || work.type === selectedFilter;
     const matchesSearch = searchQuery === '' || 
       work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -720,17 +724,19 @@ const AgeGroup9Plus = () => {
       case 'برنامج': return 'bg-rayahen-green text-white';
       case 'أناشيد': return 'bg-rayahen-yellow text-foreground';
       case 'تطبيقات': return 'bg-rayahen-purple text-white';
+      case 'سور': return 'bg-emerald-600 text-white';
       default: return 'bg-muted text-muted-foreground';
     }
   };
 
   const getStats = () => {
-    const cartoon = works.filter(work => work.type === 'كرتون').length;
-    const segments = works.filter(work => work.type === 'فاصل').length;
-    const programs = works.filter(work => work.type === 'برنامج').length;
-    const songs = works.filter(work => work.type === 'أناشيد').length;
-    const apps = works.filter(work => work.type === 'تطبيقات').length;
-    return { cartoon, segments, programs, songs, apps };
+    const cartoon = allWorks.filter(work => work.type === 'كرتون').length;
+    const segments = allWorks.filter(work => work.type === 'فاصل').length;
+    const programs = allWorks.filter(work => work.type === 'برنامج').length;
+    const songs = allWorks.filter(work => work.type === 'أناشيد').length;
+    const apps = allWorks.filter(work => work.type === 'تطبيقات').length;
+    const surahs = allWorks.filter(work => work.type === 'سور').length;
+    return { cartoon, segments, programs, songs, apps, surahs };
   };
 
   const stats = getStats();
@@ -795,7 +801,7 @@ const AgeGroup9Plus = () => {
 
         {/* Filter Buttons */}
         <div className="flex gap-2 mb-6 flex-wrap">
-          {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'تطبيقات'].map((filter) => (
+          {['الكل', 'سور', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'تطبيقات'].map((filter) => (
             <Button
               key={filter}
               variant={selectedFilter === filter ? 'default' : 'outline'}
@@ -884,7 +890,11 @@ const AgeGroup9Plus = () => {
             <CardTitle className="text-center">إحصائيات المحتوى</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-emerald-600">{stats.surahs}</div>
+                <div className="text-sm text-muted-foreground">سور</div>
+              </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-orange">{stats.cartoon}</div>
                 <div className="text-sm text-muted-foreground">كرتون</div>
