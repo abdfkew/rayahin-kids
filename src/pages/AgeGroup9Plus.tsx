@@ -15,7 +15,7 @@ interface Work {
   link: string;
   androidLink?: string;
   iosLink?: string;
-  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد' | 'تطبيقات' | 'القرآن الكريم';
+  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد' | 'تطبيقات' | 'سور';
 }
 
 const AgeGroup9Plus = () => {
@@ -724,7 +724,7 @@ const AgeGroup9Plus = () => {
       case 'برنامج': return 'bg-rayahen-green text-white';
       case 'أناشيد': return 'bg-rayahen-yellow text-foreground';
       case 'تطبيقات': return 'bg-rayahen-purple text-white';
-      case 'القرآن الكريم': return 'bg-emerald-600 text-white';
+      case 'سور': return 'bg-emerald-600 text-white';
       default: return 'bg-muted text-muted-foreground';
     }
   };
@@ -735,7 +735,7 @@ const AgeGroup9Plus = () => {
     const programs = allWorks.filter(work => work.type === 'برنامج').length;
     const songs = allWorks.filter(work => work.type === 'أناشيد').length;
     const apps = allWorks.filter(work => work.type === 'تطبيقات').length;
-    const surahs = allWorks.filter(work => work.type === 'القرآن الكريم').length;
+    const surahs = allWorks.filter(work => work.type === 'سور').length;
     return { cartoon, segments, programs, songs, apps, surahs };
   };
 
@@ -801,7 +801,7 @@ const AgeGroup9Plus = () => {
 
         {/* Filter Buttons */}
         <div className="flex gap-2 mb-6 flex-wrap">
-          {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
+          {['الكل', 'سور', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'تطبيقات'].map((filter) => (
             <Button
               key={filter}
               variant={selectedFilter === filter ? 'default' : 'outline'}
@@ -892,6 +892,10 @@ const AgeGroup9Plus = () => {
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
               <div className="text-center">
+                <div className="text-2xl font-bold text-emerald-600">{stats.surahs}</div>
+                <div className="text-sm text-muted-foreground">سور</div>
+              </div>
+              <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-orange">{stats.cartoon}</div>
                 <div className="text-sm text-muted-foreground">كرتون</div>
               </div>
@@ -906,10 +910,6 @@ const AgeGroup9Plus = () => {
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-yellow">{stats.songs}</div>
                 <div className="text-sm text-muted-foreground">أناشيد</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-emerald-600">{stats.surahs}</div>
-                <div className="text-sm text-muted-foreground">القرآن الكريم</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-purple">{stats.apps}</div>
