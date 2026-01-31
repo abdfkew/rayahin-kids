@@ -126,6 +126,35 @@ export default {
 					'100%': {
 						boxShadow: 'var(--shadow-glow)'
 					}
+				},
+				'fabric-float': {
+					'0%, 100%': {
+						transform: 'translateY(0) rotate(0deg)'
+					},
+					'50%': {
+						transform: 'translateY(-10px) rotate(2deg)'
+					}
+				},
+				'fabric-pulse': {
+					'0%, 100%': {
+						opacity: '0.5',
+						transform: 'scale(1)'
+					},
+					'50%': {
+						opacity: '0.8',
+						transform: 'scale(1.05)'
+					}
+				},
+				'silk-wave': {
+					'0%': {
+						backgroundPosition: '0% 50%'
+					},
+					'50%': {
+						backgroundPosition: '100% 50%'
+					},
+					'100%': {
+						backgroundPosition: '0% 50%'
+					}
 				}
 			},
 			animation: {
@@ -133,7 +162,10 @@ export default {
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'fade-in': 'fade-in 0.3s ease-out',
 				'scale-in': 'scale-in 0.2s ease-out',
-				'glow': 'glow 2s ease-in-out infinite alternate'
+				'glow': 'glow 2s ease-in-out infinite alternate',
+				'fabric-float': 'fabric-float 6s ease-in-out infinite',
+				'fabric-pulse': 'fabric-pulse 4s ease-in-out infinite',
+				'silk-wave': 'silk-wave 8s ease-in-out infinite'
 			}
 		}
 	},
