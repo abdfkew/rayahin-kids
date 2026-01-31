@@ -7,8 +7,6 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ExternalLink, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { surahWorks } from '@/data/surahData';
-import { motion } from 'framer-motion';
-import FabricBackground from '@/components/FabricBackground';
 
 // Type definitions
 interface Work {
@@ -772,19 +770,13 @@ const AgeGroup9Plus = () => {
           })}
         </script>
       </Helmet>
-      <div className="min-h-screen fabric-bg fabric-wave bg-gradient-to-b from-rayahen-light-blue to-background">
-        <FabricBackground />
-        <div className="container mx-auto px-4 py-8 fabric-content relative z-10">
+      <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue to-background">
+        <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <motion.div 
-          className="flex items-center justify-between mb-8"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Link to="/">
-              <Button variant="outline" size="icon" className="rounded-full fabric-button">
+              <Button variant="outline" size="icon" className="rounded-full">
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             </Link>
@@ -793,54 +785,38 @@ const AgeGroup9Plus = () => {
               <p className="text-muted-foreground">قصص وبرامج تفاعلية للأطفال في سن المدرسة</p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Search Bar */}
-        <motion.div 
-          className="relative mb-6"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
+        <div className="relative mb-6">
           <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
             placeholder="ابحث عن الأعمال..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pr-10 py-6 text-lg rounded-2xl border-2 border-rayahen-blue/20 focus:border-rayahen-blue transition-colors bg-white/80 backdrop-blur-sm"
+            className="w-full pr-10 py-6 text-lg rounded-2xl border-2 border-rayahen-blue/20 focus:border-rayahen-blue transition-colors bg-background/50 backdrop-blur-sm"
           />
-        </motion.div>
+        </div>
 
         {/* Filter Buttons */}
-        <motion.div 
-          className="flex gap-2 mb-6 flex-wrap"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
+        <div className="flex gap-2 mb-6 flex-wrap">
           {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
             <Button
               key={filter}
               variant={selectedFilter === filter ? 'default' : 'outline'}
               onClick={() => setSelectedFilter(filter)}
-              className={`rounded-full ${selectedFilter === filter ? 'fabric-button' : 'bg-white/80 backdrop-blur-sm'}`}
+              className="rounded-full"
             >
               {filter}
             </Button>
           ))}
-        </motion.div>
+        </div>
 
         {/* Works Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {filteredWorks.map((work, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-            >
-            <Card className="fabric-card hover:scale-[1.02] transition-all duration-300">
+            <Card key={index} className="hover:shadow-lg transition-shadow">
               <CardHeader className="pb-3">
                 <div className="flex justify-between items-start gap-2">
                   <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
@@ -905,7 +881,6 @@ const AgeGroup9Plus = () => {
                 )}
               </CardContent>
             </Card>
-            </motion.div>
           ))}
         </div>
 

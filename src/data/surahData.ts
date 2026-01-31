@@ -10,7 +10,7 @@ export const surahWorks: SurahWork[] = [
   {
     name: 'سورة الفاتحة',
     description: 'تعلم سورة الفاتحة بطريقة تفاعلية وممتعة.',
-    link: 'https://t.me/alfaateeha',
+    link: 'https://adnanquran.com/quran/page65.html',
     type: 'القرآن الكريم'
   },
   {
