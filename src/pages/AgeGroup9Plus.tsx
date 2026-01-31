@@ -7,6 +7,8 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ExternalLink, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { surahWorks } from '@/data/surahData';
+import { motion } from 'framer-motion';
+import FabricBackground from '@/components/FabricBackground';
 
 // Type definitions
 interface Work {
@@ -15,7 +17,7 @@ interface Work {
   link: string;
   androidLink?: string;
   iosLink?: string;
-  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد' | 'تطبيقات' | 'سور';
+  type: 'كرتون' | 'فاصل' | 'برنامج' | 'أناشيد' | 'تطبيقات' | 'القرآن الكريم';
 }
 
 const AgeGroup9Plus = () => {
@@ -724,7 +726,7 @@ const AgeGroup9Plus = () => {
       case 'برنامج': return 'bg-rayahen-green text-white';
       case 'أناشيد': return 'bg-rayahen-yellow text-foreground';
       case 'تطبيقات': return 'bg-rayahen-purple text-white';
-      case 'سور': return 'bg-emerald-600 text-white';
+      case 'القرآن الكريم': return 'bg-emerald-600 text-white';
       default: return 'bg-muted text-muted-foreground';
     }
   };
@@ -735,7 +737,7 @@ const AgeGroup9Plus = () => {
     const programs = allWorks.filter(work => work.type === 'برنامج').length;
     const songs = allWorks.filter(work => work.type === 'أناشيد').length;
     const apps = allWorks.filter(work => work.type === 'تطبيقات').length;
-    const surahs = allWorks.filter(work => work.type === 'سور').length;
+    const surahs = allWorks.filter(work => work.type === 'القرآن الكريم').length;
     return { cartoon, segments, programs, songs, apps, surahs };
   };
 
@@ -770,13 +772,19 @@ const AgeGroup9Plus = () => {
           })}
         </script>
       </Helmet>
-      <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue to-background">
-        <div className="container mx-auto px-4 py-8">
+      <div className="min-h-screen fabric-bg fabric-wave bg-gradient-to-b from-rayahen-light-blue to-background">
+        <FabricBackground />
+        <div className="container mx-auto px-4 py-8 fabric-content relative z-10">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <motion.div 
+          className="flex items-center justify-between mb-8"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
           <div className="flex items-center gap-4">
             <Link to="/">
-              <Button variant="outline" size="icon" className="rounded-full">
+              <Button variant="outline" size="icon" className="rounded-full fabric-button">
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             </Link>
@@ -785,38 +793,54 @@ const AgeGroup9Plus = () => {
               <p className="text-muted-foreground">قصص وبرامج تفاعلية للأطفال في سن المدرسة</p>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Search Bar */}
-        <div className="relative mb-6">
+        <motion.div 
+          className="relative mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
           <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
             placeholder="ابحث عن الأعمال..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pr-10 py-6 text-lg rounded-2xl border-2 border-rayahen-blue/20 focus:border-rayahen-blue transition-colors bg-background/50 backdrop-blur-sm"
+            className="w-full pr-10 py-6 text-lg rounded-2xl border-2 border-rayahen-blue/20 focus:border-rayahen-blue transition-colors bg-white/80 backdrop-blur-sm"
           />
-        </div>
+        </motion.div>
 
         {/* Filter Buttons */}
-        <div className="flex gap-2 mb-6 flex-wrap">
-          {['الكل', 'سور', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'تطبيقات'].map((filter) => (
+        <motion.div 
+          className="flex gap-2 mb-6 flex-wrap"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
             <Button
               key={filter}
               variant={selectedFilter === filter ? 'default' : 'outline'}
               onClick={() => setSelectedFilter(filter)}
-              className="rounded-full"
+              className={`rounded-full ${selectedFilter === filter ? 'fabric-button' : 'bg-white/80 backdrop-blur-sm'}`}
             >
               {filter}
             </Button>
           ))}
-        </div>
+        </motion.div>
 
         {/* Works Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {filteredWorks.map((work, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+            >
+            <Card className="fabric-card hover:scale-[1.02] transition-all duration-300">
               <CardHeader className="pb-3">
                 <div className="flex justify-between items-start gap-2">
                   <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
@@ -881,6 +905,7 @@ const AgeGroup9Plus = () => {
                 )}
               </CardContent>
             </Card>
+            </motion.div>
           ))}
         </div>
 
@@ -891,10 +916,6 @@ const AgeGroup9Plus = () => {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-emerald-600">{stats.surahs}</div>
-                <div className="text-sm text-muted-foreground">سور</div>
-              </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-orange">{stats.cartoon}</div>
                 <div className="text-sm text-muted-foreground">كرتون</div>
@@ -910,6 +931,10 @@ const AgeGroup9Plus = () => {
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-yellow">{stats.songs}</div>
                 <div className="text-sm text-muted-foreground">أناشيد</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-emerald-600">{stats.surahs}</div>
+                <div className="text-sm text-muted-foreground">القرآن الكريم</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-rayahen-purple">{stats.apps}</div>
