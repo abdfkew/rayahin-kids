@@ -14,16 +14,134 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      content: {
+        Row: {
+          age_group: Database["public"]["Enums"]["age_group"]
+          android_link: string | null
+          content_type: string
+          created_at: string
+          description: string | null
+          id: string
+          ios_link: string | null
+          link: string
+          name: string
+          purpose: Database["public"]["Enums"]["content_purpose"]
+          updated_at: string
+        }
+        Insert: {
+          age_group: Database["public"]["Enums"]["age_group"]
+          android_link?: string | null
+          content_type: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          ios_link?: string | null
+          link: string
+          name: string
+          purpose: Database["public"]["Enums"]["content_purpose"]
+          updated_at?: string
+        }
+        Update: {
+          age_group?: Database["public"]["Enums"]["age_group"]
+          android_link?: string | null
+          content_type?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          ios_link?: string | null
+          link?: string
+          name?: string
+          purpose?: Database["public"]["Enums"]["content_purpose"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      daily_journey_progress: {
+        Row: {
+          age_group: Database["public"]["Enums"]["age_group"]
+          created_at: string
+          heart_completed: boolean
+          heart_content_id: string | null
+          id: string
+          journey_date: string
+          mind_completed: boolean
+          mind_content_id: string | null
+          session_id: string
+          spirit_completed: boolean
+          spirit_content_id: string | null
+          updated_at: string
+          week_number: number
+        }
+        Insert: {
+          age_group: Database["public"]["Enums"]["age_group"]
+          created_at?: string
+          heart_completed?: boolean
+          heart_content_id?: string | null
+          id?: string
+          journey_date?: string
+          mind_completed?: boolean
+          mind_content_id?: string | null
+          session_id: string
+          spirit_completed?: boolean
+          spirit_content_id?: string | null
+          updated_at?: string
+          week_number: number
+        }
+        Update: {
+          age_group?: Database["public"]["Enums"]["age_group"]
+          created_at?: string
+          heart_completed?: boolean
+          heart_content_id?: string | null
+          id?: string
+          journey_date?: string
+          mind_completed?: boolean
+          mind_content_id?: string | null
+          session_id?: string
+          spirit_completed?: boolean
+          spirit_content_id?: string | null
+          updated_at?: string
+          week_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "daily_journey_progress_heart_content_id_fkey"
+            columns: ["heart_content_id"]
+            isOneToOne: false
+            referencedRelation: "content"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "daily_journey_progress_mind_content_id_fkey"
+            columns: ["mind_content_id"]
+            isOneToOne: false
+            referencedRelation: "content"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "daily_journey_progress_spirit_content_id_fkey"
+            columns: ["spirit_content_id"]
+            isOneToOne: false
+            referencedRelation: "content"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_random_content: {
+        Args: {
+          p_age_group: Database["public"]["Enums"]["age_group"]
+          p_purpose: Database["public"]["Enums"]["content_purpose"]
+        }
+        Returns: string
+      }
     }
     Enums: {
-      [_ in never]: never
+      age_group: "3-5" | "6-8" | "9+"
+      content_purpose: "spirit" | "mind" | "heart"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +268,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      age_group: ["3-5", "6-8", "9+"],
+      content_purpose: ["spirit", "mind", "heart"],
+    },
   },
 } as const
