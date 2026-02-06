@@ -60,14 +60,11 @@ const Index = () => {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="py-16">
-       
-       {/* Daily Journey Hero Section */}
-       <DailyJourneyHero />
- 
-       {/* Original Hero Section */}
-       <section className="py-8">
+      {/* Daily Journey Hero Section */}
+      <DailyJourneyHero />
+
+      {/* About Section */}
+      <section className="py-8">
         <div className="container mx-auto px-4 text-center">
            <h2 className="text-3xl font-bold text-rayahen-orange mb-6">
              تعرّف على مبادرة رياحين
