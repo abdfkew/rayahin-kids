@@ -6,7 +6,6 @@ import { Shield, Target, Users, Share2, ExternalLink, Youtube, Copy, Check, Ligh
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 import clapperboard3D from '@/assets/clapperboard-3d.png';
- import { DailyJourneyHero } from '@/components/DailyJourney/DailyJourneyHero';
 
 const Index = () => {
   const { toast } = useToast();
@@ -60,15 +59,12 @@ const Index = () => {
         </div>
       </header>
 
-      {/* Daily Journey Hero Section */}
-      <DailyJourneyHero />
-
-      {/* About Section */}
-      <section className="py-8">
+      {/* Hero Section */}
+      <section className="py-16">
         <div className="container mx-auto px-4 text-center">
-           <h2 className="text-3xl font-bold text-rayahen-orange mb-6">
-             تعرّف على مبادرة رياحين
-           </h2>
+          <h2 className="text-4xl font-bold text-rayahen-orange mb-6">
+            أهلاً بكم في مبادرة رياحين
+          </h2>
           <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
             المبادرة الأولى من نوعها للمحتوى الآمن للطفل حسب شرائح عمرية. 
             معنا يحصل طفلك على محتوى متنوع وهادف ومسلي من الكرتون الإسلامي 
