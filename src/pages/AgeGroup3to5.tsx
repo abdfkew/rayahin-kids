@@ -22,7 +22,7 @@ interface Work {
 const AgeGroup3to5 = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
   const [searchQuery, setSearchQuery] = useState<string>('');
-
+  const { isFavorite, toggleFavorite, favoritesCount } = useFavorites('3-5');
   const works: Work[] = [
     {
       name: 'برنامج مسرح الأرقام',

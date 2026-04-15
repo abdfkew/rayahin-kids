@@ -22,7 +22,7 @@ interface Work {
 const AgeGroup9Plus = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
   const [searchQuery, setSearchQuery] = useState<string>('');
-
+  const { isFavorite, toggleFavorite, favoritesCount } = useFavorites('9+');
   const works: Work[] = [
     // Cartoons for 9+ age group
     {
