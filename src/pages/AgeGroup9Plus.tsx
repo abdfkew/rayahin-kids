@@ -22,7 +22,7 @@ interface Work {
 const AgeGroup9Plus = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const { isFavorite, toggleFavorite, favoritesCount } = useFavorites('9+');
+  const { favorites, isFavorite, toggleFavorite, favoritesCount } = useFavorites('9+');
   const works: Work[] = [
     // Cartoons for 9+ age group
     {
@@ -710,17 +710,23 @@ const AgeGroup9Plus = () => {
   // Combine regular works with surah works
   const allWorks: Work[] = [...works, ...surahWorks];
 
-  const filteredWorks = allWorks.filter(work => {
-    const matchesFilter = selectedFilter === 'الكل' 
-      ? true 
-      : selectedFilter === '❤️ المفضلة' 
-        ? isFavorite(work.name, work.link)
-        : work.type === selectedFilter;
-    const matchesSearch = searchQuery === '' || 
-      work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      work.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesSearch;
-  });
+  const filteredWorks = (() => {
+    if (selectedFilter === '❤️ المفضلة') {
+      return favorites.filter(work => {
+        const matchesSearch = searchQuery === '' || 
+          work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          work.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesSearch;
+      });
+    }
+    return allWorks.filter(work => {
+      const matchesFilter = selectedFilter === 'الكل' || work.type === selectedFilter;
+      const matchesSearch = searchQuery === '' || 
+        work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        work.description.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesFilter && matchesSearch;
+    });
+  })();
 
   const getTypeColor = (type: string) => {
     switch (type) {
