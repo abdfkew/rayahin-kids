@@ -4,9 +4,10 @@ import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, ExternalLink, Search } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Search, Heart } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { surahWorks } from '@/data/surahData';
+import { useFavorites } from '@/hooks/useFavorites';
 
 // Type definitions
 interface Work {
