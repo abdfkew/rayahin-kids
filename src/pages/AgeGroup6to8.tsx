@@ -728,17 +728,23 @@ const AgeGroup6to8 = () => {
   // Combine regular works with surah works
   const allWorks: Work[] = [...works, ...surahWorks];
 
-  const filteredWorks = allWorks.filter(work => {
-    const matchesFilter = selectedFilter === 'الكل' 
-      ? true 
-      : selectedFilter === '❤️ المفضلة' 
-        ? isFavorite(work.name, work.link)
-        : work.type === selectedFilter;
-    const matchesSearch = searchQuery === '' || 
-      work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      work.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesSearch;
-  });
+  const filteredWorks = (() => {
+    if (selectedFilter === '❤️ المفضلة') {
+      return favorites.filter(work => {
+        const matchesSearch = searchQuery === '' || 
+          work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          work.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesSearch;
+      });
+    }
+    return allWorks.filter(work => {
+      const matchesFilter = selectedFilter === 'الكل' || work.type === selectedFilter;
+      const matchesSearch = searchQuery === '' || 
+        work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        work.description.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesFilter && matchesSearch;
+    });
+  })();
 
   const getTypeColor = (type: string) => {
     switch (type) {
