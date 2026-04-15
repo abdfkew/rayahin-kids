@@ -328,9 +328,18 @@ const AgeGroup3to5 = () => {
         {/* Works Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {filteredWorks.map((work, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="hover:shadow-lg transition-shadow relative">
+              <button
+                onClick={() => toggleFavorite(work)}
+                className="absolute top-3 left-3 z-10 p-1.5 rounded-full hover:bg-muted transition-colors"
+                aria-label={isFavorite(work.name, work.link) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+              >
+                <Heart 
+                  className={`h-5 w-5 transition-colors ${isFavorite(work.name, work.link) ? 'fill-red-500 text-red-500' : 'text-muted-foreground hover:text-red-400'}`} 
+                />
+              </button>
               <CardHeader className="pb-3">
-                <div className="flex justify-between items-start gap-2">
+                <div className="flex justify-between items-start gap-2 pr-0 pl-8">
                   <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
                   <Badge className={getTypeColor(work.type)}>
                     {work.type}
