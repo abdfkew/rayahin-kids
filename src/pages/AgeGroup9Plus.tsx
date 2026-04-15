@@ -711,7 +711,11 @@ const AgeGroup9Plus = () => {
   const allWorks: Work[] = [...works, ...surahWorks];
 
   const filteredWorks = allWorks.filter(work => {
-    const matchesFilter = selectedFilter === 'الكل' || work.type === selectedFilter;
+    const matchesFilter = selectedFilter === 'الكل' 
+      ? true 
+      : selectedFilter === '⭐ المفضلة' 
+        ? isFavorite(work.name, work.link)
+        : work.type === selectedFilter;
     const matchesSearch = searchQuery === '' || 
       work.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       work.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -802,14 +806,17 @@ const AgeGroup9Plus = () => {
 
         {/* Filter Buttons */}
         <div className="flex gap-2 mb-6 flex-wrap">
-          {['الكل', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
+          {['الكل', '⭐ المفضلة', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
             <Button
               key={filter}
               variant={selectedFilter === filter ? 'default' : 'outline'}
               onClick={() => setSelectedFilter(filter)}
-              className="rounded-full"
+              className={`rounded-full ${filter === '⭐ المفضلة' ? 'border-red-300 hover:bg-red-50' : ''}`}
             >
               {filter}
+              {filter === '⭐ المفضلة' && favoritesCount > 0 && (
+                <span className="mr-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5 min-w-[20px] text-center">{favoritesCount}</span>
+              )}
             </Button>
           ))}
         </div>
@@ -817,9 +824,18 @@ const AgeGroup9Plus = () => {
         {/* Works Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {filteredWorks.map((work, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="hover:shadow-lg transition-shadow relative">
+              <button
+                onClick={() => toggleFavorite(work)}
+                className="absolute top-3 left-3 z-10 p-1.5 rounded-full hover:bg-muted transition-colors"
+                aria-label={isFavorite(work.name, work.link) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+              >
+                <Heart 
+                  className={`h-5 w-5 transition-colors ${isFavorite(work.name, work.link) ? 'fill-red-500 text-red-500' : 'text-muted-foreground hover:text-red-400'}`} 
+                />
+              </button>
               <CardHeader className="pb-3">
-                <div className="flex justify-between items-start gap-2">
+                <div className="flex justify-between items-start gap-2 pr-0 pl-8">
                   <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
                   <Badge className={getTypeColor(work.type)}>
                     {work.type}
