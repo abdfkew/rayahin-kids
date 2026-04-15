@@ -218,7 +218,7 @@ const AgeGroup3to5 = () => {
   const filteredWorks = allWorks.filter(work => {
     const matchesFilter = selectedFilter === 'الكل' 
       ? true 
-      : selectedFilter === '⭐ المفضلة' 
+      : selectedFilter === '❤️ المفضلة' 
         ? isFavorite(work.name, work.link)
         : work.type === selectedFilter;
     const matchesSearch = searchQuery === '' || 
@@ -310,15 +310,15 @@ const AgeGroup3to5 = () => {
 
         {/* Filter Buttons */}
         <div className="flex gap-2 mb-6 flex-wrap">
-          {['الكل', '⭐ المفضلة', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
+          {['الكل', '❤️ المفضلة', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
             <Button
               key={filter}
               variant={selectedFilter === filter ? 'default' : 'outline'}
               onClick={() => setSelectedFilter(filter)}
-              className={`rounded-full ${filter === '⭐ المفضلة' ? 'border-red-300 hover:bg-red-50' : ''}`}
+              className={`rounded-full ${filter === '❤️ المفضلة' ? 'border-red-300 hover:bg-red-50' : ''}`}
             >
               {filter}
-              {filter === '⭐ المفضلة' && favoritesCount > 0 && (
+              {filter === '❤️ المفضلة' && favoritesCount > 0 && (
                 <span className="mr-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5 min-w-[20px] text-center">{favoritesCount}</span>
               )}
             </Button>
