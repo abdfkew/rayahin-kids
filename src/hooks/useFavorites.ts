@@ -47,10 +47,10 @@ function getItemKey(item: { name: string; link: string; ageGroup?: string }) {
   return `${item.name}||${item.link}`;
 }
 
-// Background tracking with diagnostic logging
+// Silent background tracking - never throws to UI
 async function trackAdd(visitorId: string, item: FavoriteItem) {
   try {
-    const { data, error } = await supabase.from('favorites_tracking').upsert(
+    await supabase.from('favorites_tracking').upsert(
       {
         visitor_id: visitorId,
         work_name: item.name,
@@ -60,29 +60,22 @@ async function trackAdd(visitorId: string, item: FavoriteItem) {
         age_group: item.ageGroup,
       },
       { onConflict: 'visitor_id,work_name,work_link' }
-    ).select();
-    if (error) {
-      console.error('[favorites] add error:', error, { visitorId, item });
-    } else {
-      console.log('[favorites] add ok:', data);
-    }
-  } catch (e) {
-    console.error('[favorites] add exception:', e);
+    );
+  } catch {
+    // silent
   }
 }
 
 async function trackRemove(visitorId: string, name: string, link: string) {
   try {
-    const { error } = await supabase
+    await supabase
       .from('favorites_tracking')
       .delete()
       .eq('visitor_id', visitorId)
       .eq('work_name', name)
       .eq('work_link', link);
-    if (error) console.error('[favorites] remove error:', error);
-    else console.log('[favorites] remove ok:', { name, link });
-  } catch (e) {
-    console.error('[favorites] remove exception:', e);
+  } catch {
+    // silent
   }
 }
 
