@@ -126,6 +126,42 @@ export type Database = {
           },
         ]
       }
+      favorites_tracking: {
+        Row: {
+          age_group: string
+          created_at: string
+          id: string
+          updated_at: string
+          visitor_id: string
+          work_description: string | null
+          work_link: string
+          work_name: string
+          work_type: string | null
+        }
+        Insert: {
+          age_group: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          visitor_id: string
+          work_description?: string | null
+          work_link: string
+          work_name: string
+          work_type?: string | null
+        }
+        Update: {
+          age_group?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          visitor_id?: string
+          work_description?: string | null
+          work_link?: string
+          work_name?: string
+          work_type?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
