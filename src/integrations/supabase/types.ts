@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      clicks_tracking: {
+        Row: {
+          age_group: string
+          clicked_at: string
+          id: string
+          visitor_id: string
+          work_description: string | null
+          work_link: string
+          work_name: string
+          work_type: string | null
+        }
+        Insert: {
+          age_group: string
+          clicked_at?: string
+          id?: string
+          visitor_id: string
+          work_description?: string | null
+          work_link: string
+          work_name: string
+          work_type?: string | null
+        }
+        Update: {
+          age_group?: string
+          clicked_at?: string
+          id?: string
+          visitor_id?: string
+          work_description?: string | null
+          work_link?: string
+          work_name?: string
+          work_type?: string | null
+        }
+        Relationships: []
+      }
       content: {
         Row: {
           age_group: Database["public"]["Enums"]["age_group"]
