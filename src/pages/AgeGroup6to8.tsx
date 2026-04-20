@@ -8,6 +8,7 @@ import { ArrowLeft, ExternalLink, Search, Heart } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { surahWorks } from '@/data/surahData';
 import { useFavorites } from '@/hooks/useFavorites';
+import { useClickTracking } from '@/hooks/useClickTracking';
 
 // Type definitions
 interface Work {
@@ -23,6 +24,7 @@ const AgeGroup6to8 = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { favorites, isFavorite, toggleFavorite, favoritesCount } = useFavorites('6-8');
+  const { trackClick } = useClickTracking('6-8');
   const works: Work[] = [
     // Cartoons for 6-8 age group
     {
@@ -880,6 +882,7 @@ const AgeGroup6to8 = () => {
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="flex items-center gap-2"
+                        onClick={() => trackClick(work, work.androidLink)}
                       >
                         <ExternalLink className="h-4 w-4" />
                         تنزيل للآندرويد
@@ -895,6 +898,7 @@ const AgeGroup6to8 = () => {
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="flex items-center gap-2"
+                        onClick={() => trackClick(work, work.iosLink)}
                       >
                         <ExternalLink className="h-4 w-4" />
                         تنزيل للأيفون
@@ -912,6 +916,7 @@ const AgeGroup6to8 = () => {
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex items-center gap-2"
+                      onClick={() => trackClick(work)}
                     >
                       <ExternalLink className="h-4 w-4" />
                       مشاهدة العمل
