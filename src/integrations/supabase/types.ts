@@ -195,6 +195,39 @@ export type Database = {
         }
         Relationships: []
       }
+      works_catalog: {
+        Row: {
+          age_group: string
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          link: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          age_group: string
+          category: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          link: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          age_group?: string
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          link?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
