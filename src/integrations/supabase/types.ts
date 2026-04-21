@@ -228,6 +228,30 @@ export type Database = {
         }
         Relationships: []
       }
+      works_catalog_simple: {
+        Row: {
+          age_group: string
+          category: string
+          description: string | null
+          link: string
+          name: string
+        }
+        Insert: {
+          age_group: string
+          category: string
+          description?: string | null
+          link: string
+          name: string
+        }
+        Update: {
+          age_group?: string
+          category?: string
+          description?: string | null
+          link?: string
+          name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
