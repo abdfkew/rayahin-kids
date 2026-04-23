@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { surahWorks } from '@/data/surahData';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useClickTracking } from '@/hooks/useClickTracking';
+import { StreamingWorksLayout } from '@/components/StreamingWorksLayout';
 
 // Type definitions
 interface Work {
@@ -829,88 +830,16 @@ const AgeGroup9Plus = () => {
           ))}
         </div>
 
-        {/* Works Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-          {filteredWorks.map((work, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow relative">
-              <button
-                onClick={() => toggleFavorite(work)}
-                className="absolute top-3 left-3 z-10 p-1.5 rounded-full hover:bg-muted transition-colors"
-                aria-label={isFavorite(work.name, work.link) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
-              >
-                <Heart 
-                  className={`h-5 w-5 transition-colors ${isFavorite(work.name, work.link) ? 'fill-red-500 text-red-500' : 'text-muted-foreground hover:text-red-400'}`} 
-                />
-              </button>
-              <CardHeader className="pb-3">
-                <div className="flex justify-between items-start gap-2 pr-0 pl-8">
-                  <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
-                  <Badge className={getTypeColor(work.type)}>
-                    {work.type}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {work.description}
-                </p>
-                {work.type === 'تطبيقات' ? (
-                  <div className="flex gap-2">
-                    <Button 
-                      asChild 
-                      className="flex-1"
-                      variant="outline"
-                    >
-                      <a 
-                        href={work.androidLink} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2"
-                        onClick={() => trackClick(work, work.androidLink)}
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        تنزيل للآندرويد
-                      </a>
-                    </Button>
-                    <Button 
-                      asChild 
-                      className="flex-1"
-                      variant="outline"
-                    >
-                      <a 
-                        href={work.iosLink} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2"
-                        onClick={() => trackClick(work, work.iosLink)}
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        تنزيل للأيفون
-                      </a>
-                    </Button>
-                  </div>
-                ) : (
-                  <Button 
-                    asChild 
-                    className="w-full"
-                    variant="outline"
-                  >
-                    <a 
-                      href={work.link} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
-                      onClick={() => trackClick(work)}
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      مشاهدة العمل
-                    </a>
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        {/* Streaming Platform Layout */}
+        <StreamingWorksLayout
+          works={allWorks}
+          selectedFilter={selectedFilter}
+          searchQuery={searchQuery}
+          isFavorite={isFavorite}
+          toggleFavorite={toggleFavorite}
+          trackClick={trackClick}
+          favoriteWorks={favorites}
+        />
 
         {/* Statistics */}
         <Card className="bg-gradient-to-r from-rayahen-light-blue to-rayahen-light-green">
