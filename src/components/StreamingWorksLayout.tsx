@@ -48,6 +48,18 @@ const NASHEED_THEME: ShelfTheme = {
   bg: 'bg-gradient-to-br from-rayahen-light-purple/80 to-rayahen-light-orange/60',
 };
 
+const QURAN_THEME: ShelfTheme = {
+  label: '📖 القرآن الكريم',
+  title: 'text-emerald-700',
+  bg: 'bg-gradient-to-br from-emerald-100/80 to-rayahen-light-green/60',
+};
+
+const APPS_THEME: ShelfTheme = {
+  label: '📱 التطبيقات',
+  title: 'text-rayahen-blue',
+  bg: 'bg-gradient-to-br from-rayahen-light-blue/80 to-rayahen-light-purple/60',
+};
+
 interface StreamingWorksLayoutProps {
   /** All works passed from the page (already merged with surahs / apps). */
   works: WorkCardItem[];
