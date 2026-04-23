@@ -199,6 +199,7 @@ export type Database = {
         Row: {
           age_group: string
           category: string
+          classification: string | null
           created_at: string
           description: string | null
           id: string
@@ -209,6 +210,7 @@ export type Database = {
         Insert: {
           age_group: string
           category: string
+          classification?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -219,6 +221,7 @@ export type Database = {
         Update: {
           age_group?: string
           category?: string
+          classification?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -232,6 +235,7 @@ export type Database = {
         Row: {
           age_group: string
           category: string
+          classification: string | null
           description: string | null
           link: string
           name: string
@@ -239,6 +243,7 @@ export type Database = {
         Insert: {
           age_group: string
           category: string
+          classification?: string | null
           description?: string | null
           link: string
           name: string
@@ -246,6 +251,7 @@ export type Database = {
         Update: {
           age_group?: string
           category?: string
+          classification?: string | null
           description?: string | null
           link?: string
           name?: string
