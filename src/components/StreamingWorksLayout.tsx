@@ -96,12 +96,6 @@ export const StreamingWorksLayout = ({
 }: StreamingWorksLayoutProps) => {
   const { map: classMap } = useClassifications();
 
-  // Special standalone categories — keep their own simple grid view.
-  const isSpecial =
-    selectedFilter === 'القرآن الكريم' ||
-    selectedFilter === 'تطبيقات' ||
-    selectedFilter === '❤️ المفضلة';
-
   const filteredForShelves = useMemo(() => {
     return works.filter((w) => {
       // Skip special types from the shelf system
