@@ -48,6 +48,18 @@ const NASHEED_THEME: ShelfTheme = {
   bg: 'bg-gradient-to-br from-rayahen-light-purple/80 to-rayahen-light-orange/60',
 };
 
+const QURAN_THEME: ShelfTheme = {
+  label: '📖 القرآن الكريم',
+  title: 'text-emerald-700',
+  bg: 'bg-gradient-to-br from-emerald-100/80 to-rayahen-light-green/60',
+};
+
+const APPS_THEME: ShelfTheme = {
+  label: '📱 التطبيقات',
+  title: 'text-rayahen-blue',
+  bg: 'bg-gradient-to-br from-rayahen-light-blue/80 to-rayahen-light-purple/60',
+};
+
 interface StreamingWorksLayoutProps {
   /** All works passed from the page (already merged with surahs / apps). */
   works: WorkCardItem[];
@@ -84,12 +96,6 @@ export const StreamingWorksLayout = ({
 }: StreamingWorksLayoutProps) => {
   const { map: classMap } = useClassifications();
 
-  // Special standalone categories — keep their own simple grid view.
-  const isSpecial =
-    selectedFilter === 'القرآن الكريم' ||
-    selectedFilter === 'تطبيقات' ||
-    selectedFilter === '❤️ المفضلة';
-
   const filteredForShelves = useMemo(() => {
     return works.filter((w) => {
       // Skip special types from the shelf system
@@ -117,26 +123,52 @@ export const StreamingWorksLayout = ({
     [works, selectedFilter, searchQuery]
   );
 
-  // ---------- SPECIAL VIEWS ----------
-  if (isSpecial) {
-    let list: WorkCardItem[] = [];
-    if (selectedFilter === '❤️ المفضلة') {
-      list = (favoriteWorks ?? []).filter((w) => matchesSearch(w, searchQuery));
-    } else if (selectedFilter === 'القرآن الكريم') {
-      list = works.filter((w) => w.type === 'القرآن الكريم' && matchesSearch(w, searchQuery));
-    } else if (selectedFilter === 'تطبيقات') {
-      list = works.filter((w) => w.type === 'تطبيقات' && matchesSearch(w, searchQuery));
-    }
+  // Quran & Apps lists (shown as shelves in 'all' view + their dedicated filters)
+  const quran = useMemo(
+    () =>
+      works.filter(
+        (w) =>
+          w.type === 'القرآن الكريم' &&
+          (selectedFilter === 'الكل' || selectedFilter === 'القرآن الكريم') &&
+          matchesSearch(w, searchQuery)
+      ),
+    [works, selectedFilter, searchQuery]
+  );
+
+  const apps = useMemo(
+    () =>
+      works.filter(
+        (w) =>
+          w.type === 'تطبيقات' &&
+          (selectedFilter === 'الكل' || selectedFilter === 'تطبيقات') &&
+          matchesSearch(w, searchQuery)
+      ),
+    [works, selectedFilter, searchQuery]
+  );
+
+  // ---------- FAVORITES VIEW (kept as simple grid) ----------
+  if (selectedFilter === '❤️ المفضلة') {
+    const list = (favoriteWorks ?? []).filter((w) => matchesSearch(w, searchQuery));
     return <SimpleGrid works={list} isFavorite={isFavorite} toggleFavorite={toggleFavorite} trackClick={trackClick} />;
   }
 
   // ---------- SHELVES VIEW ----------
-  const shelves = SHELVES.map(({ key, theme }) => {
-    const items = filteredForShelves.filter((w) => classMap[w.name] === key);
-    return { key, theme, items };
-  });
+  // Hide the 4 emotional shelves when user is filtering specifically for Quran or Apps
+  const showEmotionalShelves =
+    selectedFilter !== 'القرآن الكريم' && selectedFilter !== 'تطبيقات';
 
-  const hasAny = shelves.some((s) => s.items.length > 0) || anasheed.length > 0;
+  const shelves = showEmotionalShelves
+    ? SHELVES.map(({ key, theme }) => {
+        const items = filteredForShelves.filter((w) => classMap[w.name] === key);
+        return { key, theme, items };
+      })
+    : [];
+
+  const hasAny =
+    shelves.some((s) => s.items.length > 0) ||
+    anasheed.length > 0 ||
+    quran.length > 0 ||
+    apps.length > 0;
 
   if (!hasAny) {
     return (
@@ -165,6 +197,24 @@ export const StreamingWorksLayout = ({
         <ContentShelf
           theme={NASHEED_THEME}
           works={anasheed}
+          isFavorite={isFavorite}
+          onToggleFavorite={toggleFavorite}
+          onTrack={trackClick}
+        />
+      )}
+      {quran.length > 0 && (
+        <ContentShelf
+          theme={QURAN_THEME}
+          works={quran}
+          isFavorite={isFavorite}
+          onToggleFavorite={toggleFavorite}
+          onTrack={trackClick}
+        />
+      )}
+      {apps.length > 0 && (
+        <ContentShelf
+          theme={APPS_THEME}
+          works={apps}
           isFavorite={isFavorite}
           onToggleFavorite={toggleFavorite}
           onTrack={trackClick}
