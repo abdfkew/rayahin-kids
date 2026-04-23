@@ -37,8 +37,12 @@ export const ContentShelf = ({
   const [emblaRef, emblaApi] = useEmblaCarousel({
     direction: 'rtl',
     align: 'start',
+    loop: false,
     dragFree: true,
-    containScroll: 'trimSnaps',
+    skipSnaps: true,
+    duration: 22,
+    watchDrag: true,
+    containScroll: false,
   });
 
   const [canPrev, setCanPrev] = useState(false);
