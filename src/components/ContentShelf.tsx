@@ -105,8 +105,8 @@ export const ContentShelf = ({
         </div>
       </div>
 
-      <div className="overflow-hidden -mx-1" ref={emblaRef}>
-        <div className="flex gap-4 px-1">
+      <div className="overflow-hidden -mx-1 select-none" ref={emblaRef} style={{ touchAction: 'pan-y' }}>
+        <div className="flex gap-4 px-1 cursor-grab active:cursor-grabbing">
           {columns.map((col, idx) => (
             <div
               key={idx}
