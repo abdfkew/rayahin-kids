@@ -784,50 +784,59 @@ const AgeGroup9Plus = () => {
           })}
         </script>
       </Helmet>
-      <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue to-background">
-        <div className="container mx-auto px-4 py-8">
+      <div className="min-h-screen bg-rayahen-light-blue/40">
+        <div className="max-w-6xl mx-auto px-4 py-6">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <Link to="/">
-              <Button variant="outline" size="icon" className="rounded-full">
-                <ArrowLeft className="h-4 w-4" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-3xl font-bold text-rayahen-blue">الفئة العمرية 9+ سنوات</h1>
-              <p className="text-muted-foreground">قصص وبرامج تفاعلية للأطفال في سن المدرسة</p>
-            </div>
+        <div className="flex items-center gap-3 mb-3">
+          <Link to="/">
+            <button
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+              aria-label="رجوع"
+            >
+              <ArrowLeft className="h-4 w-4 rotate-180" />
+            </button>
+          </Link>
+          <div>
+            <h1 className="text-xl font-bold text-rayahen-blue">الفئة العمرية 9+ سنوات</h1>
+            <p className="text-xs text-gray-500">قصص وبرامج تفاعلية للأطفال في سن المدرسة</p>
           </div>
         </div>
 
-        {/* Search Bar */}
-        <div className="relative mb-6">
-          <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="ابحث عن الأعمال..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pr-10 py-6 text-lg rounded-2xl border-2 border-rayahen-blue/20 focus:border-rayahen-blue transition-colors bg-background/50 backdrop-blur-sm"
-          />
-        </div>
+        {/* Sticky search + filters */}
+        <div className="sticky top-0 z-20 bg-rayahen-light-blue/70 backdrop-blur-md -mx-4 px-4 pt-2 pb-3 mb-4">
+          <div className="relative mb-3">
+            <Search className="absolute top-1/2 -translate-y-1/2 start-3 text-gray-400 w-4 h-4" />
+            <input
+              dir="rtl"
+              type="text"
+              placeholder="ابحث عن الأعمال..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full ps-10 pe-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-right placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-rayahen-blue/30"
+            />
+          </div>
 
-        {/* Filter Buttons */}
-        <div className="flex gap-2 mb-6 flex-wrap">
-          {['الكل', '❤️ المفضلة', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => (
-            <Button
-              key={filter}
-              variant={selectedFilter === filter ? 'default' : 'outline'}
-              onClick={() => setSelectedFilter(filter)}
-              className={`rounded-full ${filter === '❤️ المفضلة' ? 'border-red-300 hover:bg-red-50' : ''}`}
-            >
-              {filter}
-              {filter === '❤️ المفضلة' && favoritesCount > 0 && (
-                <span className="mr-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5 min-w-[20px] text-center">{favoritesCount}</span>
-              )}
-            </Button>
-          ))}
+          <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-hide pb-1 scroll-smooth">
+            {['الكل', '❤️ المفضلة', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => {
+              const active = selectedFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  onClick={() => setSelectedFilter(filter)}
+                  className={`shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-rayahen-blue text-white shadow-sm'
+                      : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                  }`}
+                >
+                  {filter}
+                  {filter === '❤️ المفضلة' && favoritesCount > 0 && (
+                    <span className="ms-1 bg-red-500 text-white text-[10px] rounded-full px-1.5 py-0.5">{favoritesCount}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Streaming Platform Layout */}
@@ -839,6 +848,7 @@ const AgeGroup9Plus = () => {
           toggleFavorite={toggleFavorite}
           trackClick={trackClick}
           favoriteWorks={favorites}
+          accent="blue"
         />
 
         {/* Statistics */}
