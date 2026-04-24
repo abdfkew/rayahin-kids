@@ -40,7 +40,7 @@ export const ContentShelf = ({
       </div>
 
       <div
-        className="grid grid-rows-2 grid-flow-col auto-cols-[82vw] sm:auto-cols-[55vw] md:auto-cols-[320px] gap-3 overflow-x-auto snap-x scroll-smooth scrollbar-hide pb-2"
+        className="grid grid-rows-2 grid-flow-col auto-cols-[78vw] sm:auto-cols-[55vw] md:auto-cols-[320px] gap-3 overflow-x-auto snap-x scroll-smooth scrollbar-hide pb-2"
         style={{
           scrollPaddingInlineStart: '0.5rem',
           scrollPaddingInlineEnd: '0.5rem',
