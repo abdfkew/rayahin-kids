@@ -802,23 +802,6 @@ const AgeGroup6to8 = () => {
           })}
         </script>
       </Helmet>
-      <div className="min-h-screen bg-gradient-to-b from-rayahen-light-green to-background">
-        <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <Link to="/">
-              <Button variant="outline" size="icon" className="rounded-full">
-                <ArrowLeft className="h-4 w-4" />
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-3xl font-bold text-rayahen-green">الفئة العمرية 6-8 سنوات</h1>
-              <p className="text-muted-foreground">محتوى تعليمي وترفيهي مناسب للأطفال الصغار</p>
-            </div>
-          </div>
-        </div>
-
       <div className="min-h-screen bg-rayahen-light-green/40">
         <div className="max-w-6xl mx-auto px-4 py-6">
         {/* Header */}
