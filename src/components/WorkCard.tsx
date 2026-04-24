@@ -70,7 +70,7 @@ export const WorkCard = ({
       <h3 className="text-sm font-bold text-gray-800 line-clamp-2 text-right mb-1">
         {work.name}
       </h3>
-      <p className="text-xs text-gray-500 line-clamp-3 text-right flex-1 leading-relaxed">
+      <p className="text-xs text-gray-500 text-right flex-1 leading-relaxed whitespace-normal break-words">
         {work.description}
       </p>
 
