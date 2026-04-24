@@ -1,6 +1,3 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { ExternalLink, Heart } from 'lucide-react';
 
 export interface WorkCardItem {
@@ -12,92 +9,108 @@ export interface WorkCardItem {
   type: string;
 }
 
+export type AccentColor = 'orange' | 'green' | 'blue';
+
 interface WorkCardProps {
   work: WorkCardItem;
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onTrack: (overrideLink?: string) => void;
+  accent?: AccentColor;
 }
 
-const getTypeColor = (type: string) => {
-  switch (type) {
-    case 'كرتون':
-      return 'bg-rayahen-orange text-white';
-    case 'فاصل':
-      return 'bg-rayahen-blue text-white';
-    case 'برنامج':
-      return 'bg-rayahen-green text-white';
-    case 'أناشيد':
-      return 'bg-rayahen-yellow text-foreground';
-    case 'القرآن الكريم':
-      return 'bg-emerald-600 text-white';
-    default:
-      return 'bg-muted text-muted-foreground';
-  }
-};
+const ACCENT = {
+  orange: {
+    badge: 'bg-rayahen-orange text-white',
+    favFill: 'fill-rayahen-orange text-rayahen-orange',
+    btn: 'text-rayahen-orange border-rayahen-orange/40 hover:bg-rayahen-light-orange',
+  },
+  green: {
+    badge: 'bg-rayahen-green text-white',
+    favFill: 'fill-rayahen-green text-rayahen-green',
+    btn: 'text-rayahen-green border-rayahen-green/40 hover:bg-rayahen-light-green',
+  },
+  blue: {
+    badge: 'bg-rayahen-blue text-white',
+    favFill: 'fill-rayahen-blue text-rayahen-blue',
+    btn: 'text-rayahen-blue border-rayahen-blue/40 hover:bg-rayahen-light-blue',
+  },
+} as const;
 
-export const WorkCard = ({ work, isFavorite, onToggleFavorite, onTrack }: WorkCardProps) => (
-  <Card className="hover:shadow-lg transition-shadow relative h-full flex flex-col">
-    <button
-      onClick={onToggleFavorite}
-      className="absolute top-3 left-3 z-10 p-1.5 rounded-full hover:bg-muted transition-colors"
-      aria-label={isFavorite ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
-    >
-      <Heart
-        className={`h-5 w-5 transition-colors ${
-          isFavorite ? 'fill-red-500 text-red-500' : 'text-muted-foreground hover:text-red-400'
-        }`}
-      />
-    </button>
-    <CardHeader className="pb-3">
-      <div className="flex justify-between items-start gap-2 pr-0 pl-8">
-        <CardTitle className="text-lg leading-tight">{work.name}</CardTitle>
-        <Badge className={getTypeColor(work.type)}>{work.type}</Badge>
+export const WorkCard = ({
+  work,
+  isFavorite,
+  onToggleFavorite,
+  onTrack,
+  accent = 'orange',
+}: WorkCardProps) => {
+  const a = ACCENT[accent];
+  return (
+    <article className="snap-start bg-white border border-gray-200 rounded-2xl p-4 flex flex-col h-full shadow-sm hover:shadow-md transition-shadow relative">
+      <button
+        onClick={onToggleFavorite}
+        className="absolute top-2 start-2 z-10 p-1.5 rounded-full hover:bg-gray-50 transition-colors"
+        aria-label={isFavorite ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
+      >
+        <Heart
+          className={`w-4 h-4 transition-colors ${
+            isFavorite ? a.favFill : 'text-gray-300 hover:text-gray-400'
+          }`}
+        />
+      </button>
+
+      <div className="flex justify-end mb-2">
+        <span
+          className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-medium ${a.badge}`}
+        >
+          {work.type}
+        </span>
       </div>
-    </CardHeader>
-    <CardContent className="space-y-3 flex-1 flex flex-col">
-      <p className="text-sm text-muted-foreground leading-relaxed flex-1">{work.description}</p>
-      {work.type === 'تطبيقات' ? (
-        <div className="flex gap-2">
-          <Button asChild className="flex-1" variant="outline">
+
+      <h3 className="text-sm font-bold text-gray-800 line-clamp-2 text-right mb-1">
+        {work.name}
+      </h3>
+      <p className="text-xs text-gray-500 line-clamp-3 text-right flex-1 leading-relaxed">
+        {work.description}
+      </p>
+
+      <div className="mt-3">
+        {work.type === 'تطبيقات' ? (
+          <div className="flex gap-2">
             <a
               href={work.androidLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2"
               onClick={() => onTrack(work.androidLink)}
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium border rounded-lg py-2 transition-colors ${a.btn}`}
             >
-              <ExternalLink className="h-4 w-4" />
-              تنزيل للآندرويد
+              <ExternalLink className="w-3 h-3" />
+              آندرويد
             </a>
-          </Button>
-          <Button asChild className="flex-1" variant="outline">
             <a
               href={work.iosLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2"
               onClick={() => onTrack(work.iosLink)}
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-medium border rounded-lg py-2 transition-colors ${a.btn}`}
             >
-              <ExternalLink className="h-4 w-4" />
-              تنزيل للأيفون
+              <ExternalLink className="w-3 h-3" />
+              أيفون
             </a>
-          </Button>
-        </div>
-      ) : (
-        <Button asChild className="w-full" variant="outline">
+          </div>
+        ) : (
           <a
             href={work.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2"
             onClick={() => onTrack()}
+            className={`w-full inline-flex items-center justify-center gap-1.5 text-xs font-medium border rounded-lg py-2 transition-colors ${a.btn}`}
           >
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="w-3 h-3" />
             مشاهدة العمل
           </a>
-        </Button>
-      )}
-    </CardContent>
-  </Card>
-);
+        )}
+      </div>
+    </article>
+  );
+};
