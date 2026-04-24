@@ -168,6 +168,7 @@ All colors MUST be HSL.
     @apply text-foreground;
     background: var(--gradient-warm);
     min-height: 100vh;
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
   }
   
   /* Magical component styles */
@@ -198,6 +199,14 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
   .gradient-text {
     background: var(--gradient-primary);
     background-clip: text;
