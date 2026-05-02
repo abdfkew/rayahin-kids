@@ -797,8 +797,8 @@ const AgeGroup9Plus = () => {
             </button>
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-rayahen-blue">عالم الناشئة (9+ سنوات)</h1>
-            <p className="text-xs text-gray-500">محتوى يُلهم ويبني شخصية الطفل الكبير</p>
+            <h1 className="text-xl font-bold text-rayahen-blue">الفئة العمرية 9+ سنوات</h1>
+            <p className="text-xs text-gray-500">قصص وبرامج تفاعلية للأطفال في سن المدرسة</p>
           </div>
         </div>
 

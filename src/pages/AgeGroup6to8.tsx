@@ -815,8 +815,8 @@ const AgeGroup6to8 = () => {
             </button>
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-rayahen-green">عالم المستكشفين (6-8 سنوات)</h1>
-            <p className="text-xs text-gray-500">مغامرات تعليمية شيقة تنمّي الفضول والمعرفة</p>
+            <h1 className="text-xl font-bold text-rayahen-green">الفئة العمرية 6-8 سنوات</h1>
+            <p className="text-xs text-gray-500">محتوى متنوع للأطفال في المرحلة الابتدائية</p>
           </div>
         </div>
 

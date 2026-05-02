@@ -302,8 +302,8 @@ const AgeGroup3to5 = () => {
             </button>
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-rayahen-orange">عالم الأطفال الصغار (3-5 سنوات)</h1>
-            <p className="text-xs text-gray-500">أولى خطوات طفلك في عالمٍ مليءٍ بالفائدة والمرح</p>
+            <h1 className="text-xl font-bold text-rayahen-orange">الفئة العمرية 3-5 سنوات</h1>
+            <p className="text-xs text-gray-500">محتوى تعليمي وترفيهي مناسب للأطفال الصغار</p>
           </div>
         </div>
 
