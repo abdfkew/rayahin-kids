@@ -218,3 +218,65 @@ const EmptyState = () => (
     <p className="text-sm mt-1">جرّب تغيير الفلتر أو كلمة البحث</p>
   </div>
 );
+
+const FAV_ACCENT: Record<AccentColor, { ring: string; text: string; btn: string; glow: string }> = {
+  orange: {
+    ring: 'ring-rayahen-orange/20 bg-rayahen-light-orange',
+    text: 'text-rayahen-orange',
+    btn: 'bg-rayahen-orange hover:bg-rayahen-orange/90 text-white',
+    glow: 'bg-rayahen-orange/20',
+  },
+  green: {
+    ring: 'ring-rayahen-green/20 bg-rayahen-light-green',
+    text: 'text-rayahen-green',
+    btn: 'bg-rayahen-green hover:bg-rayahen-green/90 text-white',
+    glow: 'bg-rayahen-green/20',
+  },
+  blue: {
+    ring: 'ring-rayahen-blue/20 bg-rayahen-light-blue',
+    text: 'text-rayahen-blue',
+    btn: 'bg-rayahen-blue hover:bg-rayahen-blue/90 text-white',
+    glow: 'bg-rayahen-blue/20',
+  },
+};
+
+const FavoritesEmptyState = ({
+  accent = 'orange',
+  onBrowseAll,
+}: {
+  accent?: AccentColor;
+  onBrowseAll?: () => void;
+}) => {
+  const a = FAV_ACCENT[accent];
+  return (
+    <div className="text-center py-16 px-4 animate-fade-in">
+      <div className="relative inline-flex items-center justify-center mb-6">
+        <div className={`absolute inset-0 rounded-full blur-2xl ${a.glow} animate-pulse`} />
+        <div className={`relative w-24 h-24 rounded-full flex items-center justify-center ring-8 ${a.ring}`}>
+          <Heart className={`w-12 h-12 ${a.text} animate-pulse`} strokeWidth={2.2} />
+        </div>
+      </div>
+
+      <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-2">
+        قائمة المفضلة فارغة
+      </h3>
+      <p className="text-sm md:text-base text-gray-500 max-w-md mx-auto leading-relaxed mb-6">
+        اضغط على أيقونة القلب{' '}
+        <Heart className={`inline-block w-4 h-4 mx-1 align-text-bottom ${a.text}`} />{' '}
+        بجانب أي عمل تحبّه لتحفظه هنا وتصل إليه بسرعة في أي وقت.
+      </p>
+
+      {onBrowseAll && (
+        <button
+          type="button"
+          onClick={onBrowseAll}
+          className={`inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm md:text-base shadow-lg hover:shadow-xl hover:scale-[1.03] transition-all ${a.btn}`}
+        >
+          <span>تصفّح كل الأعمال</span>
+          <ArrowLeft className="w-4 h-4" />
+        </button>
+      )}
+    </div>
+  );
+};
+
