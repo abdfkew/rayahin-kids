@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Heart, ArrowLeft } from 'lucide-react';
 import { ContentShelf, ShelfTheme } from './ContentShelf';
 import { WorkCardItem, WorkCard, AccentColor } from './WorkCard';
 import { useClassifications, Classification } from '@/hooks/useClassifications';
