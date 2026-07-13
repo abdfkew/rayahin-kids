@@ -48,6 +48,8 @@ interface StreamingWorksLayoutProps {
   favoriteWorks?: WorkCardItem[];
   /** Accent color used by all child cards (matches the page's age-group color) */
   accent?: AccentColor;
+  /** Called when the user clicks the "browse all" CTA on the empty favorites state */
+  onBrowseAll?: () => void;
 }
 
 const matchesSearch = (work: WorkCardItem, q: string) => {
