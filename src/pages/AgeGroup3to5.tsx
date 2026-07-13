@@ -353,6 +353,7 @@ const AgeGroup3to5 = () => {
           toggleFavorite={toggleFavorite}
           trackClick={trackClick}
           favoriteWorks={favorites}
+          onBrowseAll={() => setSelectedFilter("الكل")}
           accent="orange"
         />
 

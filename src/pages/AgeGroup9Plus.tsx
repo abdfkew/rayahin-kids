@@ -848,6 +848,7 @@ const AgeGroup9Plus = () => {
           toggleFavorite={toggleFavorite}
           trackClick={trackClick}
           favoriteWorks={favorites}
+          onBrowseAll={() => setSelectedFilter("الكل")}
           accent="blue"
         />
 
