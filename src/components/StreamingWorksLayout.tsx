@@ -70,6 +70,7 @@ export const StreamingWorksLayout = ({
   trackClick,
   favoriteWorks,
   accent = 'orange',
+  onBrowseAll,
 }: StreamingWorksLayoutProps) => {
   const { map: classMap } = useClassifications();
 
