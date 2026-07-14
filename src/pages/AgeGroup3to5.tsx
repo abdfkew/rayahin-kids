@@ -310,7 +310,7 @@ const AgeGroup3to5 = () => {
 
         {/* Sticky search + filters */}
         <div className="sticky top-0 z-20 bg-rayahen-light-orange/70 backdrop-blur-md -mx-4 px-4 pt-2 pb-3 mb-4">
-          <div className="relative mb-3">
+          <div className="relative mb-3 rounded-xl overflow-hidden">
             <Search className="absolute top-1/2 -translate-y-1/2 start-3 text-gray-400 w-4 h-4" />
             <input
               dir="rtl"
