@@ -10,6 +10,7 @@ import { surahWorks } from '@/data/surahData';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useClickTracking } from '@/hooks/useClickTracking';
 import { StreamingWorksLayout } from '@/components/StreamingWorksLayout';
+import { ColorLearnButton } from '@/components/ColorLearnButton';
 
 // Type definitions
 interface Work {
@@ -827,11 +828,12 @@ const AgeGroup6to8 = () => {
             <input
               dir="rtl"
               type="text"
-              placeholder="ابحث عن الأعمال..."
+              placeholder="ابحث..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full ps-10 pe-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-right placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-rayahen-green/30"
+              className="w-full ps-10 pe-32 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-right placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-rayahen-green/30"
             />
+            <ColorLearnButton />
           </div>
 
           <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-hide pb-1 scroll-smooth">
