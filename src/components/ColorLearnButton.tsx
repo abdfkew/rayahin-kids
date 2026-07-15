@@ -1,4 +1,5 @@
 import { Palette } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 interface ColorLearnButtonProps {
   onClick?: () => void;
@@ -33,8 +34,8 @@ export const ColorLearnButton = ({ onClick, className = '' }: ColorLearnButtonPr
         }}
       />
 
-      <button
-        type="button"
+      <Link
+        to="/coloring"
         onClick={onClick}
         aria-label="لوّن وتعلّم"
         className="relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-white shadow-md transition-transform hover:scale-105 active:scale-95"
@@ -45,7 +46,7 @@ export const ColorLearnButton = ({ onClick, className = '' }: ColorLearnButtonPr
       >
         <Palette className="w-3.5 h-3.5" />
         <span className="whitespace-nowrap">لوّن وتعلّم</span>
-      </button>
+      </Link>
     </div>
   );
 };
