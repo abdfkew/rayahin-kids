@@ -8,7 +8,7 @@ interface ColorLearnButtonProps {
 /**
  * Small glowing "لوّن وتعلّم" button designed to be embedded inside
  * the search input on the left (end) side in RTL layouts.
- * A rotating rainbow halo pulses behind the pill to draw attention.
+ * A soft, static rainbow halo gently pulses behind the pill.
  */
 export const ColorLearnButton = ({ onClick, className = '' }: ColorLearnButtonProps) => {
   return (
@@ -16,18 +16,20 @@ export const ColorLearnButton = ({ onClick, className = '' }: ColorLearnButtonPr
       className={`absolute top-1/2 -translate-y-1/2 end-1.5 ${className}`}
       dir="rtl"
     >
-      {/* rotating rainbow halo */}
-      <div className="pointer-events-none absolute inset-0 -m-[3px] rounded-full opacity-90 blur-[6px] animate-[spin_4s_linear_infinite]"
+      {/* soft static rainbow halo */}
+      <div
+        className="pointer-events-none absolute inset-0 -m-2 rounded-full opacity-50 blur-[8px]"
         style={{
           background:
-            'conic-gradient(from 0deg, #ff6b6b, #ffd93d, #6bcB77, #4d96ff, #b57bff, #ff6b6b)',
+            'linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcB77, #4d96ff, #b57bff)',
         }}
       />
-      {/* pulsing outer ring */}
-      <div className="pointer-events-none absolute inset-0 -m-[2px] rounded-full animate-ping opacity-40"
+      {/* gentle pulsing inner glow */}
+      <div
+        className="pointer-events-none absolute inset-0 -m-1 rounded-full opacity-40 blur-[4px] animate-pulse"
         style={{
           background:
-            'conic-gradient(from 0deg, #ff6b6b, #ffd93d, #6bcB77, #4d96ff, #b57bff, #ff6b6b)',
+            'linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcB77, #4d96ff, #b57bff)',
         }}
       />
 
