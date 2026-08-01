@@ -47,6 +47,7 @@ export const WorkCard = ({
   accent = 'orange',
 }: WorkCardProps) => {
   const a = ACCENT[accent];
+  const location = useLocation();
   return (
     <article className="snap-start bg-white border border-gray-200 rounded-2xl p-4 flex flex-col h-full shadow-sm hover:shadow-md transition-shadow relative">
       <button
