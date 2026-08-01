@@ -11,7 +11,7 @@ import AgeGroup3to5 from "./pages/AgeGroup3to5";
 import AgeGroup6to8 from "./pages/AgeGroup6to8";
 import AgeGroup9Plus from "./pages/AgeGroup9Plus";
 import YouTubeInstructions from "./pages/YouTubeInstructions";
-import ColoringPage from "./pages/ColoringPage";
+import WatchPage from "./pages/WatchPage";
 
 const queryClient = new QueryClient();
 
@@ -40,7 +40,7 @@ const App = () => (
             <Route path="/age-6-8" element={<AgeGroup6to8 />} />
             <Route path="/age-9-plus" element={<AgeGroup9Plus />} />
             <Route path="/youtube-instructions" element={<YouTubeInstructions />} />
-            <Route path="/coloring" element={<ColoringPage />} />
+            <Route path="/watch" element={<WatchPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
