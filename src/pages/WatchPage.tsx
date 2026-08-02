@@ -152,10 +152,6 @@ const WatchPage = () => {
                     مشاهدة داخل الموقع
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-500 bg-white/60 border border-white/60 rounded-full px-2.5 py-1">
-                  <Sparkles className="w-3 h-3" />
-                  بدون مشتّتات
-                </span>
               </div>
             </div>
           </div>
@@ -182,10 +178,10 @@ const WatchPage = () => {
             <div
               className={`relative rounded-[1.75rem] p-1.5 bg-white/50 backdrop-blur-xl border border-white/60 ${a.glow}`}
             >
-              <div className="rounded-[1.4rem] overflow-hidden bg-black aspect-video">
+              <div className="relative rounded-[1.4rem] overflow-hidden bg-black aspect-video">
                 {embedSrc ? (
                   <iframe
-                    key={currentId}
+                    key={`${currentId}-${started}`}
                     src={embedSrc}
                     title={title}
                     className="w-full h-full"
@@ -205,14 +201,34 @@ const WatchPage = () => {
                     )}
                   </div>
                 )}
+
+                {/* Clean facade: hides YouTube title/channel overlay until playback starts */}
+                {embedSrc && !started && (
+                  <button
+                    type="button"
+                    onClick={() => setStarted(true)}
+                    aria-label="تشغيل المقطع"
+                    className="absolute inset-0 w-full h-full group"
+                  >
+                    {poster && (
+                      <img
+                        src={poster}
+                        alt=""
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    )}
+                    <span className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors" />
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <PlayCircle
+                        className="w-16 h-16 text-white drop-shadow-xl group-hover:scale-110 transition-transform"
+                        strokeWidth={1.5}
+                      />
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
 
-            {currentItem && (
-              <p className="mt-3 px-1 text-sm font-bold text-gray-700 line-clamp-2 leading-relaxed">
-                {currentItem.title}
-              </p>
-            )}
 
             {playlistId && (
               <section className="mt-7">
