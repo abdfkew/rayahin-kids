@@ -63,6 +63,7 @@ const WatchPage = () => {
   const [items, setItems] = useState<PlaylistItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [started, setStarted] = useState(false);
   const [currentId, setCurrentId] = useState<string | null>(
     target.kind === 'video' ? target.videoId : null,
   );
@@ -103,11 +104,14 @@ const WatchPage = () => {
 
   const embedSrc = currentId
     ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}${
-        playlistId ? `&list=${playlistId}` : ''
-      }`
+        started ? '&autoplay=1' : ''
+      }${playlistId ? `&list=${playlistId}` : ''}`
     : null;
 
   const currentItem = items.find((i) => i.videoId === currentId);
+  const poster =
+    currentItem?.thumbnail ??
+    (currentId ? `https://i.ytimg.com/vi/${currentId}/hqdefault.jpg` : null);
 
   return (
     <div className={`relative min-h-screen overflow-hidden ${a.bg}`} dir="rtl">
