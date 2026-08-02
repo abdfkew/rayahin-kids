@@ -72,7 +72,7 @@ export const StreamingWorksLayout = ({
   accent = 'orange',
   onBrowseAll,
 }: StreamingWorksLayoutProps) => {
-  const { map: classMap } = useClassifications();
+  const { map: classMap, loading: classLoading } = useClassifications();
 
   const filteredForShelves = useMemo(() => {
     return works.filter((w) => {
@@ -151,6 +151,11 @@ export const StreamingWorksLayout = ({
       })
     : [];
 
+  // Wait for classifications so shelves never render in the wrong order first
+  if (showEmotionalShelves && classLoading) {
+    return <ShelvesSkeleton />;
+  }
+
   const hasAny =
     shelves.some((s) => s.items.length > 0) ||
     anasheed.length > 0 ||
@@ -210,6 +215,24 @@ export const StreamingWorksLayout = ({
     </div>
   );
 };
+
+const ShelvesSkeleton = () => (
+  <div className="space-y-8 mb-8">
+    {Array.from({ length: 3 }).map((_, s) => (
+      <div key={s}>
+        <div className="h-5 w-40 bg-muted rounded-full animate-pulse mb-4" />
+        <div className="flex gap-3 overflow-hidden">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-40 w-[78vw] sm:w-64 shrink-0 rounded-2xl bg-muted animate-pulse"
+            />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+);
 
 const EmptyState = () => (
   <div className="text-center py-16 text-gray-500">
