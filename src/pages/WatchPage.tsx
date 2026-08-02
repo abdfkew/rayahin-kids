@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ExternalLink, ListVideo, Loader2, PlayCircle, Sparkles } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ListVideo, Loader2, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { parseYouTubeLink } from '@/lib/youtube';
 
@@ -63,6 +63,7 @@ const WatchPage = () => {
   const [items, setItems] = useState<PlaylistItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [started, setStarted] = useState(false);
   const [currentId, setCurrentId] = useState<string | null>(
     target.kind === 'video' ? target.videoId : null,
   );
@@ -103,11 +104,14 @@ const WatchPage = () => {
 
   const embedSrc = currentId
     ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}${
-        playlistId ? `&list=${playlistId}` : ''
-      }`
+        started ? '&autoplay=1' : ''
+      }${playlistId ? `&list=${playlistId}` : ''}`
     : null;
 
   const currentItem = items.find((i) => i.videoId === currentId);
+  const poster =
+    currentItem?.thumbnail ??
+    (currentId ? `https://i.ytimg.com/vi/${currentId}/hqdefault.jpg` : null);
 
   return (
     <div className={`relative min-h-screen overflow-hidden ${a.bg}`} dir="rtl">
@@ -148,10 +152,6 @@ const WatchPage = () => {
                     مشاهدة داخل الموقع
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-500 bg-white/60 border border-white/60 rounded-full px-2.5 py-1">
-                  <Sparkles className="w-3 h-3" />
-                  بدون مشتّتات
-                </span>
               </div>
             </div>
           </div>
@@ -178,10 +178,10 @@ const WatchPage = () => {
             <div
               className={`relative rounded-[1.75rem] p-1.5 bg-white/50 backdrop-blur-xl border border-white/60 ${a.glow}`}
             >
-              <div className="rounded-[1.4rem] overflow-hidden bg-black aspect-video">
+              <div className="relative rounded-[1.4rem] overflow-hidden bg-black aspect-video">
                 {embedSrc ? (
                   <iframe
-                    key={currentId}
+                    key={`${currentId}-${started}`}
                     src={embedSrc}
                     title={title}
                     className="w-full h-full"
@@ -201,14 +201,34 @@ const WatchPage = () => {
                     )}
                   </div>
                 )}
+
+                {/* Clean facade: hides YouTube title/channel overlay until playback starts */}
+                {embedSrc && !started && (
+                  <button
+                    type="button"
+                    onClick={() => setStarted(true)}
+                    aria-label="تشغيل المقطع"
+                    className="absolute inset-0 w-full h-full group"
+                  >
+                    {poster && (
+                      <img
+                        src={poster}
+                        alt=""
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    )}
+                    <span className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors" />
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <PlayCircle
+                        className="w-16 h-16 text-white drop-shadow-xl group-hover:scale-110 transition-transform"
+                        strokeWidth={1.5}
+                      />
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
 
-            {currentItem && (
-              <p className="mt-3 px-1 text-sm font-bold text-gray-700 line-clamp-2 leading-relaxed">
-                {currentItem.title}
-              </p>
-            )}
 
             {playlistId && (
               <section className="mt-7">
@@ -260,6 +280,7 @@ const WatchPage = () => {
                           key={item.videoId}
                           onClick={() => {
                             setCurrentId(item.videoId);
+                            setStarted(true);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
                           className={`group text-right rounded-2xl overflow-hidden border backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
@@ -309,17 +330,6 @@ const WatchPage = () => {
               </section>
             )}
 
-            <div className="mt-8 text-center">
-              <a
-                href={rawUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-700 bg-white/60 border border-white/60 rounded-full px-3 py-1.5 backdrop-blur-md transition-colors"
-              >
-                <ExternalLink className="w-3 h-3" />
-                فتح في يوتيوب
-              </a>
-            </div>
           </>
         )}
       </div>
