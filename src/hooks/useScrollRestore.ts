@@ -25,7 +25,10 @@ export function useScrollRestore(key: string) {
         }
       };
       frame = requestAnimationFrame(tryRestore);
+    } else {
+      window.scrollTo(0, 0);
     }
+
 
     let ticking = false;
     const onScroll = () => {
