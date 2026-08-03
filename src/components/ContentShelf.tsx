@@ -16,6 +16,8 @@ interface ContentShelfProps {
   onToggleFavorite: (work: WorkCardItem) => void;
   onTrack: (work: WorkCardItem, overrideLink?: string) => void;
   accent?: AccentColor;
+  /** Unique key used to remember the horizontal scroll position of this shelf */
+  storageKey?: string;
 }
 
 /**
