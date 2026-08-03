@@ -3,6 +3,9 @@ import { Heart, ArrowLeft } from 'lucide-react';
 import { ContentShelf, ShelfTheme } from './ContentShelf';
 import { WorkCardItem, WorkCard, AccentColor } from './WorkCard';
 import { useClassifications, Classification } from '@/hooks/useClassifications';
+import { useRotationTick } from '@/hooks/useRotationTick';
+import { rotateList } from '@/hooks/useScrollRestore';
+
 
 const SHELVES: Array<{ key: Classification; theme: ShelfTheme }> = [
   {
@@ -73,6 +76,8 @@ export const StreamingWorksLayout = ({
   onBrowseAll,
 }: StreamingWorksLayoutProps) => {
   const { map: classMap, loading: classLoading } = useClassifications();
+  const tick = useRotationTick();
+
 
   const filteredForShelves = useMemo(() => {
     return works.filter((w) => {
@@ -144,10 +149,14 @@ export const StreamingWorksLayout = ({
   const showEmotionalShelves =
     selectedFilter !== 'القرآن الكريم' && selectedFilter !== 'تطبيقات';
 
+  // Cards inside each shelf rotate every 30 minutes so the page feels fresh.
+  // Anasheed / Quran / Apps keep their fixed order.
   const shelves = showEmotionalShelves
-    ? SHELVES.map(({ key, theme }) => {
+    ? SHELVES.map(({ key, theme }, shelfIndex) => {
         const items = filteredForShelves.filter((w) => classMap[w.name] === key);
-        return { key, theme, items };
+        // 2 cards per column → rotate a full column at a time.
+        const rotated = rotateList(items, (tick + shelfIndex) * 2);
+        return { key, theme, items: rotated };
       })
     : [];
 
@@ -166,6 +175,8 @@ export const StreamingWorksLayout = ({
     return <EmptyState />;
   }
 
+  const shelfKey = (name: string) => `${accent}:${selectedFilter}:${name}:${tick}`;
+
   return (
     <div>
       {shelves.map(
@@ -176,6 +187,7 @@ export const StreamingWorksLayout = ({
               theme={s.theme}
               works={s.items}
               accent={accent}
+              storageKey={shelfKey(s.key)}
               isFavorite={isFavorite}
               onToggleFavorite={toggleFavorite}
               onTrack={trackClick}
@@ -187,6 +199,7 @@ export const StreamingWorksLayout = ({
           theme={NASHEED_THEME}
           works={anasheed}
           accent={accent}
+          storageKey={shelfKey('anasheed')}
           isFavorite={isFavorite}
           onToggleFavorite={toggleFavorite}
           onTrack={trackClick}
@@ -197,6 +210,7 @@ export const StreamingWorksLayout = ({
           theme={QURAN_THEME}
           works={quran}
           accent={accent}
+          storageKey={shelfKey('quran')}
           isFavorite={isFavorite}
           onToggleFavorite={toggleFavorite}
           onTrack={trackClick}
@@ -207,6 +221,7 @@ export const StreamingWorksLayout = ({
           theme={APPS_THEME}
           works={apps}
           accent={accent}
+          storageKey={shelfKey('apps')}
           isFavorite={isFavorite}
           onToggleFavorite={toggleFavorite}
           onTrack={trackClick}
@@ -214,6 +229,7 @@ export const StreamingWorksLayout = ({
       )}
     </div>
   );
+
 };
 
 const ShelvesSkeleton = () => (

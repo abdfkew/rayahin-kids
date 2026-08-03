@@ -63,19 +63,63 @@ const CONTEXT = {
   client: { clientName: "WEB", clientVersion: "2.20240401.00.00", hl: "ar" },
 };
 
+const UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36";
+
 async function browse(body: Record<string, unknown>) {
   const res = await fetch("https://www.youtube.com/youtubei/v1/browse?prettyPrint=false", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36",
+      "User-Agent": UA,
+      "Accept-Language": "ar,en;q=0.8",
     },
     body: JSON.stringify({ context: CONTEXT, ...body }),
   });
   if (!res.ok) throw new Error(`youtube responded ${res.status}`);
   return await res.json();
 }
+
+// Fallback / primary source: the public playlist page embeds `ytInitialData`,
+// which is more reliable than the InnerTube browse endpoint (which sometimes
+// answers 403 or returns an empty shell for small playlists).
+async function fetchInitialData(playlistId: string): Promise<any | null> {
+  try {
+    const res = await fetch(`https://www.youtube.com/playlist?list=${playlistId}&hl=ar`, {
+      headers: { "User-Agent": UA, "Accept-Language": "ar,en;q=0.8" },
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const marker = "ytInitialData = ";
+    const start = html.indexOf(marker);
+    if (start === -1) return null;
+    let i = start + marker.length;
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    for (let j = i; j < html.length; j++) {
+      const c = html[j];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === "\\") esc = true;
+        else if (c === '"') inStr = false;
+        continue;
+      }
+      if (c === '"') inStr = true;
+      else if (c === "{") depth++;
+      else if (c === "}") {
+        depth--;
+        if (depth === 0) {
+          return JSON.parse(html.slice(i, j + 1));
+        }
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 
 function collect(data: any, items: Item[], seen: Set<string>) {
   const lockups: any[] = [];
@@ -118,24 +162,45 @@ Deno.serve(async (req) => {
       });
     }
 
-    const first = await browse({ browseId: `VL${playlistId}` });
+    const items: Item[] = [];
+    const seen = new Set<string>();
+
+    // 1) InnerTube browse (fast). 2) fall back to the public page HTML.
+    let first: any = null;
+    try {
+      first = await browse({ browseId: `VL${playlistId}` });
+    } catch {
+      first = null;
+    }
+    let token = first ? collect(first, items, seen) : null;
+
+    if (items.length === 0) {
+      const initial = await fetchInitialData(playlistId);
+      if (initial) {
+        first = first ?? initial;
+        token = collect(initial, items, seen) ?? token;
+      }
+    }
+
     const playlistTitle =
       first?.metadata?.playlistMetadataRenderer?.title ??
       first?.header?.playlistHeaderRenderer?.title?.simpleText ??
       null;
 
-    const items: Item[] = [];
-    const seen = new Set<string>();
-    let token = collect(first, items, seen);
-
     let guard = 0;
     while (token && items.length < 300 && guard < 8) {
       guard++;
-      const next = await browse({ continuation: token });
+      let next: any;
+      try {
+        next = await browse({ continuation: token });
+      } catch {
+        break;
+      }
       const newToken = collect(next, items, seen);
       if (newToken === token) break;
       token = newToken;
     }
+
 
     return new Response(
       JSON.stringify({ playlistId, playlistTitle, count: items.length, items }),

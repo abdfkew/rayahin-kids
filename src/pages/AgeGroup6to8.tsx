@@ -10,6 +10,7 @@ import { surahWorks } from '@/data/surahData';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useClickTracking } from '@/hooks/useClickTracking';
 import { StreamingWorksLayout } from '@/components/StreamingWorksLayout';
+import { useScrollRestore } from '@/hooks/useScrollRestore';
 
 // Type definitions
 interface Work {
@@ -22,6 +23,7 @@ interface Work {
 }
 
 const AgeGroup6to8 = () => {
+  useScrollRestore('AgeGroup6to8');
   const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { favorites, isFavorite, toggleFavorite, favoritesCount } = useFavorites('6-8');

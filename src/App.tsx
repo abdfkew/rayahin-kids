@@ -15,16 +15,21 @@ import WatchPage from "./pages/WatchPage";
 
 const queryClient = new QueryClient();
 
+// Pages that remember their own scroll position (see useScrollRestore)
+const SELF_RESTORING = ['/age-3-5', '/age-6-8', '/age-9-plus'];
+
 // Component to scroll to top on route change
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    if (SELF_RESTORING.includes(pathname)) return;
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;
 };
+
 
 const App = () => (
   <HelmetProvider>

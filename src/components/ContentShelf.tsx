@@ -16,6 +16,8 @@ interface ContentShelfProps {
   onToggleFavorite: (work: WorkCardItem) => void;
   onTrack: (work: WorkCardItem, overrideLink?: string) => void;
   accent?: AccentColor;
+  /** Unique key used to remember the horizontal scroll position of this shelf */
+  storageKey?: string;
 }
 
 /**
@@ -30,6 +32,7 @@ export const ContentShelf = ({
   onToggleFavorite,
   onTrack,
   accent = 'orange',
+  storageKey,
 }: ContentShelfProps) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canScrollStart, setCanScrollStart] = useState(false);
@@ -57,6 +60,31 @@ export const ContentShelf = ({
       ro.disconnect();
     };
   }, [updateScrollState, works.length]);
+
+  // Remember / restore this shelf's horizontal position across navigation
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el || !storageKey) return;
+    const key = `shelf:${storageKey}`;
+    const saved = Number(sessionStorage.getItem(key) ?? '0');
+    if (saved) el.scrollLeft = saved;
+
+    let ticking = false;
+    const save = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        sessionStorage.setItem(key, String(el.scrollLeft));
+        ticking = false;
+      });
+    };
+    el.addEventListener('scroll', save, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', save);
+      sessionStorage.setItem(key, String(el.scrollLeft));
+    };
+  }, [storageKey, works.length]);
+
 
   const scrollByPage = (direction: 'next' | 'prev') => {
     const el = scrollerRef.current;
