@@ -102,11 +102,14 @@ const WatchPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playlistId]);
 
+  // Play strictly the selected video. Passing `list=` makes YouTube take over
+  // the queue and can play a different (or repeated) video than the chosen one.
   const embedSrc = currentId
     ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}${
         started ? '&autoplay=1' : ''
-      }${playlistId ? `&list=${playlistId}` : ''}`
+      }`
     : null;
+
 
   const currentItem = items.find((i) => i.videoId === currentId);
   const poster =
