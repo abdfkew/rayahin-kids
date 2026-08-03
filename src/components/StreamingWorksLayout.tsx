@@ -76,6 +76,8 @@ export const StreamingWorksLayout = ({
   onBrowseAll,
 }: StreamingWorksLayoutProps) => {
   const { map: classMap, loading: classLoading } = useClassifications();
+  const tick = useRotationTick();
+
 
   const filteredForShelves = useMemo(() => {
     return works.filter((w) => {
