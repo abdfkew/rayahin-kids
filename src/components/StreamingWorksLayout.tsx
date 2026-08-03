@@ -3,6 +3,9 @@ import { Heart, ArrowLeft } from 'lucide-react';
 import { ContentShelf, ShelfTheme } from './ContentShelf';
 import { WorkCardItem, WorkCard, AccentColor } from './WorkCard';
 import { useClassifications, Classification } from '@/hooks/useClassifications';
+import { useRotationTick } from '@/hooks/useRotationTick';
+import { rotateList } from '@/hooks/useScrollRestore';
+
 
 const SHELVES: Array<{ key: Classification; theme: ShelfTheme }> = [
   {
