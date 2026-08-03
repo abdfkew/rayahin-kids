@@ -162,24 +162,45 @@ Deno.serve(async (req) => {
       });
     }
 
-    const first = await browse({ browseId: `VL${playlistId}` });
+    const items: Item[] = [];
+    const seen = new Set<string>();
+
+    // 1) InnerTube browse (fast). 2) fall back to the public page HTML.
+    let first: any = null;
+    try {
+      first = await browse({ browseId: `VL${playlistId}` });
+    } catch {
+      first = null;
+    }
+    let token = first ? collect(first, items, seen) : null;
+
+    if (items.length === 0) {
+      const initial = await fetchInitialData(playlistId);
+      if (initial) {
+        first = first ?? initial;
+        token = collect(initial, items, seen) ?? token;
+      }
+    }
+
     const playlistTitle =
       first?.metadata?.playlistMetadataRenderer?.title ??
       first?.header?.playlistHeaderRenderer?.title?.simpleText ??
       null;
 
-    const items: Item[] = [];
-    const seen = new Set<string>();
-    let token = collect(first, items, seen);
-
     let guard = 0;
     while (token && items.length < 300 && guard < 8) {
       guard++;
-      const next = await browse({ continuation: token });
+      let next: any;
+      try {
+        next = await browse({ continuation: token });
+      } catch {
+        break;
+      }
       const newToken = collect(next, items, seen);
       if (newToken === token) break;
       token = newToken;
     }
+
 
     return new Response(
       JSON.stringify({ playlistId, playlistTitle, count: items.length, items }),
