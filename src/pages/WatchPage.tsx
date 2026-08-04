@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ExternalLink, ListVideo, Loader2, PlayCircle } from 'lucide-react';
+import { ArrowRight, ExternalLink, ListVideo, Loader2, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { parseYouTubeLink } from '@/lib/youtube';
 
@@ -11,6 +11,14 @@ interface PlaylistItem {
   thumbnail: string;
   duration: string | null;
   index: number;
+}
+
+interface PlaylistResponse {
+  playlistId?: string;
+  playlistTitle?: string | null;
+  count?: number;
+  items?: PlaylistItem[];
+  error?: string;
 }
 
 const ACCENTS = {
@@ -54,7 +62,11 @@ const WatchPage = () => {
   const [params] = useSearchParams();
   const rawUrl = params.get('url') ?? '';
   const title = params.get('title') ?? 'مشاهدة العمل';
-  const back = params.get('back') ?? '/';
+  const rawBack = params.get('back') ?? '/';
+  const back =
+    typeof rawBack === 'string' && rawBack.startsWith('/') && rawBack !== '/watch'
+      ? rawBack
+      : '/';
   const accentKey = (params.get('accent') as AccentKey) ?? 'orange';
   const a = ACCENTS[accentKey] ?? ACCENTS.orange;
 
@@ -82,14 +94,14 @@ const WatchPage = () => {
     setError(null);
 
     supabase.functions
-      .invoke('youtube-playlist', { body: { playlistId } })
+      .invoke<PlaylistResponse>('youtube-playlist', { body: { playlistId } })
       .then(({ data, error: fnError }) => {
         if (cancelled) return;
-        if (fnError || !data || (data as any).error) {
+        if (fnError || !data || data.error) {
           setError('تعذّر جلب مقاطع قائمة التشغيل');
           return;
         }
-        const list = ((data as any).items ?? []) as PlaylistItem[];
+        const list = data.items ?? [];
         setItems(list);
         if (!currentId && list.length) setCurrentId(list[0].videoId);
         if (!list.length) setError('لم يتم العثور على مقاطع في قائمة التشغيل');
@@ -121,6 +133,7 @@ const WatchPage = () => {
       <Helmet>
         <title>{`${title} | رياحين`}</title>
         <meta name="description" content={`مشاهدة ${title} داخل موقع رياحين مباشرة دون مغادرة الموقع.`} />
+        <meta name="robots" content="noindex, follow" />
       </Helmet>
 
       {/* Ambient background */}
@@ -139,7 +152,7 @@ const WatchPage = () => {
               className="shrink-0 p-2.5 rounded-2xl bg-white/80 border border-white/70 shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all"
               aria-label="رجوع"
             >
-              <ArrowLeft className="h-4 w-4 rotate-180 text-gray-600" />
+              <ArrowRight className="h-4 w-4 text-gray-600" />
             </Link>
             <div className="min-w-0 flex-1">
               <h1 className={`text-base md:text-xl font-extrabold truncate ${a.text}`}>{title}</h1>
@@ -189,6 +202,7 @@ const WatchPage = () => {
                     title={title}
                     className="w-full h-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
                     allowFullScreen
                     referrerPolicy="strict-origin-when-cross-origin"
                   />

@@ -1,6 +1,11 @@
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+// Allowed origin for CORS — set ALLOWED_ORIGIN env var in Supabase Edge Function config.
+const ALLOWED_ORIGIN = Deno.env.get("ALLOWED_ORIGIN") ?? "*";
+
+const corsHeaders: Record<string, string> = {
+  "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+  "Vary": "Origin",
 };
 
 interface Item {
@@ -11,7 +16,9 @@ interface Item {
   index: number;
 }
 
-// deep search helper
+// Validate YouTube playlist ID format: starts with PL, 13+ chars, base64-url alphabet
+const PLAYLIST_ID_RE = /^PL[A-Za-z0-9_-]{10,}$/;
+
 function findAll(node: unknown, key: string, out: any[]) {
   if (!node || typeof node !== "object") return;
   if (Array.isArray(node)) {
@@ -80,12 +87,9 @@ async function browse(body: Record<string, unknown>) {
   return await res.json();
 }
 
-// Fallback / primary source: the public playlist page embeds `ytInitialData`,
-// which is more reliable than the InnerTube browse endpoint (which sometimes
-// answers 403 or returns an empty shell for small playlists).
 async function fetchInitialData(playlistId: string): Promise<any | null> {
   try {
-    const res = await fetch(`https://www.youtube.com/playlist?list=${playlistId}&hl=ar`, {
+    const res = await fetch(`https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}&hl=ar`, {
       headers: { "User-Agent": UA, "Accept-Language": "ar,en;q=0.8" },
     });
     if (!res.ok) return null;
@@ -120,7 +124,6 @@ async function fetchInitialData(playlistId: string): Promise<any | null> {
   }
 }
 
-
 function collect(data: any, items: Item[], seen: Set<string>) {
   const lockups: any[] = [];
   findAll(data, "lockupViewModel", lockups);
@@ -146,7 +149,19 @@ function collect(data: any, items: Item[], seen: Set<string>) {
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: corsHeaders,
+    });
+  }
+
+  if (req.method !== "GET" && req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
 
   try {
     const url = new URL(req.url);
@@ -155,8 +170,16 @@ Deno.serve(async (req) => {
       const body = await req.json().catch(() => ({}));
       playlistId = body?.playlistId ?? null;
     }
+
     if (!playlistId) {
       return new Response(JSON.stringify({ error: "playlistId is required" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (typeof playlistId !== "string" || !PLAYLIST_ID_RE.test(playlistId)) {
+      return new Response(JSON.stringify({ error: "invalid playlistId format" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -165,7 +188,6 @@ Deno.serve(async (req) => {
     const items: Item[] = [];
     const seen = new Set<string>();
 
-    // 1) InnerTube browse (fast). 2) fall back to the public page HTML.
     let first: any = null;
     try {
       first = await browse({ browseId: `VL${playlistId}` });
@@ -200,7 +222,6 @@ Deno.serve(async (req) => {
       if (newToken === token) break;
       token = newToken;
     }
-
 
     return new Response(
       JSON.stringify({ playlistId, playlistTitle, count: items.length, items }),

@@ -3,8 +3,6 @@ import { supabase } from '@/integrations/supabase/client';
 
 export type Classification = 'تعليمي' | 'ترفيهي' | 'تربوي' | 'ديني';
 
-// Map work name → classification (loaded once from DB).
-// Falls back gracefully when offline / row missing.
 let cache: Record<string, Classification> | null = null;
 let pending: Promise<Record<string, Classification>> | null = null;
 
@@ -13,12 +11,13 @@ async function loadAll(): Promise<Record<string, Classification>> {
   if (pending) return pending;
   pending = (async () => {
     try {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('works_catalog')
         .select('name, classification')
         .not('classification', 'is', null);
+      if (error) throw error;
       const map: Record<string, Classification> = {};
-      (data ?? []).forEach((row: any) => {
+      (data ?? []).forEach((row) => {
         if (row?.name && row?.classification) {
           map[row.name as string] = row.classification as Classification;
         }

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Shield, Download, Search, Play } from 'lucide-react';
+import { ArrowRight, Shield } from 'lucide-react';
 
 const YouTubeInstructions = () => {
   return (
@@ -11,11 +11,15 @@ const YouTubeInstructions = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img 
-                src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png" 
-                alt="شعار مبادرة رياحين" 
+              <img
+                src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png"
+                alt="شعار مبادرة رياحين"
+                width={48}
+                height={48}
+                loading="eager"
+                {...{ fetchpriority: "high" }}
                 className="h-12 w-12 rounded-lg"
-              />
+                />
               <div>
                 <h1 className="text-xl font-bold text-primary">مبادرة رياحين</h1>
                 <p className="text-sm text-muted-foreground">للمحتوى الآمن للأطفال</p>
@@ -36,7 +40,7 @@ const YouTubeInstructions = () => {
               📌 شرح: كيف تشاهد فيديوهات يوتيوب بدون إعلانات باستخدام متصفح بريف
             </h1>
             
-            <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-l-4 border-l-primary">
+            <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-s-4 border-s-primary">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <Shield className="h-8 w-8 text-primary" />
@@ -121,11 +125,14 @@ const YouTubeInstructions = () => {
                 </p>
                 
                 <div className="mb-6 flex justify-center">
-                  <img 
-                    src="/lovable-uploads/d6fe8e7b-1653-4451-9b52-f328787cd0ff.png" 
-                    alt="شعار متصفح بريف" 
+                  <img
+                    src="/lovable-uploads/d6fe8e7b-1653-4451-9b52-f328787cd0ff.png"
+                    alt="شعار متصفح بريف"
+                    width={96}
+                    height={96}
+                    loading="lazy"
                     className="h-24 w-24 object-contain"
-                  />
+                    />
                 </div>
                 
                 <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-lg">

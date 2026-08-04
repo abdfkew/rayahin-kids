@@ -198,35 +198,53 @@ export type Database = {
       works_catalog: {
         Row: {
           age_group: string
+          android_link: string | null
           category: string
           classification: string | null
+          content_type: string | null
           created_at: string
           description: string | null
           id: string
+          ios_link: string | null
           link: string
           name: string
+          review_status: string
+          sort_order: number
+          thumbnail_url: string | null
           updated_at: string
         }
         Insert: {
           age_group: string
+          android_link?: string | null
           category: string
           classification?: string | null
+          content_type?: string | null
           created_at?: string
           description?: string | null
           id?: string
+          ios_link?: string | null
           link: string
           name: string
+          review_status?: string
+          sort_order?: number
+          thumbnail_url?: string | null
           updated_at?: string
         }
         Update: {
           age_group?: string
+          android_link?: string | null
           category?: string
           classification?: string | null
+          content_type?: string | null
           created_at?: string
           description?: string | null
           id?: string
+          ios_link?: string | null
           link?: string
           name?: string
+          review_status?: string
+          sort_order?: number
+          thumbnail_url?: string | null
           updated_at?: string
         }
         Relationships: []
