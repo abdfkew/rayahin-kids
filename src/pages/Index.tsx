@@ -43,7 +43,7 @@ const Index = () => {
               width={48}
               height={48}
               loading="eager"
-              fetchPriority="high"
+              {...{ fetchpriority: "high" }}
               className="h-12 w-12 rounded-lg"
             />
             <div>
