@@ -47,10 +47,10 @@ function getItemKey(item: { name: string; link: string; ageGroup?: string }) {
   return `${item.name}||${item.link}`;
 }
 
-// Silent background tracking - never throws to UI
+// Silent background tracking - never throws to UI.
 async function trackAdd(visitorId: string, item: FavoriteItem) {
   try {
-    await supabase.from('favorites_tracking').upsert(
+    const { error } = await supabase.from('favorites_tracking').upsert(
       {
         visitor_id: visitorId,
         work_name: item.name,
@@ -61,23 +61,30 @@ async function trackAdd(visitorId: string, item: FavoriteItem) {
       },
       { onConflict: 'visitor_id,work_name,work_link' }
     );
-  } catch {
-    // silent
+    if (error && import.meta.env.DEV) {
+      console.warn('[trackAdd] supabase error:', error.message);
+    }
+  } catch (e) {
+    if (import.meta.env.DEV) console.warn('[trackAdd] failed:', e);
   }
 }
 
 async function trackRemove(visitorId: string, name: string, link: string) {
   try {
-    await supabase
+    const { error } = await supabase
       .from('favorites_tracking')
       .delete()
       .eq('visitor_id', visitorId)
       .eq('work_name', name)
       .eq('work_link', link);
-  } catch {
-    // silent
+    if (error && import.meta.env.DEV) {
+      console.warn('[trackRemove] supabase error:', error.message);
+    }
+  } catch (e) {
+    if (import.meta.env.DEV) console.warn('[trackRemove] failed:', e);
   }
 }
+
 
 export function useFavorites(ageGroup: string) {
   const [favorites, setFavorites] = useState<FavoriteItem[]>(loadFavorites);

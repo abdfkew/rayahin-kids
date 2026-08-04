@@ -1,42 +1,33 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Shield, Target, Users, Share2, ExternalLink, Youtube, Copy, Check, Lightbulb } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { Shield, Target, Users, Share2, ExternalLink, Youtube, Lightbulb } from 'lucide-react';
+import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import clapperboard3D from '@/assets/clapperboard-3d.png';
 
 const Index = () => {
-  const { toast } = useToast();
 
   const handleShareClick = async () => {
     const url = window.location.origin;
     
     try {
       await navigator.clipboard.writeText(url);
-      toast({
-        title: "تم النسخ!",
-        description: "تم نسخ رابط الموقع بنجاح",
-      });
+      toast.success("تم نسخ رابط الموقع بنجاح");
       
       // Check if the Web Share API is available
       if (navigator.share) {
         try {
           await navigator.share({
             title: 'مبادرة رياحين - للمحتوى الآمن للطفل',
-            text: '🍃اكتشفوا عالم رياحين،\n🚪بوابتكم لمحتوى طفولي آمن،\nمصمم بعناية ليجمع بين المتعة والفائدة،\nخالٍ من الموسيقى،\nومناسب لفلذات أكبادكم 🏡🌳\n[موقع مبادرة رياحين] 🔗\nhttps://rayahin-kids.lovable.app/',
+            text: `🍃اكتشفوا عالم رياحين،\n🚪بوابتكم لمحتوى طفولي آمن،\nمصمم بعناية ليجمع بين المتعة والفائدة،\nخالٍ من الموسيقى،\nومناسب لفلذات أكبادكم 🏡🌳\n[موقع مبادرة رياحين] 🔗\n${url}`,
           });
-        } catch (shareError) {
+        } catch (_shareError) {
           // User canceled the share, that's fine
         }
       }
-    } catch (err) {
-      toast({
-        title: "خطأ",
-        description: "لم نتمكن من نسخ الرابط",
-        variant: "destructive",
-      });
+    } catch (_err) {
+      toast.error("لم نتمكن من نسخ الرابط");
     }
   };
 
@@ -46,9 +37,13 @@ const Index = () => {
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
-            <img 
-              src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png" 
-              alt="شعار مبادرة رياحين" 
+            <img
+              src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png"
+              alt="شعار مبادرة رياحين"
+              width={48}
+              height={48}
+              loading="eager"
+              fetchPriority="high"
               className="h-12 w-12 rounded-lg"
             />
             <div>
@@ -80,10 +75,10 @@ const Index = () => {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
-              <a href="https://drive.google.com/uc?export=download&id=1u7wR7FF_ySPEJztqBX_bdNfLz011Nmiq" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+              <Link to="/youtube-instructions" className="flex items-center gap-2">
                 <Youtube className="h-5 w-5" />
                 طريقة مشاهدة الأعمال دون إعلانات يوتيوب
-              </a>
+              </Link>
             </Button>
           </div>
 
@@ -125,7 +120,7 @@ const Index = () => {
           </h2>
           
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-l-4 border-l-rayahen-orange">
+            <Card className="border-s-4 border-s-rayahen-orange">
               <CardHeader>
                 <CardTitle className="text-xl text-rayahen-orange">القنوات الفضائية</CardTitle>
               </CardHeader>
@@ -145,7 +140,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="border-l-4 border-l-rayahen-blue">
+            <Card className="border-s-4 border-s-rayahen-blue">
               <CardHeader>
                 <CardTitle className="text-xl text-rayahen-blue">وسائل التواصل</CardTitle>
               </CardHeader>
@@ -298,9 +293,13 @@ const Index = () => {
             <Card className="text-center hover:shadow-lg transition-shadow">
               <CardContent className="p-8">
                 <div className="mb-4 mx-auto w-fit h-20 flex items-center justify-center">
-                  <img 
-                    src={clapperboard3D} 
-                    alt="متنوع" 
+                  <img
+                    src={clapperboard3D}
+                    alt="متنوع"
+                    width={128}
+                    height={128}
+                    loading="lazy"
+                    decoding="async"
                     className="h-32 w-32 object-contain"
                     style={{ mixBlendMode: 'multiply' }}
                   />
@@ -392,7 +391,7 @@ const Index = () => {
                 </CardHeader>
                 <CardContent className="space-y-4 pb-6">
                   <p className="text-muted-foreground leading-relaxed">
-                    محتوى تعليمي وترفيهي مناسب للأطفال الصغار
+                    محتوى متنوع وشائق يلائم الأطفال في المرحلة الابتدائية
                   </p>
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-green to-emerald-600 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
                     <Link to="/age-6-8" className="flex items-center justify-center gap-2">
@@ -451,9 +450,12 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">
-              <img 
-                src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png" 
-                alt="شعار مبادرة رياحين" 
+              <img
+                src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png"
+                alt="شعار مبادرة رياحين"
+                width={48}
+                height={48}
+                loading="lazy"
                 className="h-12 w-12 rounded-lg"
               />
               <div>
