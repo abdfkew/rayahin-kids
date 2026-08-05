@@ -71,6 +71,8 @@ const WatchPage = () => {
   const a = ACCENTS[accentKey] ?? ACCENTS.orange;
 
   const target = useMemo(() => parseYouTubeLink(rawUrl), [rawUrl]);
+  const safeUrl = useMemo(() => getSafeExternalUrl(rawUrl), [rawUrl]);
+
 
   const [items, setItems] = useState<PlaylistItem[]>([]);
   const [loading, setLoading] = useState(false);
