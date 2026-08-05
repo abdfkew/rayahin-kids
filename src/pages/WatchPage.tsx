@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, ExternalLink, ListVideo, Loader2, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { parseYouTubeLink } from '@/lib/youtube';
+import { parseYouTubeLink, getSafeExternalUrl } from '@/lib/youtube';
 
 interface PlaylistItem {
   videoId: string;
