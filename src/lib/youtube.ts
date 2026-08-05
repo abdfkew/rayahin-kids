@@ -40,6 +40,18 @@ export const parseYouTubeLink = (raw: string): YouTubeTarget => {
 
 export const isInternallyPlayable = (raw: string) => parseYouTubeLink(raw).kind !== 'external';
 
+/** Only http(s) links are safe to render as an href. Blocks javascript:/data:/vbscript:. */
+export const getSafeExternalUrl = (raw: string): string | null => {
+  if (!raw) return null;
+  try {
+    const url = new URL(raw.trim());
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : null;
+  } catch {
+    return null;
+  }
+};
+
+
 export const buildWatchUrl = (opts: {
   link: string;
   title: string;
