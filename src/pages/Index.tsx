@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Shield, Target, Users, Share2, ExternalLink, Youtube, Lightbulb } from 'lucide-react';
@@ -6,7 +7,13 @@ import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import clapperboard3D from '@/assets/clapperboard-3d.png';
 
+const SITE_URL = 'https://rayahin-kids.lovable.app';
+const HOME_TITLE = 'مبادرة رياحين - محتوى آمن وهادف للأطفال';
+const HOME_DESCRIPTION =
+  'مبادرة رياحين: محتوى آمن للأطفال مقسم حسب الفئات العمرية 3-5 و6-8 و9+ سنوات — كرتون إسلامي، برامج تعليمية، أناشيد هادفة وفواصل مسلية.';
+
 const Index = () => {
+
 
   const handleShareClick = async () => {
     const url = window.location.origin;
