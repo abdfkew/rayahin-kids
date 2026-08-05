@@ -63,25 +63,18 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
   };
 
   const stats = getStats();
-  const origin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://rayahin-kids.lovable.app';
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const canonicalUrl = `${origin}/${slug}`;
-  const pageDescription = `${subtitle} - كرتون إسلامي، برامج تعليمية، أناشيد هادفة، فواصل مسلية`;
-
 
   return (
     <>
       <Helmet>
         <title>{`${title} - مبادرة رياحين`}</title>
-        <meta name="description" content={pageDescription} />
+        <meta
+          name="description"
+          content={`${subtitle} - كرتون إسلامي، برامج تعليمية، أناشيد هادفة، فواصل مسلية`}
+        />
         <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={`${title} - مبادرة رياحين`} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:title" content={`${title} - مبادرة رياحين`} />
-        <meta name="twitter:description" content={pageDescription} />
-
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
@@ -132,10 +125,8 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
               <Search className="absolute top-1/2 -translate-y-1/2 start-3 text-gray-400 w-4 h-4" />
               <input
                 dir="rtl"
-                type="search"
-                aria-label="ابحث في الأعمال"
+                type="text"
                 placeholder="ابحث..."
-
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={`w-full ps-10 pe-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-right placeholder:text-gray-400 focus:outline-none focus:ring-2 ${accentRing}`}
