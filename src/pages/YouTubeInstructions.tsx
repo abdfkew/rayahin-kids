@@ -1,11 +1,30 @@
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Shield } from 'lucide-react';
 
+const SITE_URL = 'https://rayahin-kids.lovable.app';
+const PAGE_URL = `${SITE_URL}/youtube-instructions`;
+const PAGE_TITLE = 'مشاهدة يوتيوب بدون إعلانات عبر متصفح بريف | رياحين';
+const PAGE_DESCRIPTION =
+  'شرح مبسّط بالخطوات لمشاهدة فيديوهات يوتيوب بدون إعلانات للأطفال باستخدام متصفح بريف (Brave) على الجوال والحاسوب.';
+
 const YouTubeInstructions = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-green-50">
+      <Helmet>
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content={PAGE_DESCRIPTION} />
+        <link rel="canonical" href={PAGE_URL} />
+        <meta property="og:title" content={PAGE_TITLE} />
+        <meta property="og:description" content={PAGE_DESCRIPTION} />
+        <meta property="og:url" content={PAGE_URL} />
+        <meta property="og:type" content="article" />
+        <meta name="twitter:title" content={PAGE_TITLE} />
+        <meta name="twitter:description" content={PAGE_DESCRIPTION} />
+      </Helmet>
+
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
