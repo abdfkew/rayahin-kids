@@ -40,7 +40,7 @@ const YouTubeInstructions = () => {
                 className="h-12 w-12 rounded-lg"
                 />
               <div>
-                <h1 className="text-xl font-bold text-primary">مبادرة رياحين</h1>
+                <p className="text-xl font-bold text-primary">مبادرة رياحين</p>
                 <p className="text-sm text-muted-foreground">للمحتوى الآمن للأطفال</p>
               </div>
             </div>
