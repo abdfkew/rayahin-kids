@@ -66,8 +66,13 @@ const Index = () => {
               className="h-12 w-12 rounded-lg"
             />
             <div>
-              <h1 className="text-xl font-bold text-rayahen-orange">مبادرة رياحين</h1>
-              <p className="text-sm text-muted-foreground">للمحتوى الآمن للأطفال</p>
+              <h1 className="text-xl font-bold text-rayahen-orange">
+                مبادرة رياحين للمحتوى الآمن للطفل
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                محتوى هادف ومسلٍ مقسم حسب الفئات العمرية
+              </p>
+
             </div>
           </div>
         </div>
