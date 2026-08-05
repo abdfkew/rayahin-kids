@@ -63,8 +63,11 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
   };
 
   const stats = getStats();
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const origin =
+    typeof window !== 'undefined' ? window.location.origin : 'https://rayahin-kids.lovable.app';
   const canonicalUrl = `${origin}/${slug}`;
+  const pageDescription = `${subtitle} - كرتون إسلامي، برامج تعليمية، أناشيد هادفة، فواصل مسلية`;
+
 
   return (
     <>
