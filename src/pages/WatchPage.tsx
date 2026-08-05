@@ -136,7 +136,13 @@ const WatchPage = () => {
         <title>{`${title} | رياحين`}</title>
         <meta name="description" content={`مشاهدة ${title} داخل موقع رياحين مباشرة دون مغادرة الموقع.`} />
         <meta name="robots" content="noindex, follow" />
+        <link rel="canonical" href="https://rayahin-kids.lovable.app/watch" />
+        <meta property="og:title" content={`${title} | رياحين`} />
+        <meta property="og:description" content={`مشاهدة ${title} داخل موقع رياحين مباشرة دون مغادرة الموقع.`} />
+        <meta property="og:url" content="https://rayahin-kids.lovable.app/watch" />
+        <meta property="og:type" content="video.other" />
       </Helmet>
+
 
       {/* Ambient background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Shield, Target, Users, Share2, ExternalLink, Youtube, Lightbulb } from 'lucide-react';
@@ -6,7 +7,13 @@ import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import clapperboard3D from '@/assets/clapperboard-3d.png';
 
+const SITE_URL = 'https://rayahin-kids.lovable.app';
+const HOME_TITLE = 'مبادرة رياحين - محتوى آمن وهادف للأطفال';
+const HOME_DESCRIPTION =
+  'مبادرة رياحين: محتوى آمن للأطفال مقسم حسب الفئات العمرية 3-5 و6-8 و9+ سنوات — كرتون إسلامي، برامج تعليمية، أناشيد هادفة وفواصل مسلية.';
+
 const Index = () => {
+
 
   const handleShareClick = async () => {
     const url = window.location.origin;
@@ -33,6 +40,18 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue via-background to-rayahen-light-green">
+      <Helmet>
+        <title>{HOME_TITLE}</title>
+        <meta name="description" content={HOME_DESCRIPTION} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        <meta property="og:title" content={HOME_TITLE} />
+        <meta property="og:description" content={HOME_DESCRIPTION} />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content={HOME_TITLE} />
+        <meta name="twitter:description" content={HOME_DESCRIPTION} />
+      </Helmet>
+
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
@@ -47,8 +66,13 @@ const Index = () => {
               className="h-12 w-12 rounded-lg"
             />
             <div>
-              <h1 className="text-xl font-bold text-rayahen-orange">مبادرة رياحين</h1>
-              <p className="text-sm text-muted-foreground">للمحتوى الآمن للأطفال</p>
+              <h1 className="text-xl font-bold text-rayahen-orange">
+                مبادرة رياحين للمحتوى الآمن للطفل
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                محتوى هادف ومسلٍ مقسم حسب الفئات العمرية
+              </p>
+
             </div>
           </div>
         </div>
