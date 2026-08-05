@@ -47,20 +47,17 @@ function getItemKey(item: { name: string; link: string; ageGroup?: string }) {
   return `${item.name}||${item.link}`;
 }
 
-// Silent background tracking - never throws to UI.
+// Silent background tracking - never throws to UI. Append-only.
 async function trackAdd(visitorId: string, item: FavoriteItem) {
   try {
-    const { error } = await supabase.from('favorites_tracking').upsert(
-      {
-        visitor_id: visitorId,
-        work_name: item.name,
-        work_link: item.link,
-        work_type: item.type,
-        work_description: item.description,
-        age_group: item.ageGroup,
-      },
-      { onConflict: 'visitor_id,work_name,work_link' }
-    );
+    const { error } = await supabase.from('favorites_tracking').insert({
+      visitor_id: visitorId,
+      work_name: item.name,
+      work_link: item.link,
+      work_type: item.type,
+      work_description: item.description,
+      age_group: item.ageGroup,
+    });
     if (error && import.meta.env.DEV) {
       console.warn('[trackAdd] supabase error:', error.message);
     }
@@ -69,21 +66,6 @@ async function trackAdd(visitorId: string, item: FavoriteItem) {
   }
 }
 
-async function trackRemove(visitorId: string, name: string, link: string) {
-  try {
-    const { error } = await supabase
-      .from('favorites_tracking')
-      .delete()
-      .eq('visitor_id', visitorId)
-      .eq('work_name', name)
-      .eq('work_link', link);
-    if (error && import.meta.env.DEV) {
-      console.warn('[trackRemove] supabase error:', error.message);
-    }
-  } catch (e) {
-    if (import.meta.env.DEV) console.warn('[trackRemove] failed:', e);
-  }
-}
 
 
 export function useFavorites(ageGroup: string) {
@@ -111,12 +93,11 @@ export function useFavorites(ageGroup: string) {
         : [...prev, newItem];
       saveFavorites(next);
 
-      // Silent background sync to Supabase
-      if (exists) {
-        trackRemove(visitorId, item.name, item.link);
-      } else {
+      // Silent background sync to Supabase (append-only)
+      if (!exists) {
         trackAdd(visitorId, newItem);
       }
+
 
       return next;
     });
