@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>/</loc>
+    <loc>https://rayahin-kids.lovable.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>/age-3-5</loc>
+    <loc>https://rayahin-kids.lovable.app/age-3-5</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/age-6-8</loc>
+    <loc>https://rayahin-kids.lovable.app/age-6-8</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/age-9-plus</loc>
+    <loc>https://rayahin-kids.lovable.app/age-9-plus</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/youtube-instructions</loc>
+    <loc>https://rayahin-kids.lovable.app/youtube-instructions</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
