@@ -178,17 +178,22 @@ const WatchPage = () => {
         {target.kind === 'external' ? (
           <div className="rounded-[2rem_2rem_3rem_2rem] border border-white/60 bg-white/60 backdrop-blur-xl p-10 text-center shadow-lg">
             <p className="text-gray-600 mb-5 text-sm">
-              هذا العمل لا يمكن تشغيله داخل الموقع (رابط قناة أو موقع خارجي).
+              {safeUrl
+                ? 'هذا العمل لا يمكن تشغيله داخل الموقع (رابط قناة أو موقع خارجي).'
+                : 'الرابط غير صالح أو غير آمن.'}
             </p>
-            <a
-              href={rawUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-white text-sm font-bold shadow-lg hover:scale-[1.03] transition-transform ${a.solid}`}
-            >
-              <ExternalLink className="w-4 h-4" />
-              فتح الرابط
-            </a>
+            {safeUrl && (
+              <a
+                href={safeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-white text-sm font-bold shadow-lg hover:scale-[1.03] transition-transform ${a.solid}`}
+              >
+                <ExternalLink className="w-4 h-4" />
+                فتح الرابط
+              </a>
+            )}
+
           </div>
         ) : (
           <>
