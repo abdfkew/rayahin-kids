@@ -283,15 +283,18 @@ const WatchPage = () => {
                 {!loading && error && (
                   <div className="rounded-[1.75rem] border border-white/60 bg-white/60 backdrop-blur-xl p-7 text-center shadow-sm">
                     <p className="text-sm text-gray-600 mb-3">{error}</p>
-                    <a
-                      href={rawUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 text-sm font-bold ${a.text}`}
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      فتح قائمة التشغيل في يوتيوب
-                    </a>
+                    {safeUrl && (
+                      <a
+                        href={safeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-2 text-sm font-bold ${a.text}`}
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        فتح قائمة التشغيل في يوتيوب
+                      </a>
+                    )}
+
                   </div>
                 )}
 
