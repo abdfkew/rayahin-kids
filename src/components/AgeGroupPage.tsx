@@ -73,11 +73,15 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
     <>
       <Helmet>
         <title>{`${title} - مبادرة رياحين`}</title>
-        <meta
-          name="description"
-          content={`${subtitle} - كرتون إسلامي، برامج تعليمية، أناشيد هادفة، فواصل مسلية`}
-        />
+        <meta name="description" content={pageDescription} />
         <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={`${title} - مبادرة رياحين`} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content={`${title} - مبادرة رياحين`} />
+        <meta name="twitter:description" content={pageDescription} />
+
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
