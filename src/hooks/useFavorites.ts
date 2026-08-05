@@ -93,12 +93,11 @@ export function useFavorites(ageGroup: string) {
         : [...prev, newItem];
       saveFavorites(next);
 
-      // Silent background sync to Supabase
-      if (exists) {
-        trackRemove(visitorId, item.name, item.link);
-      } else {
+      // Silent background sync to Supabase (append-only)
+      if (!exists) {
         trackAdd(visitorId, newItem);
       }
+
 
       return next;
     });
