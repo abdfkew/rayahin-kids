@@ -437,7 +437,10 @@ async function viaYoutubei(playlistId: string): Promise<Payload> {
   }
 
   const missing = expectedCount === null ? 0 : expectedCount - items.length;
-  const isComplete = !truncated && items.length > 0 && missing <= 0;
+  // Paging that ends on its own (no continuation left) means we listed every
+  // item YouTube exposes; a leftover header count only reflects rows YouTube
+  // itself hides from viewers, so it must not be reported as a gap.
+  const isComplete = !truncated && items.length > 0;
 
   return {
     playlistId,
@@ -448,7 +451,7 @@ async function viaYoutubei(playlistId: string): Promise<Payload> {
     hiddenCount,
     isComplete,
     source: 'youtubei',
-    warning: isComplete ? undefined : truncated ? 'capped' : missing > 0 ? 'partial' : undefined,
+    warning: truncated ? 'capped' : missing > 0 ? 'header_mismatch' : undefined,
     errorCode: items.length === 0 ? 'empty' : undefined,
   };
 }
