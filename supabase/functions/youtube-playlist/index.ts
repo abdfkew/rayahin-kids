@@ -184,8 +184,9 @@ async function viaDataApi(playlistId: string, key: string): Promise<Payload> {
     }
   }
 
+  const missing = expectedCount === null ? 0 : expectedCount - items.length;
   const isComplete =
-    !truncated && (expectedCount === null || items.length >= expectedCount - countUnavailable(expectedCount, items.length));
+    !truncated && (expectedCount === null || missing <= Math.ceil(expectedCount * 0.1));
 
   return {
     playlistId,
@@ -198,11 +199,6 @@ async function viaDataApi(playlistId: string, key: string): Promise<Payload> {
     warning: isComplete ? undefined : truncated ? 'capped' : 'partial',
     errorCode: items.length === 0 ? 'empty' : undefined,
   };
-}
-
-/** Playlists commonly contain a few private/deleted rows we intentionally skip. */
-function countUnavailable(expected: number, got: number) {
-  return Math.max(0, expected - got) <= Math.ceil(expected * 0.1) ? expected - got : 0;
 }
 
 /* ------------------------------------------------------------------ */
