@@ -33,6 +33,7 @@ interface Payload {
   items: Item[];
   totalCount: number;
   expectedCount: number | null;
+  hiddenCount?: number;
   isComplete: boolean;
   source: 'data-api' | 'youtubei';
   warning?: string;
@@ -212,6 +213,12 @@ const CONTEXT = {
   client: { clientName: 'WEB', clientVersion: '2.20240401.00.00', hl: 'en', gl: 'US' },
 };
 
+class YouTubeStatusError extends Error {
+  constructor(public status: number) {
+    super(`youtube responded ${status}`);
+  }
+}
+
 async function browse(body: Record<string, unknown>) {
   const res = await fetchSafe('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', {
     method: 'POST',
@@ -224,7 +231,7 @@ async function browse(body: Record<string, unknown>) {
     },
     body: JSON.stringify({ context: CONTEXT, ...body }),
   });
-  if (!res.ok) throw new Error(`youtube responded ${res.status}`);
+  if (!res.ok) throw new YouTubeStatusError(res.status);
   return await res.json();
 }
 
@@ -344,6 +351,23 @@ function parseExpectedCount(data: any): number | null {
   return null;
 }
 
+/** YouTube shows "N unavailable videos are hidden" — those are counted in the
+ *  header total but can never be listed, so they must not mark us incomplete. */
+function parseHiddenCount(data: any): number {
+  const alerts: unknown[] = [];
+  walk(data, 'alertWithButtonRenderer', alerts);
+  walk(data, 'alertRenderer', alerts);
+  for (const a of alerts as any[]) {
+    const text = textOf(a?.text);
+    const m = /([\d,]+)\s+unavailable videos? (?:are|is) hidden/i.exec(text);
+    if (m) {
+      const n = Number(m[1].replace(/[^\d]/g, ''));
+      if (Number.isFinite(n)) return n;
+    }
+  }
+  return 0;
+}
+
 function detectUnavailable(data: any): ErrorCode | null {
   const alerts: unknown[] = [];
   walk(data, 'alertRenderer', alerts);
@@ -379,7 +403,9 @@ async function viaYoutubei(playlistId: string): Promise<Payload> {
   }
 
   let token = collect(first, items, seen);
-  const expectedCount = parseExpectedCount(first);
+  const hiddenCount = parseHiddenCount(first);
+  const rawExpected = parseExpectedCount(first);
+  const expectedCount = rawExpected === null ? null : Math.max(0, rawExpected - hiddenCount);
   const playlistTitle: string | null =
     first?.metadata?.playlistMetadataRenderer?.title ??
     textOf(first?.header?.playlistHeaderRenderer?.title) ??
@@ -411,8 +437,7 @@ async function viaYoutubei(playlistId: string): Promise<Payload> {
   }
 
   const missing = expectedCount === null ? 0 : expectedCount - items.length;
-  const isComplete =
-    !truncated && items.length > 0 && (expectedCount === null || missing <= Math.ceil(expectedCount * 0.1));
+  const isComplete = !truncated && items.length > 0 && missing <= 0;
 
   return {
     playlistId,
@@ -420,6 +445,7 @@ async function viaYoutubei(playlistId: string): Promise<Payload> {
     items,
     totalCount: items.length,
     expectedCount,
+    hiddenCount,
     isComplete,
     source: 'youtubei',
     warning: isComplete ? undefined : truncated ? 'capped' : missing > 0 ? 'partial' : undefined,
@@ -466,9 +492,21 @@ Deno.serve(async (req) => {
       payload = await viaYoutubei(playlistId);
     }
 
+
     // Cache only honest results (complete, or explicitly flagged partial).
     return json(payload, 200, payload.isComplete);
   } catch (e) {
+    if (e instanceof YouTubeStatusError && (e.status === 403 || e.status === 404)) {
+      return json(
+        {
+          errorCode: 'not_found' satisfies ErrorCode,
+          isComplete: false,
+          items: [],
+          totalCount: 0,
+        },
+        200,
+      );
+    }
     return json(
       {
         error: String(e),
