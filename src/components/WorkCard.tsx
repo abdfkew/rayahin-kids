@@ -101,7 +101,7 @@ export const WorkCard = ({
               أيفون
             </a>
           </div>
-        ) : isInternallyPlayable(work.link) ? (
+        ) : openInSite ? (
           <Link
             to={buildWatchUrl({
               link: work.link,
@@ -127,6 +127,7 @@ export const WorkCard = ({
             مشاهدة العمل
           </a>
         )}
+
       </div>
     </article>
   );
