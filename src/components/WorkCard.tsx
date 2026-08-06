@@ -1,6 +1,6 @@
 import { ExternalLink, Heart, PlayCircle } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { buildWatchUrl, isInternallyPlayable } from '@/lib/youtube';
+import { buildWatchUrl, parseYouTubeLink } from '@/lib/youtube';
 
 export interface WorkCardItem {
   name: string;
@@ -48,6 +48,10 @@ export const WorkCard = ({
 }: WorkCardProps) => {
   const a = ACCENT[accent];
   const location = useLocation();
+  // Any YouTube link (video, playlist, or channel) is handled by the in-site
+  // player — channels get a clear Arabic notice there instead of a raw dump.
+  const openInSite = parseYouTubeLink(work.link).kind !== 'external';
+
   return (
     <article className="snap-start bg-white border border-gray-200 rounded-2xl p-4 flex flex-col h-full shadow-sm hover:shadow-md transition-shadow relative">
       <button
@@ -101,7 +105,7 @@ export const WorkCard = ({
               أيفون
             </a>
           </div>
-        ) : isInternallyPlayable(work.link) ? (
+        ) : openInSite ? (
           <Link
             to={buildWatchUrl({
               link: work.link,
@@ -127,6 +131,7 @@ export const WorkCard = ({
             مشاهدة العمل
           </a>
         )}
+
       </div>
     </article>
   );

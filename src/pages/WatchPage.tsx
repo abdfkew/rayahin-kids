@@ -1,25 +1,40 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, ExternalLink, ListVideo, Loader2, PlayCircle } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ListVideo, Loader2, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { parseYouTubeLink, getSafeExternalUrl } from '@/lib/youtube';
+import { parseYouTubeLink, getSafeBackPath } from '@/lib/youtube';
 
 interface PlaylistItem {
   videoId: string;
   title: string;
-  thumbnail: string;
-  duration: string | null;
-  index: number;
+  durationSeconds: number | null;
+  thumbnailUrl: string;
+  position: number;
 }
+
+type ErrorCode = 'invalid_id' | 'not_found' | 'private' | 'empty' | 'network' | 'unknown';
 
 interface PlaylistResponse {
   playlistId?: string;
   playlistTitle?: string | null;
-  count?: number;
   items?: PlaylistItem[];
+  totalCount?: number;
+  expectedCount?: number | null;
+  isComplete?: boolean;
+  warning?: string;
+  errorCode?: ErrorCode;
   error?: string;
 }
+
+const ERROR_TEXT: Record<ErrorCode, string> = {
+  invalid_id: 'رابط قائمة التشغيل غير صالح.',
+  not_found: 'قائمة التشغيل غير موجودة أو تم حذفها من يوتيوب.',
+  private: 'قائمة التشغيل خاصة ولا يمكن عرض محتواها.',
+  empty: 'لا توجد مقاطع متاحة في قائمة التشغيل حالياً.',
+  network: 'تعذّر الاتصال بيوتيوب. تحقّق من الإنترنت ثم أعد المحاولة.',
+  unknown: 'حدث خطأ غير متوقع أثناء جلب قائمة التشغيل.',
+};
 
 const ACCENTS = {
   orange: {
@@ -58,29 +73,24 @@ type AccentKey = keyof typeof ACCENTS;
 
 const EMBED_PARAMS = 'rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&color=white';
 
+const formatDuration = (seconds: number | null) => {
+  if (!seconds || seconds <= 0) return null;
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+};
+
 const WatchPage = () => {
   const [params] = useSearchParams();
   const rawUrl = params.get('url') ?? '';
   const title = params.get('title') ?? 'مشاهدة العمل';
-  const rawBack = params.get('back') ?? '/';
-  const back =
-    typeof rawBack === 'string' && rawBack.startsWith('/') && rawBack !== '/watch'
-      ? rawBack
-      : '/';
+  const back = getSafeBackPath(params.get('back'));
   const accentKey = (params.get('accent') as AccentKey) ?? 'orange';
   const a = ACCENTS[accentKey] ?? ACCENTS.orange;
 
   const target = useMemo(() => parseYouTubeLink(rawUrl), [rawUrl]);
-  const safeUrl = useMemo(() => getSafeExternalUrl(rawUrl), [rawUrl]);
-
-
-  const [items, setItems] = useState<PlaylistItem[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [started, setStarted] = useState(false);
-  const [currentId, setCurrentId] = useState<string | null>(
-    target.kind === 'video' ? target.videoId : null,
-  );
 
   const playlistId =
     target.kind === 'playlist'
@@ -89,46 +99,72 @@ const WatchPage = () => {
         ? target.playlistId
         : undefined;
 
+  const [items, setItems] = useState<PlaylistItem[]>([]);
+  const [loading, setLoading] = useState(Boolean(playlistId));
+  const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
+  const [incomplete, setIncomplete] = useState<{ got: number; expected: number | null } | null>(null);
+  const [started, setStarted] = useState(false);
+  const [currentId, setCurrentId] = useState<string | null>(
+    target.kind === 'video' ? target.videoId : null,
+  );
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
     if (!playlistId) return;
     let cancelled = false;
     setLoading(true);
-    setError(null);
+    setErrorCode(null);
+    setIncomplete(null);
 
     supabase.functions
       .invoke<PlaylistResponse>('youtube-playlist', { body: { playlistId } })
       .then(({ data, error: fnError }) => {
         if (cancelled) return;
-        if (fnError || !data || data.error) {
-          setError('تعذّر جلب مقاطع قائمة التشغيل');
+        if (fnError || !data) {
+          setErrorCode('network');
           return;
         }
-        const list = data.items ?? [];
+        const list = Array.isArray(data.items) ? data.items : [];
         setItems(list);
-        if (!currentId && list.length) setCurrentId(list[0].videoId);
-        if (!list.length) setError('لم يتم العثور على مقاطع في قائمة التشغيل');
+
+        if (!list.length) {
+          setErrorCode(data.errorCode ?? 'empty');
+          return;
+        }
+        if (data.isComplete === false) {
+          setIncomplete({ got: list.length, expected: data.expectedCount ?? null });
+        }
+        setCurrentId((prev) => prev ?? list[0].videoId);
       })
-      .finally(() => !cancelled && setLoading(false));
+      .catch(() => {
+        if (!cancelled) setErrorCode('network');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playlistId]);
+  }, [playlistId, reloadKey]);
 
-  // Play strictly the selected video. Passing `list=` makes YouTube take over
-  // the queue and can play a different (or repeated) video than the chosen one.
+  const selectVideo = useCallback((videoId: string) => {
+    setCurrentId(videoId);
+    setStarted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  // Only the chosen video is embedded: passing `list=` lets YouTube hijack the queue.
   const embedSrc = currentId
-    ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}${
-        started ? '&autoplay=1' : ''
-      }`
+    ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}${started ? '&autoplay=1' : ''}`
     : null;
-
 
   const currentItem = items.find((i) => i.videoId === currentId);
   const poster =
-    currentItem?.thumbnail ??
+    currentItem?.thumbnailUrl ??
     (currentId ? `https://i.ytimg.com/vi/${currentId}/hqdefault.jpg` : null);
+
+  const unplayable = target.kind === 'channel' || target.kind === 'external' || target.kind === 'invalid';
 
   return (
     <div className={`relative min-h-screen overflow-hidden ${a.bg}`} dir="rtl">
@@ -159,41 +195,41 @@ const WatchPage = () => {
             <div className="min-w-0 flex-1">
               <h1 className={`text-base md:text-xl font-extrabold truncate ${a.text}`}>{title}</h1>
               <div className="mt-1 flex items-center gap-2 flex-wrap">
-                {playlistId ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 bg-white/80 border border-white/70 rounded-full px-2.5 py-1">
-                    <ListVideo className="w-3 h-3" />
-                    قائمة تشغيل {items.length ? `• ${items.length} مقطع` : ''}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 bg-white/80 border border-white/70 rounded-full px-2.5 py-1">
-                    <PlayCircle className="w-3 h-3" />
-                    مشاهدة داخل الموقع
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 bg-white/80 border border-white/70 rounded-full px-2.5 py-1">
+                  {playlistId ? (
+                    <>
+                      <ListVideo className="w-3 h-3" />
+                      قائمة تشغيل {items.length ? `• ${items.length} مقطع` : ''}
+                    </>
+                  ) : (
+                    <>
+                      <PlayCircle className="w-3 h-3" />
+                      مشاهدة داخل الموقع
+                    </>
+                  )}
+                </span>
               </div>
             </div>
           </div>
         </header>
 
-        {target.kind === 'external' ? (
+        {unplayable ? (
           <div className="rounded-[2rem_2rem_3rem_2rem] border border-white/60 bg-white/60 backdrop-blur-xl p-10 text-center shadow-lg">
-            <p className="text-gray-600 mb-5 text-sm">
-              {safeUrl
-                ? 'هذا العمل لا يمكن تشغيله داخل الموقع (رابط قناة أو موقع خارجي).'
-                : 'الرابط غير صالح أو غير آمن.'}
+            <AlertTriangle className={`w-10 h-10 mx-auto mb-4 ${a.text}`} strokeWidth={1.6} />
+            <p className="text-gray-700 text-sm leading-relaxed max-w-md mx-auto">
+              {target.kind === 'invalid'
+                ? 'الرابط غير صالح أو غير آمن، ولا يمكن تشغيله داخل الموقع.'
+                : target.kind === 'channel'
+                  ? 'هذا الرابط يشير إلى قناة كاملة على يوتيوب وليس إلى مقطع أو قائمة تشغيل محددة، لذلك لا يمكن عرضه داخل الموقع بأمان. يرجى إبلاغنا لتحديث الرابط.'
+                  : 'هذا الرابط ليس من يوتيوب ولا يمكن تشغيله داخل الموقع.'}
             </p>
-            {safeUrl && (
-              <a
-                href={safeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-white text-sm font-bold shadow-lg hover:scale-[1.03] transition-transform ${a.solid}`}
-              >
-                <ExternalLink className="w-4 h-4" />
-                فتح الرابط
-              </a>
-            )}
-
+            <Link
+              to={back}
+              className={`mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-white text-sm font-bold shadow-lg hover:scale-[1.03] transition-transform ${a.solid}`}
+            >
+              <ArrowRight className="w-4 h-4" />
+              العودة للأعمال
+            </Link>
           </div>
         ) : (
           <>
@@ -208,8 +244,8 @@ const WatchPage = () => {
                     src={embedSrc}
                     title={title}
                     className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    sandbox="allow-scripts allow-same-origin allow-presentation"
                     allowFullScreen
                     referrerPolicy="strict-origin-when-cross-origin"
                   />
@@ -221,7 +257,7 @@ const WatchPage = () => {
                         جارٍ التحميل…
                       </>
                     ) : (
-                      'اختر مقطعاً للتشغيل'
+                      'لا يوجد مقطع للتشغيل'
                     )}
                   </div>
                 )}
@@ -253,7 +289,6 @@ const WatchPage = () => {
               </div>
             </div>
 
-
             {playlistId && (
               <section className="mt-7">
                 <div className="flex items-center gap-2 mb-4">
@@ -262,6 +297,17 @@ const WatchPage = () => {
                     مقاطع قائمة التشغيل
                   </h2>
                 </div>
+
+                {incomplete && (
+                  <div className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-right">
+                    <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+                    <p className="text-xs leading-relaxed text-amber-800">
+                      تم عرض {incomplete.got} مقطعاً
+                      {incomplete.expected ? ` من أصل ${incomplete.expected} في يوتيوب` : ''}. القائمة
+                      غير مكتملة مؤقتاً، حاول تحديث الصفحة بعد قليل.
+                    </p>
+                  </div>
+                )}
 
                 {loading && (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
@@ -280,36 +326,31 @@ const WatchPage = () => {
                   </div>
                 )}
 
-                {!loading && error && (
+                {!loading && errorCode && (
                   <div className="rounded-[1.75rem] border border-white/60 bg-white/60 backdrop-blur-xl p-7 text-center shadow-sm">
-                    <p className="text-sm text-gray-600 mb-3">{error}</p>
-                    {safeUrl && (
-                      <a
-                        href={safeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-2 text-sm font-bold ${a.text}`}
+                    <AlertTriangle className={`w-8 h-8 mx-auto mb-3 ${a.text}`} strokeWidth={1.6} />
+                    <p className="text-sm text-gray-700 mb-4">{ERROR_TEXT[errorCode]}</p>
+                    {(errorCode === 'network' || errorCode === 'unknown' || errorCode === 'empty') && (
+                      <button
+                        type="button"
+                        onClick={() => setReloadKey((k) => k + 1)}
+                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-white text-xs font-bold shadow-md hover:scale-[1.03] transition-transform ${a.solid}`}
                       >
-                        <ExternalLink className="w-4 h-4" />
-                        فتح قائمة التشغيل في يوتيوب
-                      </a>
+                        إعادة المحاولة
+                      </button>
                     )}
-
                   </div>
                 )}
 
-                {!loading && !error && (
+                {!loading && !errorCode && (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
                     {items.map((item) => {
                       const active = item.videoId === currentId;
+                      const duration = formatDuration(item.durationSeconds);
                       return (
                         <button
                           key={item.videoId}
-                          onClick={() => {
-                            setCurrentId(item.videoId);
-                            setStarted(true);
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
-                          }}
+                          onClick={() => selectVideo(item.videoId)}
                           className={`group text-right rounded-2xl overflow-hidden border backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
                             active
                               ? `ring-2 ${a.ring} ${a.border} bg-white/85 shadow-lg`
@@ -318,7 +359,7 @@ const WatchPage = () => {
                         >
                           <div className="relative aspect-video bg-gray-100 overflow-hidden">
                             <img
-                              src={item.thumbnail}
+                              src={item.thumbnailUrl}
                               alt={item.title}
                               loading="lazy"
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -330,15 +371,15 @@ const WatchPage = () => {
                                 strokeWidth={1.6}
                               />
                             </div>
-                            {item.duration && (
+                            {duration && (
                               <span className="absolute bottom-1.5 end-1.5 bg-black/75 backdrop-blur-sm text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-md">
-                                {item.duration}
+                                {duration}
                               </span>
                             )}
                             <span
                               className={`absolute top-1.5 start-1.5 text-[10px] font-bold text-white px-2 py-0.5 rounded-lg shadow-sm ${a.solid}`}
                             >
-                              {item.index}
+                              {item.position}
                             </span>
                             {active && (
                               <span className="absolute top-1.5 end-1.5 text-[10px] font-bold text-gray-800 bg-white/90 px-2 py-0.5 rounded-lg shadow-sm">
@@ -356,7 +397,6 @@ const WatchPage = () => {
                 )}
               </section>
             )}
-
           </>
         )}
       </div>

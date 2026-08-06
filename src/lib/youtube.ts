@@ -1,44 +1,26 @@
+/**
+ * Single source of truth for YouTube link handling.
+ * Every watchable link (video or playlist, in any URL shape) must resolve to
+ * the in-site /watch player. Channels resolve to their uploads playlist when
+ * the canonical channel id is present; otherwise they are flagged so the UI can
+ * show a clear Arabic message instead of silently dumping the parent on YouTube.
+ */
+
 export type YouTubeTarget =
   | { kind: 'playlist'; playlistId: string }
   | { kind: 'video'; videoId: string; playlistId?: string }
-  | { kind: 'external' };
+  /** Channel we could not turn into a playlist (handle / custom URL). */
+  | { kind: 'channel'; url: string }
+  /** Non-YouTube but valid http(s) link. */
+  | { kind: 'external'; url: string }
+  /** Empty, malformed, or unsafe protocol. */
+  | { kind: 'invalid' };
 
-export const parseYouTubeLink = (raw: string): YouTubeTarget => {
-  if (!raw) return { kind: 'external' };
-  let url: URL;
-  try {
-    url = new URL(raw.trim());
-  } catch {
-    return { kind: 'external' };
-  }
+const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+export const PLAYLIST_ID_RE = /^(?:PL|UU|OL|FL|RD|LL)[A-Za-z0-9_-]{10,}$/;
+const CHANNEL_ID_RE = /^UC[A-Za-z0-9_-]{20,}$/;
 
-  const host = url.hostname.replace(/^www\./, '').replace(/^m\./, '');
-  const isYouTube =
-    host === 'youtube.com' || host === 'youtu.be' || host === 'youtube-nocookie.com';
-  if (!isYouTube) return { kind: 'external' };
-
-  const list = url.searchParams.get('list');
-  const v = url.searchParams.get('v');
-  const path = url.pathname;
-
-  if (host === 'youtu.be') {
-    const id = path.slice(1);
-    if (id) return { kind: 'video', videoId: id, playlistId: list ?? undefined };
-  }
-
-  if (path.startsWith('/shorts/') || path.startsWith('/embed/') || path.startsWith('/live/')) {
-    const id = path.split('/')[2];
-    if (id) return { kind: 'video', videoId: id, playlistId: list ?? undefined };
-  }
-
-  if (v) return { kind: 'video', videoId: v, playlistId: list ?? undefined };
-  if (list) return { kind: 'playlist', playlistId: list };
-
-  // channels, handles, /playlists pages → keep on YouTube
-  return { kind: 'external' };
-};
-
-export const isInternallyPlayable = (raw: string) => parseYouTubeLink(raw).kind !== 'external';
+const cleanId = (v: string | null | undefined) => (v ?? '').trim();
 
 /** Only http(s) links are safe to render as an href. Blocks javascript:/data:/vbscript:. */
 export const getSafeExternalUrl = (raw: string): string | null => {
@@ -51,6 +33,75 @@ export const getSafeExternalUrl = (raw: string): string | null => {
   }
 };
 
+export const parseYouTubeLink = (raw: string): YouTubeTarget => {
+  if (!raw || typeof raw !== 'string') return { kind: 'invalid' };
+
+  let url: URL;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    return { kind: 'invalid' };
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return { kind: 'invalid' };
+
+  const host = url.hostname.replace(/^www\./, '').replace(/^m\./, '').toLowerCase();
+  const isYouTube =
+    host === 'youtube.com' ||
+    host === 'youtu.be' ||
+    host === 'youtube-nocookie.com' ||
+    host === 'music.youtube.com';
+  if (!isYouTube) return { kind: 'external', url: url.toString() };
+
+  const list = cleanId(url.searchParams.get('list'));
+  const v = cleanId(url.searchParams.get('v'));
+  const path = url.pathname;
+  const segments = path.split('/').filter(Boolean);
+
+  const playlistId = PLAYLIST_ID_RE.test(list) ? list : undefined;
+
+  // youtu.be/<id>
+  if (host === 'youtu.be') {
+    const id = cleanId(segments[0]);
+    if (VIDEO_ID_RE.test(id)) return { kind: 'video', videoId: id, playlistId };
+  }
+
+  // /shorts/<id>, /embed/<id>, /live/<id>, /v/<id>
+  if (['shorts', 'embed', 'live', 'v'].includes(segments[0] ?? '')) {
+    const id = cleanId(segments[1]);
+    if (VIDEO_ID_RE.test(id)) return { kind: 'video', videoId: id, playlistId };
+  }
+
+  // /watch?v=...  (optionally with &list=)
+  if (VIDEO_ID_RE.test(v)) return { kind: 'video', videoId: v, playlistId };
+
+  // /playlist?list=... or any URL carrying a valid list
+  if (playlistId) return { kind: 'playlist', playlistId };
+
+  // /channel/UC... → uploads playlist (UU + rest of the channel id)
+  if (segments[0] === 'channel') {
+    const channelId = cleanId(segments[1]);
+    if (CHANNEL_ID_RE.test(channelId)) {
+      return { kind: 'playlist', playlistId: `UU${channelId.slice(2)}` };
+    }
+  }
+
+  // /@handle, /c/name, /user/name, /playlists pages … cannot be resolved client-side
+  return { kind: 'channel', url: url.toString() };
+};
+
+/** A link that should open inside the site's own player. */
+export const isInternallyPlayable = (raw: string) => {
+  const kind = parseYouTubeLink(raw).kind;
+  return kind === 'video' || kind === 'playlist';
+};
+
+/** Accepts only same-origin absolute paths; rejects "//host" protocol-relative URLs. */
+export const getSafeBackPath = (raw: string | null | undefined, fallback = '/') => {
+  if (!raw || typeof raw !== 'string') return fallback;
+  if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return fallback;
+  if (raw.startsWith('/watch')) return fallback;
+  return raw;
+};
 
 export const buildWatchUrl = (opts: {
   link: string;
