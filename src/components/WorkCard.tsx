@@ -1,6 +1,6 @@
 import { ExternalLink, Heart, PlayCircle } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { buildWatchUrl, isInternallyPlayable } from '@/lib/youtube';
+import { buildWatchUrl, parseYouTubeLink } from '@/lib/youtube';
 
 export interface WorkCardItem {
   name: string;
