@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { works3to5 } from './works-3-5';
-import { works6to8 } from './works-6-8';
-import { works9Plus } from './works-9-plus';
+import { works3to5 } from '../src/data/works-3-5';
+import { works6to8 } from '../src/data/works-6-8';
+import { works9Plus } from '../src/data/works-9-plus';
 
 describe('Requested catalog removals', () => {
   test('حكايا ظريفة is absent from ages 6-8', () => {
