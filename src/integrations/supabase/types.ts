@@ -276,11 +276,75 @@ export type Database = {
         }
         Relationships: []
       }
+      youtube_review_config: {
+        Row: {
+          callback_token: string
+          endpoint: string
+          id: boolean
+        }
+        Insert: {
+          callback_token?: string
+          endpoint: string
+          id?: boolean
+        }
+        Update: {
+          callback_token?: string
+          endpoint?: string
+          id?: boolean
+        }
+        Relationships: []
+      }
+      youtube_review_results: {
+        Row: {
+          changes: Json | null
+          checked_at: string
+          id: string
+          is_complete: boolean
+          items: Json | null
+          run_id: string
+          source_link: string
+          status: string
+          target_kind: string
+          total_count: number | null
+          warning: string | null
+        }
+        Insert: {
+          changes?: Json | null
+          checked_at?: string
+          id?: string
+          is_complete?: boolean
+          items?: Json | null
+          run_id: string
+          source_link: string
+          status: string
+          target_kind: string
+          total_count?: number | null
+          warning?: string | null
+        }
+        Update: {
+          changes?: Json | null
+          checked_at?: string
+          id?: string
+          is_complete?: boolean
+          items?: Json | null
+          run_id?: string
+          source_link?: string
+          status?: string
+          target_kind?: string
+          total_count?: number | null
+          warning?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      enqueue_youtube_reviews: {
+        Args: { p_links: Json; p_run_id: string }
+        Returns: number
+      }
       get_random_content: {
         Args: {
           p_age_group: Database["public"]["Enums"]["age_group"]
@@ -288,6 +352,7 @@ export type Database = {
         }
         Returns: string
       }
+      start_monthly_youtube_review: { Args: never; Returns: number }
     }
     Enums: {
       age_group: "3-5" | "6-8" | "9+"
