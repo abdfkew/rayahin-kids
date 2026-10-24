@@ -51,7 +51,7 @@ export const works3to5: Work[] = [
   },
   {
     name: 'كرتون سكاكر',
-    description: 'كرتون تعليمي ترفيهي.',
+    description: 'مواقف يومية طريفة وهادفة للشخصيات (فضولي، سريع، عنيد، كسول، غاضب) تعالج السلوكيات الخاطئة وتغرس القيم كالأمانة واحترام الخصوصية والتعاون.',
     link: 'https://youtube.com/playlist?list=PLkCl7h8FSnn1g7BbVb0CXlU9VAXUpSVw8&si=Gk_rr2-UDuigu6Vw',
     type: 'كرتون'
   },
@@ -63,13 +63,13 @@ export const works3to5: Work[] = [
   },
   {
     name: 'كرتون كوكو',
-    description: 'مغامرات كوكو وأصدقائه.',
+    description: 'مواقف يومية طريفة للبطريق الصغير كوكو وأصدقائه في القرية، يتعلمون من خلالها التعاون وحسن التصرف في المشكلات.',
     link: 'https://youtube.com/playlist?list=PLXwxOOvc-bxJis41mhFC4vU1gmXmrOEf5&si=-ZKF-8Vgv3df1iaT',
     type: 'كرتون'
   },
   {
     name: 'كرتون كوالا',
-    description: 'كرتون مدبلج بطريقة تجعله مفيدًا، توجد عدة مقاطع في كل مقطع عدة حلقات ويكتفى بواحدة.',
+    description: 'يوميات ومواقف طريفة للكوالا الصغير مع أسرته وأصدقائه في الغابة تغرس القيم والأخلاق الإسلامية، توجد عدة مقاطع في كل مقطع عدة حلقات ويكتفى بواحدة.',
     link: 'https://youtube.com/playlist?list=PLJ1GltoI8ofd1dxqim6aBiCfsNKPZfKUH&si=Y9cxTrLBhSpl_12I',
     type: 'كرتون'
   },
@@ -105,7 +105,7 @@ export const works3to5: Work[] = [
   },
   {
     name: 'فاصل علمني حبيبي',
-    description: 'أدعية وأذكار.',
+    description: 'فاصل كرتوني قصير يعلم الصغار في كل مرة حديثًا نبويًا شريفًا في الآداب والأذكار اليومية كآداب العطاس والطعام والنوم.',
     link: 'https://youtube.com/playlist?list=PL2FHgXGj7iLXi7XTU19mSH1uQTfncvMIJ&si=D5uyAJgdJ3QUGGef',
     type: 'فاصل'
   },
@@ -117,7 +117,7 @@ export const works3to5: Work[] = [
   },
   {
     name: 'كرتون معاذ والأصدقاء',
-    description: 'كرتون معاذ والأصدقاء.',
+    description: 'تعليم حروف الهجاء العربية والقراءة والكتابة وفق منهجية نور البيان من خلال مواقف معاذ وأصدقائه في المدرسة والمنزل.',
     link: 'https://youtube.com/playlist?list=PL2Otts-WVUlw8-6amHwpBC3-cl1GbKWBU&si=dMQ7gwkcF_pxHnw-',
     type: 'كرتون'
   },
@@ -135,7 +135,7 @@ export const works3to5: Work[] = [
   },
   {
     name: 'كرتون عالم باسل',
-    description: 'برنامج رسوم متحركة تعليمي وترفيهي، ويسعى لتقديم معلومات وقيم مفيدة بطريقة ممتعة للأطفال.',
+    description: 'مغامرات كرتونية قصيرة للروبوت باسل وأصدقائه، يتعلمون في كل حلقة مهارة ذكية أو قيمة مفيدة لحل المشكلات بالتفكير السليم.',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWRLdXQe7PsEbRVopIOHiPPc&feature=shared',
     type: 'كرتون'
   },

@@ -70,7 +70,7 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'كرتون أبطال العجلات',
-    description: 'العمل من جزء واحد متصل الأحداث.',
+    description: 'مغامرات ثلاثة أصدقاء يتزلجون بالعجلات ويعثرون على كائن فضائي صغير تحطمت مركبته فيساعدونه لإصلاحها والعودة لكوكبه، العمل من جزء واحد متصل الأحداث.',
     link: 'https://www.youtube.com/watch?v=bIFkWRRh3CQ',
     type: 'كرتون'
   },
@@ -82,7 +82,7 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'كرتون أنا وأخي',
-    description: 'الكرتون المعروف، عدة أجزاء في كل جزء عدة حلقات.',
+    description: 'قصة الفتى سامي الذي يرعى أخاه الصغير وسيم بعد وفاة والدتهما، ومواقفهما اليومية المؤثرة التي تبرز الأخوة والصبر وتحمل المسؤولية، عدة أجزاء في كل جزء عدة حلقات.',
     link: 'https://www.youtube.com/playlist?list=PL9IvgYFQrMWRIL94OBXrFaLP4ky4hAwLu',
     type: 'كرتون'
   },
@@ -123,12 +123,6 @@ export const works9Plus: Work[] = [
     type: 'كرتون'
   },
   {
-    name: 'كرتون باح يباح',
-    description: 'قصص رائعة بلغة عربية مسجوعة، العمل من جزأين توجد مقدمة في بداية المقطع يمكن تخطيها.',
-    link: 'https://www.youtube.com/playlist?list=PL9IvgYFQrMWQzcs6jhru5cv9Mgc4LqEPj',
-    type: 'كرتون'
-  },
-  {
     name: 'كرتون الذئب المثابر',
     description: 'الذئب الذي أمره والده أن يرقى قمة الجبل ليتخلص من ضعفه.',
     link: 'https://www.youtube.com/playlist?list=PL9IvgYFQrMWSRT6Yjl9Bo5NEvW_OPKv95',
@@ -160,7 +154,7 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'كرتون أبو الريش',
-    description: 'مغامرات أبو الريش الشيقة، العمل من عدة حلقات موزعة على ثلاثة مقاطع.',
+    description: 'مغامرات الطائر الصغير أبو الريش في رحلته للبحث عن عائلته وتعلم الطيران والتصدي للشريرين غدار ومكار بالتعاون مع أصدقائه، العمل من عدة حلقات موزعة على ثلاثة مقاطع.',
     link: 'https://youtube.com/playlist?list=PLm_n8cl7QSUF0otXqWjsw4t8UVF8fD8PM&si=2UiIUI4F0-k_9zGI',
     type: 'كرتون'
   },
@@ -208,7 +202,7 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'كرتون الابن البار',
-    description: 'عمل مدبلج بشكل رائع ومشوق، كل مقطع به عدة حلقات.',
+    description: 'مغامرات حيوانات قرية الصفصاف (سمور وخلود وحكوم) في نصح صديقهم الضفدع متأنق للتخلص من تهوره ومساعدته ليكون ابنًا بارًا صالحًا يحسن للآخرين بعلم وحكمة، كل مقطع به عدة حلقات.',
     link: 'https://youtube.com/playlist?list=PL8Lj2mMCc6n4gLXzfjAfVK3QX6AbifXtv&si=Z1GxIXn_PXsmD_g2',
     type: 'كرتون'
   },
@@ -238,13 +232,13 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'كرتون رائد',
-    description: 'كرتون من حلقة واحدة متصلة الأحداث.',
+    description: 'قصة القندس الصغير المشاكس رائد الذي يتسبب في تضرر سد الغابة أثناء لعبه، فيندم ويسعى مع أصدقائه لإصلاح السد وإنقاذ الغابة من الفيضان، كرتون من حلقة واحدة متصلة الأحداث.',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWRnHG6ahdg58Crs12Z9hZNh&si=4wdaXlH05EXG3xKP',
     type: 'كرتون'
   },
   {
     name: 'كرتون تن تن',
-    description: 'كرتون من حلقة واحدة متسلسلة الأحداث.',
+    description: 'مغامرات الصحفي الشجاع شهاب وصديقه القبطان والتوأمين سامر وتامر لإنقاذ البروفيسور سلمان بعد اختطافه بسبب اختراعه، كرتون من حلقة واحدة متسلسلة الأحداث.',
     link: 'https://youtu.be/ZFiA92MKJCE?feature=shared',
     type: 'كرتون'
   },
@@ -256,25 +250,25 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'كرتون قصص من التاريخ',
-    description: 'كرتون قصص من التاريخ.',
+    description: 'حكايات تمثيلية كرتونية من الماضي تحمل حكمًا وعبرًا أخلاقية كالقناعة والكرم وذم الطمع والاحتيال.',
     link: 'https://youtube.com/playlist?list=PLB7rtFFiP_CzasGOU1L2-KTNoWmafFAGy&si=cghSrkQi_QnTrDTd',
     type: 'كرتون'
   },
   {
     name: 'كرتون تل الأحلام',
-    description: 'كرتون تل الأحلام.',
+    description: 'مغامرات مجموعة من الأرانب تبحث عن موطن آمن في تل الأحلام وتواجه المخاطر، ويتخلل المقطع قصص أخرى متنوعة، في كل مقطع عدة حلقات.',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWRtItBlpQpXkGv0DSvq2DN4&feature=shared',
     type: 'كرتون'
   },
   {
     name: 'كرتون قصص الإنسان في القرآن',
-    description: 'كرتون قصص الإنسان في القرآن.',
+    description: 'يروي قصص شخصيات ورد ذكرها في القرآن الكريم مثل طالوت وجالوت، وقارون، والسامري، والخضر، وأصحاب الجنة، كل قصة مقسمة على عدة أجزاء.',
     link: 'https://youtube.com/playlist?list=PLB7rtFFiP_CytRqMzct5nng3Wh1wwsL7Q&feature=shared',
     type: 'كرتون'
   },
   {
     name: 'كرتون مغامرات خلد',
-    description: 'كرتون مغامرات خلد.',
+    description: 'مغامرات الخلد مع أصدقائه جرذ الماء والضفدع والغرير في ضفاف النهر والغابة البرية، العمل من حلقة واحدة متصلة الأحداث.',
     link: 'https://youtu.be/Ethb0ADv-T8?feature=shared',
     type: 'كرتون'
   },
@@ -288,12 +282,6 @@ export const works9Plus: Work[] = [
     name: 'كرتون حكاية الجرة (الأمانة)',
     description: 'العمل حول قصة عائلة فقيرة تجد كنزًا (جرة ذهب) في منزل اشترته، فتواجه صراعًا أخلاقيًا بين الاحتفاظ بالمال أو رده لصاحبه الأصلي بدافع التمسك بقيمة الأمانة.',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWQgHEUZG96QADa0SdA6Chf4&si=dcHht92zF4mr-4wb',
-    type: 'كرتون'
-  },
-  {
-    name: 'فيلم كرتون القرصان الأسود',
-    description: 'فيلم كرتون القرصان الأسود.',
-    link: 'https://youtu.be/t81e1NT1B7Y?si=OwzRSu5Ek9ppxuJK',
     type: 'كرتون'
   },
   {
@@ -341,7 +329,7 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'فاصل آداب وأخلاق',
-    description: 'آداب وأخلاق متنوعة.',
+    description: 'مقاطع كرتونية قصيرة تغرس الآداب الإسلامية والأخلاق الحميدة كآداب الطعام، والوفاء بالوعد، وإماطة الأذى عن الطريق، وبر الوالدين.',
     link: 'https://youtube.com/playlist?list=PLdMfjfvej80qvB3mDC2P83dMs0BrrpjoJ&si=G65pvqGHxu5L24uH',
     type: 'فاصل'
   },
@@ -353,7 +341,7 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'فاصل دمتم سالمين',
-    description: 'فاصل كرتوني ظريف ومتنوع.',
+    description: 'حلقات كرتونية قصيرة تعرض مواقف يومية لأسرة طلال وأخته في البيت والمدرسة والمجتمع، وتعالج السلوكيات الخاطئة كالتنمر والإسراف بحكمة لطيفة في نهاية كل حلقة.',
     link: 'https://youtube.com/playlist?list=PLNej9S8yDTOr_3dQe-_VzSWLkVuLOwgPs&si=yuCbQbsjbCdCF2R9',
     type: 'فاصل'
   },
@@ -395,67 +383,67 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'فاصل كرتوني بيت المرح',
-    description: 'فاصل كرتوني بيت المرح.',
+    description: 'مقاطع كرتونية قصيرة لمواقف طريفة وتربوية مع الطفل الصغير زيد وإخوته مهند وعمر وسلمى، بالإضافة إلى حكايات ممتعة ومفيدة.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm3tlrZm3ErhAgfWmaATDnhA&si=7p1yOhIpiJB9zsyx',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني إسلامنا',
-    description: 'فاصل كرتوني إسلامنا.',
+    description: 'مقاطع كرتونية قصيرة تغرس العقيدة الإسلامية والعبادات، كالتفكر في قدرة الله، وأن الغيب لا يعلمه إلا الله، والمحافظة على الصلاة.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1Avx9HS-wRMmBafYJSEwsH&si=Z4eDt16HGjw8x1sk',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني مغامرات سلمى',
-    description: 'فاصل كرتوني مغامرات سلمى.',
+    description: 'مقاطع كرتونية قصيرة تعرض يوميات ومواقف الفتاة سلمى مع أسرتها، تغرس القيم كالمحافظة على الصلاة في وقتها، وحب الحجاب، ومساعدة الأم.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2zAxUxq_5o6hg8nXtfkOG4&si=7k0n1LiPX_bs_UsN',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني عظماء الإسلام',
-    description: 'فاصل كرتوني عظماء الإسلام.',
+    description: 'مقاطع كرتونية قصيرة تعرف الأطفال في كل حلقة بسيرة ومواقف أحد الصحابة الكرام أو العلماء والقادة البارزين في التاريخ الإسلامي.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1x621KME1f5N2pZ8ltP6XC&si=3L_tXZUN1vynkad1',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني قصص من القران الكريم',
-    description: 'فاصل كرتوني قصص من القران الكريم.',
+    description: 'مقاطع كرتونية قصيرة تروي قصصًا من القرآن الكريم كقصة أصحاب الكهف وأصحاب الأخدود بأسلوب مبسط للصغار.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1D9pM7kXa_5nvvBFB4ey5s&si=25n2h22E6HwLB-fq',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني قصص الأنبياء',
-    description: 'فاصل كرتوني قصص الأنبياء.',
+    description: 'مقاطع كرتونية قصيرة تعرض في كل مرة قصة نبي من أنبياء الله عليهم السلام ودعوتهم لأقوامهم بأسلوب مبسط.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm0CXXl-HuAn7XDIUQJuw0Tp&si=km0GAHi8RU0TNoT-',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني قصص من حياة النبي',
-    description: 'فاصل كرتوني قصص من حياة النبي.',
+    description: 'مقاطع كرتونية قصيرة تتناول محطات ومواقف من سيرة النبي صلى الله عليه وسلم والأماكن التاريخية المرتبطة بها.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2LmGpB4u7ZcCTNcVwu5iaW&si=ei6tzh-X1PVIQVFF',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني رحلات الحافلة العجيبة',
-    description: 'فاصل كرتوني رحلات الحافلة العجيبة.',
+    description: 'مقاطع كرتونية قصيرة ينطلق فيها عمر ومهند وسلمى مع الحافلة العجيبة في رحلات حول العالم للتعرف على الدول الإسلامية ومعالمها وشعوبها.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm2XQ0pA8YMont0nEndnXhPQ&si=PID4fzG_LS936kI7',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني مكارم الأخلاق',
-    description: 'فاصل كرتوني مكارم الأخلاق.',
+    description: 'مقاطع كرتونية قصيرة تروي قصصًا هادفة تغرس القيم والأخلاق الإسلامية كالأمانة والرحمة والصدقة والتعاون.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm3xqabM5vUw69-sqWywSFz7&si=qiK8gFmvA3OWFW06',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني بيئتنا خضراء',
-    description: 'فاصل كرتوني بيئتنا خضراء.',
+    description: 'مقاطع كرتونية قصيرة لمواقف مع مهند وناصر وسلمى وأصدقائهم تحث على المحافظة على نظافة البيئة والرفق بالحيوان وإماطة الأذى.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm1QDLrWHC8Xv4v65ifoeguH&si=oqYEsv_tfM241_mx',
     type: 'فاصل'
   },
   {
     name: 'فاصل كرتوني بنين وبنات',
-    description: 'فاصل كرتوني بنين وبنات.',
+    description: 'مقاطع كرتونية منوعة من إنتاج موقع بنين وبنات، تتضمن قصصًا ومواقف تربوية وتعليمية هادفة للأطفال.',
     link: 'https://youtube.com/playlist?list=PL0XvsQvmdRm0a30PidJL9DBuXsMcJtqkP&si=_0sGyKUVcHkj2F74',
     type: 'فاصل'
   },
@@ -491,25 +479,25 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'فاصل عندي سؤال',
-    description: 'فاصل عندي سؤال.',
+    description: 'برنامج تربوي تفاعلي يجيب بأسلوب مبسط عن تساؤلات الأطفال حول العقيدة والأخلاق يسعى لغرس قيم محبة الله في نفوس النشء وتصحيح مفاهيمهم الدينية بطريقة تناسب إدراكهم،',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWT3O5hpwu1aJC6i2JjYlc7J&feature=shared',
     type: 'فاصل'
   },
   {
     name: 'فاصل العشرة المبشرون بالجنة',
-    description: 'فاصل العشرة المبشرون بالجنة.',
+    description: 'مقاطع قصيرة بتقنية الرسوم المتحركة تعرف في كل مقطع بسيرة وفضائل أحد الصحابة العشرة المبشرين بالجنة رضي الله عنهم.',
     link: 'https://youtube.com/playlist?list=PLtcnX4DLfL4w83ZOXqtr0UE2nDSWBLo7Y&si=EpzG58IWnYTDNwCb',
     type: 'فاصل'
   },
   {
     name: 'فاصل من قصص القران + من أسباب النزول',
-    description: 'فاصل من قصص القران + من أسباب النزول.',
+    description: 'مقاطع قصيرة تروي أبرز القصص القرآنية وتبين أسباب نزول بعض الآيات الكريمة واللطائف المستفادة منها بأسلوب ميسر.',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWSUM1aXQ_uTAZblFfr66lUf&si=bOcNrgucHatLBQC7',
     type: 'فاصل'
   },
   {
     name: 'فاصل أمهات المؤمنين + صحابيات',
-    description: 'فاصل أمهات المؤمنين + صحابيات.',
+    description: 'مقاطع قصيرة تعرف بسير أمهات المؤمنين والصحابيات الجليلات رضي الله عنهن ومواقفهن المشرقة في نصرة الإسلام.',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWR2yOChzysoCATmv_VlwmRe&si=hIAm96vtKJxX9a9C',
     type: 'فاصل'
   },
@@ -534,7 +522,7 @@ export const works9Plus: Work[] = [
   },
   {
     name: 'برنامج ميدان التحدي',
-    description: 'برنامج رياضي تنافسي مشوق.',
+    description: 'برنامج مسابقات حركية ورياضية وتحديات تنافسية مشوقة بين الفرق في الميدان.',
     link: 'https://youtube.com/playlist?list=PL9IvgYFQrMWR9JFszqAiHjD17r8RRexgF&si=2uw_OXp7bto4nOJQ',
     type: 'برنامج'
   },
@@ -557,32 +545,26 @@ export const works9Plus: Work[] = [
     type: 'برنامج'
   },
   {
-    name: 'برنامج حكايا ظريفة',
-    description: 'برنامج حكايا ظريفة.',
-    link: 'https://youtube.com/playlist?list=PLG1oN-I474WsQElOq75QAvbzhfaNTBcVs&si=2CsKQn5KiD_M1cz4',
-    type: 'برنامج'
-  },
-  {
     name: 'برنامج قصص الأنبياء',
-    description: 'برنامج قصص الأنبياء.',
+    description: 'برنامج حواري شيق يستعرض سير وقصص الأنبياء عليهم السلام مع مجموعة من الفتيان بأسلوب مبسط وتفاعلي، ويختم كل حلقة بسؤالين.',
     link: 'https://youtube.com/playlist?list=PLG1oN-I474WsVHGRTv--t1s4lX3kjMmfa&si=gyY-CR_3iAsUXTy_',
     type: 'برنامج'
   },
   {
     name: 'برنامج السيرة النبوية',
-    description: 'برنامج السيرة النبوية.',
+    description: 'برنامج حواري تفاعلي يستعرض أحداث السيرة النبوية العطرة من مولد النبي صلى الله عليه وسلم حتى وفاته مع مجموعة من الفتيان بأسلوب ميسر.',
     link: 'https://youtube.com/playlist?list=PLG1oN-I474Wt-eEQwMggkTYfmrzavNVxy&si=Bb4tUr-HzGUDda1e',
     type: 'برنامج'
   },
   {
     name: 'برنامج العشرة المبشرين بالجنة',
-    description: 'برنامج العشرة المبشرين بالجنة.',
+    description: 'سلسلة مرئية تروي في كل حلقة سيرة ومناقب أحد الصحابة العشرة المبشرين بالجنة رضي الله عنهم بلغة عربية رصينة ومؤثرة.',
     link: 'https://youtube.com/playlist?list=PLWM77VifTogCROL5DGQXEZ0VBCa-gPkZh&si=-6vT4rdK0QXTvKhZ',
     type: 'برنامج'
   },
   {
     name: 'برنامج نصائح سمسم',
-    description: 'برنامج نصائح سمسم.',
+    description: 'برنامج دمى وأطفال يقدم فيه سمسم مع أصدقائه دانية وريماس وفراس نصائح وآدابًا إسلامية وسلوكيات إيجابية متنوعة في كل حلقة.',
     link: 'https://youtube.com/playlist?list=PLtjWCOtcUAsnyLxYJSUAcwOgBE-IzazaJ&si=G4oVMm_0naXm6moV',
     type: 'برنامج'
   },
