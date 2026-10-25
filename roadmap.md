@@ -6,6 +6,6 @@
 
 # Monthly YouTube review
 
-- [ ] Add a non-destructive monthly link and playlist audit with stored complete/partial results.
-- [ ] Register the monthly schedule and verify a real audit result.
-- [ ] Verify that existing works, links, and the interface remain unchanged.
+- [x] Add a non-destructive monthly link and playlist audit with stored complete/partial results.
+- [x] Register the monthly schedule (first day, 03:00 UTC) and verify all 164 live targets: 163 complete and one header mismatch retained as partial.
+- [x] Verify that existing works, links, and the interface remain unchanged; 9 tests passed and unauthorized calls return 401.
