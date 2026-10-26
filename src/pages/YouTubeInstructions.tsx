@@ -12,7 +12,7 @@ const YouTubeInstructions = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img
-                src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png"
+                src="/lovable-uploads/rayahin-logo-lossless.webp"
                 alt="شعار مبادرة رياحين"
                 width={48}
                 height={48}
