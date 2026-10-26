@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Shield } from 'lucide-react';
-import logoAsset from '@/assets/rayahin-logo.webp.asset.json';
 
 const YouTubeInstructions = () => {
   return (
@@ -13,7 +12,7 @@ const YouTubeInstructions = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img
-                src={logoAsset.url}
+                src="/lovable-uploads/rayahin-logo-lossless.webp"
                 alt="شعار مبادرة رياحين"
                 width={48}
                 height={48}
