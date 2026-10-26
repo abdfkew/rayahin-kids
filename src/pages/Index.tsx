@@ -5,6 +5,7 @@ import { Shield, Target, Users, Share2, ExternalLink, Youtube, Lightbulb } from 
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import clapperboard3D from '@/assets/clapperboard-3d.png';
+import logoAsset from '@/assets/rayahin-logo.webp.asset.json';
 
 const Index = () => {
 
@@ -38,7 +39,7 @@ const Index = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <img
-              src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png"
+              src={logoAsset.url}
               alt="شعار مبادرة رياحين"
               width={48}
               height={48}
@@ -451,7 +452,7 @@ const Index = () => {
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">
               <img
-                src="/lovable-uploads/8f0ef167-0be0-46eb-80a1-6a4cd752a0a9.png"
+                src={logoAsset.url}
                 alt="شعار مبادرة رياحين"
                 width={48}
                 height={48}
