@@ -9,11 +9,7 @@ export interface SurahWork {
 // Build a meaningful description per surah based on its name + a generic educational framing.
 // Avoids the previous identical template "تعلم سورة X بطريقة تفاعلية وممتعة."
 function describe(name: string): string {
-  if (name === 'آية الكرسي') {
-    return 'تعلّم آية الكرسي تلاوةً وكتابة وفهمًا للمعاني، بطريقة تفاعلية تناسب الأطفال.';
-  }
-  const bare = name.startsWith('سورة ') ? name.slice('سورة '.length) : name;
-  return `تعلّم سورة ${bare} تلاوةً وحفظًا مع فهم معانيها، عبر سلسلة تفاعلية ممتعة تُيسّر الحفظ للأطفال.`;
+  return `${name} للأطفال بصوت الشيخ المنشاوي مع ترديد الأطفال؛ لتعلم التلاوة الصحيحة والحفظ بإتقان.`;
 }
 
 type RawSurah = { name: string; link: string };
