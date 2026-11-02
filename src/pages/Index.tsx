@@ -75,10 +75,10 @@ const Index = () => {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
-              <Link to="/youtube-instructions" className="flex items-center gap-2">
+              <a href="https://drive.google.com/file/d/1u7wR7FF_ySPEJztqBX_bdNfLz011Nmiq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 <Youtube className="h-5 w-5" />
                 طريقة مشاهدة الأعمال دون إعلانات يوتيوب
-              </Link>
+              </a>
             </Button>
           </div>
 
