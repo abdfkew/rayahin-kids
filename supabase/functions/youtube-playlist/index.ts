@@ -210,7 +210,7 @@ const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 const CONTEXT = {
-  client: { clientName: 'WEB', clientVersion: '2.20240401.00.00', hl: 'en', gl: 'US' },
+  client: { clientName: 'WEB', clientVersion: '2.20240401.00.00', hl: 'ar', gl: 'SA' },
 };
 
 class YouTubeStatusError extends Error {
@@ -225,7 +225,7 @@ async function browse(body: Record<string, unknown>) {
     headers: {
       'Content-Type': 'application/json',
       'User-Agent': UA,
-      'Accept-Language': 'en-US,en;q=0.9',
+      'Accept-Language': 'ar-SA,ar;q=0.9',
       'X-Youtube-Client-Name': '1',
       'X-Youtube-Client-Version': '2.20240401.00.00',
     },
@@ -359,9 +359,12 @@ function parseHiddenCount(data: any): number {
   walk(data, 'alertRenderer', alerts);
   for (const a of alerts as any[]) {
     const text = textOf(a?.text);
-    const m = /([\d,]+)\s+unavailable videos? (?:are|is) hidden/i.exec(text);
+    const m =
+      /([\d,]+)\s+unavailable videos? (?:are|is) hidden/i.exec(text) ??
+      /إخفاء\s+([\d,\u0660-\u0669]+)/.exec(text);
     if (m) {
-      const n = Number(m[1].replace(/[^\d]/g, ''));
+      const digits = m[1].replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+      const n = Number(digits.replace(/[^\d]/g, ''));
       if (Number.isFinite(n)) return n;
     }
   }
@@ -374,8 +377,8 @@ function detectUnavailable(data: any): ErrorCode | null {
   for (const a of alerts as any[]) {
     const text = textOf(a?.text).toLowerCase();
     if (!text) continue;
-    if (text.includes('private')) return 'private';
-    if (text.includes('does not exist') || text.includes('not exist') || text.includes('unavailable') || text.includes('no longer available')) {
+    if (text.includes('private') || text.includes('خاص')) return 'private';
+    if (text.includes('does not exist') || text.includes('not exist') || text.includes('unavailable') || text.includes('no longer available') || text.includes('غير موجود') || text.includes('غير متوفر') || text.includes('غير متاح')) {
       return 'not_found';
     }
   }
