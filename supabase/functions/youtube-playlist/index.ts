@@ -210,7 +210,7 @@ const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 const CONTEXT = {
-  client: { clientName: 'WEB', clientVersion: '2.20240401.00.00', hl: 'en', gl: 'US' },
+  client: { clientName: 'WEB', clientVersion: '2.20240401.00.00', hl: 'ar', gl: 'SA' },
 };
 
 class YouTubeStatusError extends Error {
@@ -225,7 +225,7 @@ async function browse(body: Record<string, unknown>) {
     headers: {
       'Content-Type': 'application/json',
       'User-Agent': UA,
-      'Accept-Language': 'en-US,en;q=0.9',
+      'Accept-Language': 'ar-SA,ar;q=0.9',
       'X-Youtube-Client-Name': '1',
       'X-Youtube-Client-Version': '2.20240401.00.00',
     },
