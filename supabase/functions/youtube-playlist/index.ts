@@ -359,9 +359,12 @@ function parseHiddenCount(data: any): number {
   walk(data, 'alertRenderer', alerts);
   for (const a of alerts as any[]) {
     const text = textOf(a?.text);
-    const m = /([\d,]+)\s+unavailable videos? (?:are|is) hidden/i.exec(text);
+    const m =
+      /([\d,]+)\s+unavailable videos? (?:are|is) hidden/i.exec(text) ??
+      /إخفاء\s+([\d,\u0660-\u0669]+)/.exec(text);
     if (m) {
-      const n = Number(m[1].replace(/[^\d]/g, ''));
+      const digits = m[1].replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+      const n = Number(digits.replace(/[^\d]/g, ''));
       if (Number.isFinite(n)) return n;
     }
   }
@@ -374,8 +377,8 @@ function detectUnavailable(data: any): ErrorCode | null {
   for (const a of alerts as any[]) {
     const text = textOf(a?.text).toLowerCase();
     if (!text) continue;
-    if (text.includes('private')) return 'private';
-    if (text.includes('does not exist') || text.includes('not exist') || text.includes('unavailable') || text.includes('no longer available')) {
+    if (text.includes('private') || text.includes('خاص')) return 'private';
+    if (text.includes('does not exist') || text.includes('not exist') || text.includes('unavailable') || text.includes('no longer available') || text.includes('غير موجود') || text.includes('غير متوفر') || text.includes('غير متاح')) {
       return 'not_found';
     }
   }
