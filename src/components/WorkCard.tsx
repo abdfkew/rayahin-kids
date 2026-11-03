@@ -1,6 +1,7 @@
 import { ExternalLink, Heart, PlayCircle } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { buildWatchUrl, parseYouTubeLink } from '@/lib/youtube';
+import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
 
 export interface WorkCardItem {
   name: string;
@@ -105,6 +106,20 @@ export const WorkCard = ({
               أيفون
             </a>
           </div>
+        ) : isEmbeddableSite(work.link) ? (
+          <Link
+            to={buildViewUrl({
+              link: work.link,
+              title: work.name,
+              accent,
+              back: `${location.pathname}${location.search}`,
+            })}
+            onClick={() => onTrack()}
+            className={`w-full inline-flex items-center justify-center gap-1.5 text-xs font-medium border rounded-lg py-2 transition-colors ${a.btn}`}
+          >
+            <PlayCircle className="w-3 h-3" />
+            مشاهدة العمل
+          </Link>
         ) : openInSite ? (
           <Link
             to={buildWatchUrl({
