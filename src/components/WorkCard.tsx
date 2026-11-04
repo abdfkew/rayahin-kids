@@ -1,7 +1,8 @@
-import { ExternalLink, Heart, PlayCircle } from 'lucide-react';
+import { Check, ExternalLink, Heart, PlayCircle } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { buildWatchUrl, parseYouTubeLink } from '@/lib/youtube';
 import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
+import { getVisitedSurahs } from '@/lib/quranProgress';
 
 export interface WorkCardItem {
   name: string;
@@ -67,7 +68,13 @@ export const WorkCard = ({
         />
       </button>
 
-      <div className="flex justify-end mb-2">
+      <div className="flex justify-end items-center gap-1.5 mb-2">
+        {work.type === 'القرآن الكريم' && getVisitedSurahs().has(work.link) && (
+          <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-emerald-700" aria-label="تمت زيارتها">
+            <Check className="w-3 h-3" />
+            شوهدت
+          </span>
+        )}
         <span
           className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-medium ${a.badge}`}
         >
