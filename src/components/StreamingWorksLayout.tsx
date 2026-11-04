@@ -5,6 +5,28 @@ import { WorkCardItem, WorkCard, AccentColor } from './WorkCard';
 import { useClassifications, Classification } from '@/hooks/useClassifications';
 import { useRotationTick } from '@/hooks/useRotationTick';
 import { rotateList } from '@/hooks/useScrollRestore';
+import { Link, useLocation } from 'react-router-dom';
+import { BookOpen } from 'lucide-react';
+import { getLastSurah } from '@/lib/quranProgress';
+import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
+
+const ContinueSurah = ({ accent }: { accent: AccentColor }) => {
+  const location = useLocation();
+  const last = getLastSurah();
+  if (!last || !isEmbeddableSite(last.link)) return null;
+  return (
+    <Link
+      to={buildViewUrl({ link: last.link, title: last.name, accent, back: `${location.pathname}${location.search}` })}
+      className="mb-3 flex items-center gap-3 px-4 py-3 rounded-[20px_8px_20px_8px] bg-card/70 backdrop-blur-md border border-border shadow-sm hover:bg-card transition-colors"
+    >
+      <BookOpen className="w-5 h-5 text-emerald-700 shrink-0 pointer-events-none" />
+      <span className="flex-1 text-sm text-foreground">
+        أكمل من حيث توقفت: <strong className="text-emerald-700">{last.name}</strong>
+      </span>
+      <ArrowLeft className="w-4 h-4 text-emerald-700 shrink-0 pointer-events-none" />
+    </Link>
+  );
+};
 
 
 const SHELVES: Array<{ key: Classification; theme: ShelfTheme }> = [
@@ -205,6 +227,7 @@ export const StreamingWorksLayout = ({
           onTrack={trackClick}
         />
       )}
+      {quran.length > 0 && !searchQuery && <ContinueSurah accent={accent} />}
       {quran.length > 0 && (
         <ContentShelf
           theme={QURAN_THEME}
