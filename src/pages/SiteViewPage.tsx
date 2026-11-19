@@ -218,7 +218,7 @@ const SurahFrame = ({ url, title, spinnerClass }: { url: string; title: string; 
         src={url}
         title={title}
         onLoad={() => setLoaded(true)}
-        className={`w-full h-full border-0 transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        className="relative block w-full h-full border-0"
         sandbox="allow-scripts allow-same-origin allow-forms"
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
         allowFullScreen

@@ -15,6 +15,7 @@ interface ContentShelfProps {
   theme: ShelfTheme;
   works: WorkCardItem[];
   isFavorite: (name: string, link: string) => boolean;
+  visitedSurahs: ReadonlySet<string>;
   onToggleFavorite: (work: WorkCardItem) => void;
   onTrack: (work: WorkCardItem, overrideLink?: string) => void;
   accent?: AccentColor;
@@ -32,6 +33,7 @@ export const ContentShelf = ({
   theme,
   works,
   isFavorite,
+  visitedSurahs,
   onToggleFavorite,
   onTrack,
   accent = 'orange',
@@ -136,6 +138,7 @@ export const ContentShelf = ({
               work={work}
               accent={accent}
               isFavorite={isFavorite(work.name, work.link)}
+              visited={visitedSurahs.has(work.link)}
               onToggleFavorite={() => onToggleFavorite(work)}
               onTrack={(override) => onTrack(work, override)}
             />

@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { useEffect, useMemo, useState } from 'react';
 import { decodeFavorites, FAVORITES_KEY, workKey, type FavoriteItem, type FavoriteWork } from '@/lib/favorites';
 import { getVisitorId } from '@/lib/visitorId';
 
@@ -26,6 +25,7 @@ function saveFavorites(favorites: FavoriteItem[]) {
 
 async function trackAdd(item: FavoriteItem) {
   try {
+    const { supabase } = await import('@/integrations/supabase/client');
     await supabase.from('favorites_tracking').insert({
       visitor_id: getVisitorId(),
       work_name: item.name,
@@ -41,6 +41,7 @@ async function trackAdd(item: FavoriteItem) {
 
 export function useFavorites(ageGroup: string) {
   const [favorites, setFavorites] = useState(loadFavorites);
+  const favoriteKeys = useMemo(() => new Set(favorites.map(workKey)), [favorites]);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
@@ -53,8 +54,7 @@ export function useFavorites(ageGroup: string) {
   }, []);
 
   function isFavorite(name: string, link: string) {
-    const key = workKey({ name, link });
-    return favorites.some((item) => workKey(item) === key);
+    return favoriteKeys.has(workKey({ name, link }));
   }
 
   function toggleFavorite(work: FavoriteWork) {

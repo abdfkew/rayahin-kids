@@ -2,7 +2,6 @@ import { Check, ExternalLink, Heart, PlayCircle } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { buildWatchUrl, getSafeExternalUrl, parseYouTubeLink } from '@/lib/youtube';
 import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
-import { getVisitedSurahs } from '@/lib/quranProgress';
 import type { FavoriteWork } from '@/lib/favorites';
 
 export type WorkCardItem = FavoriteWork;
@@ -12,6 +11,7 @@ export type AccentColor = 'orange' | 'green' | 'blue';
 interface WorkCardProps {
   work: WorkCardItem;
   isFavorite: boolean;
+  visited: boolean;
   onToggleFavorite: () => void;
   onTrack: (overrideLink?: string) => void;
   accent?: AccentColor;
@@ -38,6 +38,7 @@ const ACCENT = {
 export const WorkCard = ({
   work,
   isFavorite,
+  visited,
   onToggleFavorite,
   onTrack,
   accent = 'orange',
@@ -61,7 +62,7 @@ export const WorkCard = ({
         >
           <Heart className={`size-5 ${isFavorite ? a.favFill : 'text-gray-500'}`} aria-hidden="true" />
         </button>
-        {work.type === 'القرآن الكريم' && getVisitedSurahs().has(work.link) && (
+        {work.type === 'القرآن الكريم' && visited && (
           <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-emerald-700" aria-label="تمت زيارتها">
             <Check className="w-3 h-3" />
             شوهدت

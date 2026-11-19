@@ -3,14 +3,15 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { getAgeGroupPath } from "@/lib/site";
+import { routeModules } from "@/lib/routeModules";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 
-const AgeGroup3to5 = lazy(() => import("./pages/AgeGroup3to5"));
-const AgeGroup6to8 = lazy(() => import("./pages/AgeGroup6to8"));
-const AgeGroup9Plus = lazy(() => import("./pages/AgeGroup9Plus"));
-const WatchPage = lazy(() => import("./pages/WatchPage"));
-const SiteViewPage = lazy(() => import("./pages/SiteViewPage"));
+const AgeGroup3to5 = lazy(routeModules["/age-3-5"]);
+const AgeGroup6to8 = lazy(routeModules["/age-6-8"]);
+const AgeGroup9Plus = lazy(routeModules["/age-9-plus"]);
+const WatchPage = lazy(routeModules["/watch"]);
+const SiteViewPage = lazy(routeModules["/view"]);
 
 // Component to scroll to top on route change
 const ScrollToTop = () => {

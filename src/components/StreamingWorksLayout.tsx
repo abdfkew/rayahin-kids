@@ -4,11 +4,10 @@ import { ContentShelf, ShelfTheme } from './ContentShelf';
 import { WorkCardItem, WorkCard, AccentColor } from './WorkCard';
 import type { Classification } from '@/hooks/useClassifications';
 import { useRotationTick } from '@/hooks/useRotationTick';
-import { rotateList } from '@/hooks/useScrollRestore';
 import { Link, useLocation } from 'react-router-dom';
-import { getLastSurah } from '@/lib/quranProgress';
+import { getLastSurah, getVisitedSurahs } from '@/lib/quranProgress';
 import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
-import { normalizeArabicSearch, type CatalogFilter } from '@/lib/catalog';
+import { normalizeArabicSearch, rotateList, type CatalogFilter } from '@/lib/catalog';
 import { workKey } from '@/lib/favorites';
 
 const ContinueSurah = ({ accent }: { accent: AccentColor }) => {
@@ -67,7 +66,6 @@ const APPS_THEME: ShelfTheme = {
 interface StreamingWorksLayoutProps {
   works: WorkCardItem[];
   classMap: ReadonlyMap<string, Classification>;
-  classLoading: boolean;
   selectedFilter: CatalogFilter;
   searchQuery: string;
   isFavorite: (name: string, link: string) => boolean;
@@ -88,7 +86,6 @@ const matchesSearch = (work: WorkCardItem, query: string) =>
 export const StreamingWorksLayout = ({
   works,
   classMap,
-  classLoading,
   selectedFilter,
   searchQuery,
   isFavorite,
@@ -101,6 +98,7 @@ export const StreamingWorksLayout = ({
 }: StreamingWorksLayoutProps) => {
   const tick = useRotationTick();
   const query = normalizeArabicSearch(searchQuery);
+  const visitedSurahs = getVisitedSurahs();
   const filtered = useMemo(() => works.filter((work) =>
     (!('type' in selectedFilter) || work.type === selectedFilter.type) &&
     matchesSearch(work, query),
@@ -119,6 +117,7 @@ export const StreamingWorksLayout = ({
             work={work}
             accent={accent}
             isFavorite={isFavorite(work.name, work.link)}
+            visited={visitedSurahs.has(work.link)}
             onToggleFavorite={() => toggleFavorite(work)}
             onTrack={(override) => trackClick(work, override)}
           />
@@ -130,8 +129,7 @@ export const StreamingWorksLayout = ({
   const regularWorks = filtered.filter((work) =>
     work.type !== 'أناشيد' && work.type !== 'القرآن الكريم' && work.type !== 'تطبيقات',
   );
-  const loadingShelves = classLoading && regularWorks.length > 0;
-  const classifiedShelves = loadingShelves ? [] : SHELVES.map(({ key, theme }, index) => ({
+  const classifiedShelves = SHELVES.map(({ key, theme }, index) => ({
     key,
     theme,
     items: rotateList(regularWorks.filter((work) => classMap.get(work.name) === key), (tick + index) * 2),
@@ -141,21 +139,20 @@ export const StreamingWorksLayout = ({
     ...classifiedShelves,
     {
       key: 'other',
-      theme: { label: 'أعمال أخرى', title: 'text-gray-800' },
-      items: loadingShelves ? [] : regularWorks.filter((work) => !classMap.has(work.name)),
+      theme: { label: classifiedShelves.some((shelf) => shelf.items.length) ? 'أعمال أخرى' : 'الأعمال', title: 'text-gray-800' },
+      items: regularWorks.filter((work) => !classMap.has(work.name)),
     },
     { key: 'anasheed', theme: NASHEED_THEME, items: filtered.filter((work) => work.type === 'أناشيد') },
     { key: 'quran', theme: QURAN_THEME, items: filtered.filter((work) => work.type === 'القرآن الكريم') },
     { key: 'apps', theme: APPS_THEME, items: filtered.filter((work) => work.type === 'تطبيقات') },
   ].filter((shelf) => shelf.items.length > 0);
 
-  if (!loadingShelves && !shelves.length) {
+  if (!shelves.length) {
     return <EmptyState onClearSearch={query ? onClearSearch : undefined} />;
   }
 
   return (
     <div>
-      {loadingShelves && <ShelvesSkeleton />}
       {shelves.map(({ key, theme, items }) => (
         <div key={key}>
           {key === 'quran' && !query && <ContinueSurah accent={accent} />}
@@ -166,6 +163,7 @@ export const StreamingWorksLayout = ({
             storageKey={`${accent}:${selectedFilter.label}:${key}:${tick}`}
             searchQuery={query}
             isFavorite={isFavorite}
+            visitedSurahs={visitedSurahs}
             onToggleFavorite={toggleFavorite}
             onTrack={trackClick}
           />
@@ -174,25 +172,6 @@ export const StreamingWorksLayout = ({
     </div>
   );
 };
-
-const ShelvesSkeleton = () => (
-  <div className="space-y-8 mb-8" role="status">
-    <span className="sr-only">جارٍ تحميل تصنيفات الأعمال…</span>
-    {Array.from({ length: 3 }).map((_, s) => (
-      <div key={s}>
-        <div className="h-5 w-40 bg-muted rounded-full animate-pulse mb-4" />
-        <div className="flex gap-3 overflow-hidden">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-40 w-[78vw] sm:w-64 shrink-0 rounded-2xl bg-muted animate-pulse"
-            />
-          ))}
-        </div>
-      </div>
-    ))}
-  </div>
-);
 
 const EmptyState = ({ onClearSearch }: { onClearSearch?: () => void }) => (
   <div className="text-center py-12 text-gray-700" role="status">

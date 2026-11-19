@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
@@ -8,11 +9,27 @@ import { motion } from 'framer-motion';
 import clapperboard3D from '@/assets/clapperboard-3d.webp';
 import logo from '@/assets/rayahin-logo-small.webp';
 import { SITE_URL } from '@/lib/site';
+import { preloadPages } from '@/lib/routeModules';
+import { unclassifiedCatalogs } from '@/lib/catalogVisit';
 
 const HOME_TITLE = 'مبادرة رياحين - للمحتوى الآمن للأطفال';
 const HOME_DESCRIPTION = 'مبادرة رياحين - محتوى آمن للأطفال مقسم حسب الفئات العمرية: 3-5 سنوات، 6-8 سنوات، 9+ سنوات. كرتون إسلامي، برامج تعليمية، أناشيد هادفة';
 
 const Index = () => {
+  const ageGroups = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    unclassifiedCatalogs.clear();
+    if (!ageGroups.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      preloadPages('/age-3-5', '/age-6-8', '/age-9-plus');
+      observer.disconnect();
+    }, { rootMargin: '160px' });
+    observer.observe(ageGroups.current);
+    return () => observer.disconnect();
+  }, []);
+
   const handleShareClick = async () => {
     if (navigator.share) {
       try {
@@ -330,7 +347,7 @@ const Index = () => {
       </section>
 
       {/* Age Groups Section */}
-      <section className="py-16 bg-gradient-to-b from-rayahen-light-blue to-rayahen-light-green">
+      <section ref={ageGroups} className="py-16 bg-gradient-to-b from-rayahen-light-blue to-rayahen-light-green">
         <div className="container mx-auto px-4">
           <h2 id="age-groups" tabIndex={-1} className="scroll-mt-4 text-3xl font-bold text-center mb-6 text-orange-800">
             الفئات العمرية

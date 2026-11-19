@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { getVisitorId } from '@/lib/visitorId';
 
 export interface TrackableWork {
@@ -12,6 +11,7 @@ export interface TrackableWork {
 // Silent — never throws to UI. Records every click (no dedupe).
 async function recordClick(work: TrackableWork, ageGroup: string, overrideLink?: string) {
   try {
+    const { supabase } = await import('@/integrations/supabase/client');
     await supabase.from('clicks_tracking').insert({
       visitor_id: getVisitorId(),
       work_name: work.name,

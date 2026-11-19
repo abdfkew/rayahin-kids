@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { FunctionsHttpError } from '@supabase/supabase-js';
-import { AlertTriangle, ArrowRight, ListVideo, Loader2, PlayCircle } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { AlertTriangle, ArrowRight, ChevronLeft, ChevronRight, ListVideo, Loader2, PlayCircle } from 'lucide-react';
+import { PlaylistGrid } from '@/components/PlaylistGrid';
 import { parseYouTubeLink, getSafeBackPath } from '@/lib/youtube';
-import { decodePlaylist, readPlaylistError, videoThumbnail, type PlaylistErrorCode, type PlaylistItem } from '@/lib/playlist';
+import { videoThumbnail, type PlaylistErrorCode } from '@/lib/playlist';
+import { loadPlaylist, readCachedPlaylist } from '@/lib/playlistLoader';
 
 const ERROR_TEXT: Record<PlaylistErrorCode, string> = {
   invalid_id: 'رابط قائمة التشغيل غير صالح.',
@@ -51,15 +51,6 @@ const ACCENTS = {
 
 const EMBED_PARAMS = 'rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&color=white';
 
-const formatDuration = (seconds: number | null) => {
-  if (!seconds || seconds <= 0) return null;
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = seconds % 60;
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
-};
-
 const WatchPage = () => {
   const [params] = useSearchParams();
   const rawUrl = params.get('url') ?? '';
@@ -81,10 +72,10 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
         ? target.playlistId
         : undefined;
 
-  const [items, setItems] = useState<PlaylistItem[]>([]);
-  const [loading, setLoading] = useState(Boolean(playlistId));
+  const [playlist, setPlaylist] = useState(() => readCachedPlaylist(playlistId));
+  const items = playlist?.items ?? [];
+  const [loading, setLoading] = useState(Boolean(playlistId && !playlist));
   const [errorCode, setErrorCode] = useState<PlaylistErrorCode | null>(null);
-  const [incomplete, setIncomplete] = useState<{ got: number; expected: number | null } | null>(null);
   const [started, setStarted] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const initialId = target.kind === 'video' ? target.videoId : null;
@@ -94,40 +85,27 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
 
   useEffect(() => {
     if (!playlistId) return;
+    const cached = reloadKey === 0 ? readCachedPlaylist(playlistId) : null;
+    if (cached) {
+      setPlaylist(cached);
+      setLoading(false);
+      return;
+    }
+
     const request = new AbortController();
     setLoading(true);
     setErrorCode(null);
 
-    async function loadPlaylist() {
+    async function updatePlaylist(id: string) {
       try {
-        const { data, error } = await supabase.functions.invoke<unknown>('youtube-playlist', {
-          body: { playlistId },
-          signal: request.signal,
-          timeout: 120_000,
-        });
+        const result = await loadPlaylist(id, request.signal, reloadKey > 0);
         if (request.signal.aborted) return;
-        if (error || !data) {
-          const body: unknown = error instanceof FunctionsHttpError && error.context instanceof Response
-            ? await error.context.json().catch(() => null)
-            : null;
-          if (request.signal.aborted) return;
-          const code = readPlaylistError(body) ?? 'network';
-          if (code !== 'network' && code !== 'unknown') {
-            setItems([]);
-            setIncomplete(null);
-          }
+        if (result.items.length) {
+          setPlaylist(result);
+        } else {
+          const code = result.errorCode ?? 'empty';
+          if (code !== 'network' && code !== 'unknown') setPlaylist(null);
           setErrorCode(code);
-          return;
-        }
-        const decoded = decodePlaylist(data);
-        setItems(decoded.items);
-        setIncomplete(decoded.incomplete && decoded.items.length > 0
-          ? { got: decoded.items.length, expected: decoded.expectedCount }
-          : null);
-
-        if (!decoded.items.length) {
-          setErrorCode(decoded.errorCode ?? 'empty');
-          return;
         }
       } catch {
         if (!request.signal.aborted) setErrorCode('network');
@@ -135,30 +113,27 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
         if (!request.signal.aborted) setLoading(false);
       }
     }
-    void loadPlaylist();
+    void updatePlaylist(playlistId);
     return () => request.abort();
   }, [playlistId, reloadKey]);
 
-  useEffect(() => {
-    if (started) playerArea.current?.focus({ preventScroll: true });
-  }, [started, currentId]);
-
-  const selectVideo = (videoId: string) => {
-    if (started && videoId === currentId) {
-      playerArea.current?.focus({ preventScroll: true });
-    }
+  const selectVideo = useCallback((videoId: string) => {
     setSelectedId(videoId);
     setStarted(true);
+    playerArea.current?.focus({ preventScroll: true });
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
-  };
+    playerArea.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'instant' : 'smooth' });
+  }, []);
 
   // Only the chosen video is embedded: passing `list=` lets YouTube hijack the queue.
   const embedSrc = currentId && started
     ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}&autoplay=1`
     : null;
 
-  const currentItem = items.find((i) => i.videoId === currentId);
+  const currentIndex = items.findIndex((item) => item.videoId === currentId);
+  const currentItem = items[currentIndex];
+  const previousItem = items[currentIndex - 1];
+  const nextItem = items[currentIndex + 1];
   const poster =
     currentItem?.thumbnailUrl ??
     (currentId ? videoThumbnail(currentId) : null);
@@ -238,7 +213,7 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
               tabIndex={-1}
               role="region"
               aria-label="مشغّل الفيديو"
-              className={`relative rounded-[1.75rem] p-1.5 bg-white/50 backdrop-blur-xl border border-white/60 ${a.glow}`}
+              className={`relative scroll-m-4 rounded-[1.75rem] p-1.5 bg-white/50 border border-white/60 ${a.glow}`}
             >
               <div className="relative rounded-[1.4rem] overflow-hidden bg-black aspect-video">
                 {embedSrc ? (
@@ -263,6 +238,7 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
                       <img
                         src={poster}
                         alt=""
+                        decoding="async"
                         onError={(event) => { event.currentTarget.hidden = true; }}
                         className="absolute inset-0 w-full h-full object-cover"
                       />
@@ -284,6 +260,29 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
               </div>
             </div>}
 
+            {currentIndex >= 0 && items.length > 1 && (
+              <nav aria-label="التنقل بين المقاطع" className="mt-3 flex justify-between gap-2">
+                <button
+                  type="button"
+                  disabled={!previousItem}
+                  onClick={() => previousItem && selectVideo(previousItem.videoId)}
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/80 bg-white/80 px-3 text-sm font-bold hover:bg-white disabled:opacity-50 ${a.text}`}
+                >
+                  <ChevronRight className="size-4" aria-hidden="true" />
+                  المقطع السابق
+                </button>
+                <button
+                  type="button"
+                  disabled={!nextItem}
+                  onClick={() => nextItem && selectVideo(nextItem.videoId)}
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/80 bg-white/80 px-3 text-sm font-bold hover:bg-white disabled:opacity-50 ${a.text}`}
+                >
+                  المقطع التالي
+                  <ChevronLeft className="size-4" aria-hidden="true" />
+                </button>
+              </nav>
+            )}
+
             {playlistId && (
               <section className="mt-7" aria-busy={loading}>
                 <div className="flex items-center gap-2 mb-4">
@@ -293,12 +292,12 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
                   </h2>
                 </div>
 
-                {incomplete && !errorCode && (
+                {playlist?.incomplete && !errorCode && (
                   <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-right" role="status">
                     <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
                     <p className="flex-1 min-w-48 text-sm leading-relaxed text-amber-900">
-                      تم عرض {incomplete.got} مقطعاً
-                      {incomplete.expected ? ` من أصل ${incomplete.expected} في يوتيوب` : ''}. القائمة
+                      تم عرض {items.length} مقطعاً
+                      {playlist.expectedCount ? ` من أصل ${playlist.expectedCount} في يوتيوب` : ''}. القائمة
                       غير مكتملة مؤقتاً.
                     </p>
                     <button
@@ -317,7 +316,7 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
                     {Array.from({ length: 6 }).map((_, i) => (
                       <div
                         key={i}
-                        className="rounded-2xl overflow-hidden bg-white/60 border border-white/60 backdrop-blur-md animate-pulse"
+                        className="rounded-2xl overflow-hidden bg-white/60 border border-white/60 motion-safe:animate-pulse"
                       >
                         <div className="aspect-video bg-gray-200/70" />
                         <div className="p-3 space-y-2">
@@ -346,60 +345,7 @@ const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchPara
                 )}
 
                 {items.length > 0 && (
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-                    {items.map((item) => {
-                      const active = item.videoId === currentId;
-                      const duration = formatDuration(item.durationSeconds);
-                      return (
-                        <button
-                          key={item.videoId}
-                          type="button"
-                          onClick={() => selectVideo(item.videoId)}
-                          aria-pressed={active}
-                          className={`group text-right rounded-2xl overflow-hidden border backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
-                            active
-                              ? `ring-2 ${a.ring} ${a.border} bg-white/85 shadow-lg`
-                              : 'border-white/60 bg-white/65 shadow-sm'
-                          }`}
-                        >
-                          <div className="relative aspect-video bg-gray-100 overflow-hidden">
-                            <img
-                              src={item.thumbnailUrl}
-                              alt=""
-                              loading="lazy"
-                              onError={(event) => { event.currentTarget.hidden = true; }}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-black/0" />
-                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-center justify-center">
-                              <PlayCircle
-                                className="w-11 h-11 text-white drop-shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                                strokeWidth={1.6}
-                              />
-                            </div>
-                            {duration && (
-                              <span className="absolute bottom-1.5 end-1.5 bg-black/75 backdrop-blur-sm text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-md">
-                                {duration}
-                              </span>
-                            )}
-                            <span
-                              className={`absolute top-1.5 start-1.5 text-[10px] font-bold text-white px-2 py-0.5 rounded-lg shadow-sm ${a.solid}`}
-                            >
-                              {item.position}
-                            </span>
-                            {active && (
-                              <span className="absolute top-1.5 end-1.5 text-[10px] font-bold text-gray-800 bg-white/90 px-2 py-0.5 rounded-lg shadow-sm">
-                                يُعرض الآن
-                              </span>
-                            )}
-                          </div>
-                          <p className="p-2.5 text-xs font-semibold text-gray-800 line-clamp-2 leading-relaxed min-h-[3.25rem]">
-                            {item.title}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <PlaylistGrid items={items} currentId={currentId} colors={a} onSelect={selectVideo} />
                 )}
               </section>
             )}
