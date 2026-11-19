@@ -40,7 +40,7 @@ const ACCENT = {
 export const WorkCard = ({
   work,
   isFavorite,
-  visited,
+  visited: _visited,
   onToggleFavorite,
   onTrack,
   accent = 'orange',
