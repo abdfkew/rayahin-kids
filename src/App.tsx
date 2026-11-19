@@ -7,6 +7,26 @@ import { routeModules } from "@/lib/routeModules";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 
+const PageSkeleton = () => (
+  <main dir="rtl" role="status" aria-label="جارٍ تحميل الصفحة" className="min-h-screen bg-background p-4 md:p-8">
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="h-14 rounded-[20px_8px_20px_8px] bg-muted animate-pulse" />
+      <div className="h-8 w-1/2 mx-auto rounded-full bg-muted animate-pulse" />
+      <div className="h-12 rounded-full bg-muted animate-pulse" />
+      {[0, 1].map((row) => (
+        <div key={row} className="space-y-3">
+          <div className="h-6 w-40 rounded-full bg-muted animate-pulse" />
+          <div className="flex gap-3 overflow-hidden">
+            {[0, 1, 2, 3].map((c) => (
+              <div key={c} className="h-44 w-64 shrink-0 rounded-2xl bg-muted animate-pulse" />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+);
+
 const AgeGroup3to5 = lazy(routeModules["/age-3-5"]);
 const AgeGroup6to8 = lazy(routeModules["/age-6-8"]);
 const AgeGroup9Plus = lazy(routeModules["/age-9-plus"]);
@@ -54,7 +74,7 @@ const PageRoutes = () => {
   const { pathname } = useLocation();
   return (
     <PageErrorBoundary key={pathname}>
-      <Suspense fallback={<main className="p-8 text-center text-gray-700" role="status">جارٍ تحميل الصفحة…</main>}>
+      <Suspense fallback={<PageSkeleton />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/age-3-5" element={<AgeGroup3to5 />} />

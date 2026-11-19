@@ -9,14 +9,13 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Loader2,
   Search,
   X,
 } from 'lucide-react';
 import { getSafeBackPath } from '@/lib/youtube';
 import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
 import { surahWorks } from '@/data/surahData';
-import { getVisitedSurahs, recordSurahVisit } from '@/lib/quranProgress';
+import { getMemorizedSurahs, recordSurahVisit, setSurahMemorized } from '@/lib/quranProgress';
 import { normalizeArabicSearch } from '@/lib/catalog';
 
 const ACCENT = {
@@ -42,7 +41,7 @@ const SiteViewPage = () => {
 
   const [listOpen, setListOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [visited, setVisited] = useState<Set<string>>(() => getVisitedSurahs());
+  const [visited, setVisited] = useState<Set<string>>(() => getMemorizedSurahs());
   const searchRef = useRef<HTMLInputElement>(null);
 
   const index = SURAH_LIST.findIndex((s) => s.link === url);
@@ -53,7 +52,6 @@ const SiteViewPage = () => {
   useEffect(() => {
     if (allowed && index >= 0) {
       recordSurahVisit({ name: SURAH_LIST[index].name, link: url });
-      setVisited(getVisitedSurahs());
     }
   }, [url, allowed, index]);
 
@@ -122,6 +120,18 @@ const SiteViewPage = () => {
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
+              <button
+                type="button"
+                onClick={() => setVisited(new Set(setSurahMemorized(url, !visited.has(url))))}
+                aria-pressed={visited.has(url)}
+                aria-label={visited.has(url) ? 'تم حفظ السورة، اضغط للإلغاء' : 'تحديد السورة كمحفوظة'}
+                className={`min-h-11 shrink-0 inline-flex items-center gap-1 px-2.5 rounded-full border text-xs font-bold transition-colors ${
+                  visited.has(url) ? `${accent.solid} border-transparent text-white` : 'border-border bg-card/80 text-foreground'
+                }`}
+              >
+                <Check className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">{visited.has(url) ? 'تم الحفظ' : 'حفظتها'}</span>
+              </button>
             </>
           ) : (
             <h1 className={`flex-1 truncate text-base font-bold ${accent.text}`}>{title}</h1>
@@ -189,7 +199,7 @@ const SiteViewPage = () => {
                     }`}
                   >
                     <span className="truncate">{s.name}</span>
-                    {seen && !current && <Check className={`w-3.5 h-3.5 shrink-0 ${accent.text}`} />}
+                    {seen && <Check aria-label="محفوظة" className={`w-3.5 h-3.5 shrink-0 ${current ? '' : accent.text}`} />}
                   </button>
                 </li>
               );
@@ -204,14 +214,18 @@ const SiteViewPage = () => {
   );
 };
 
-const SurahFrame = ({ url, title, spinnerClass }: { url: string; title: string; spinnerClass: string }) => {
+const SurahFrame = ({ url, title }: { url: string; title: string; spinnerClass?: string }) => {
   const [loaded, setLoaded] = useState(false);
   return (
     <>
       {!loaded && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-muted-foreground pointer-events-none" role="status">
-          <Loader2 className={`w-8 h-8 animate-spin ${spinnerClass}`} aria-hidden="true" />
-          <span className="text-sm">جارٍ تحميل السورة…</span>
+        <div className="absolute inset-0 p-4 space-y-4 pointer-events-none bg-background" role="status" aria-label="جارٍ التحميل">
+          <div className="h-10 rounded-xl bg-muted animate-pulse" />
+          <div className="h-48 rounded-2xl bg-muted animate-pulse" />
+          {[90, 75, 85, 60, 80].map((w) => (
+            <div key={w} className="h-4 rounded-full bg-muted animate-pulse" style={{ width: `${w}%` }} />
+          ))}
+          <div className="h-32 rounded-2xl bg-muted animate-pulse" />
         </div>
       )}
       <iframe

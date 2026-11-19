@@ -1,5 +1,7 @@
 import { Check, ExternalLink, Heart, PlayCircle } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { getMemorizedSurahs, setSurahMemorized } from '@/lib/quranProgress';
 import { buildWatchUrl, getSafeExternalUrl, parseYouTubeLink } from '@/lib/youtube';
 import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
 import type { FavoriteWork } from '@/lib/favorites';
@@ -44,6 +46,8 @@ export const WorkCard = ({
   accent = 'orange',
 }: WorkCardProps) => {
   const a = ACCENT[accent];
+  const isSurah = work.type === 'القرآن الكريم';
+  const [memorized, setMemorized] = useState(() => isSurah && getMemorizedSurahs().has(work.link));
   const location = useLocation();
   const target = parseYouTubeLink(work.link);
   const appLinks = work.type === 'تطبيقات' ? [
@@ -62,11 +66,20 @@ export const WorkCard = ({
         >
           <Heart className={`size-5 ${isFavorite ? a.favFill : 'text-gray-500'}`} aria-hidden="true" />
         </button>
-        {work.type === 'القرآن الكريم' && visited && (
-          <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-emerald-700" aria-label="تمت زيارتها">
-            <Check className="w-3 h-3" />
-            شوهدت
-          </span>
+        {isSurah && (
+          <button
+            type="button"
+            onClick={() => setMemorized(setSurahMemorized(work.link, !memorized).has(work.link))}
+            aria-pressed={memorized}
+            className={`min-h-9 inline-flex items-center gap-1 px-2.5 rounded-full text-xs font-bold border transition-colors ${
+              memorized
+                ? 'bg-emerald-700 border-emerald-700 text-white'
+                : 'bg-white border-gray-300 text-gray-700 hover:bg-emerald-50'
+            }`}
+          >
+            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            {memorized ? 'تم الحفظ' : 'حفظتها؟'}
+          </button>
         )}
         <span
           className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${a.badge}`}
