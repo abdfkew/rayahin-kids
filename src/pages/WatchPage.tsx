@@ -1,33 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { FunctionsHttpError } from '@supabase/supabase-js';
 import { AlertTriangle, ArrowRight, ListVideo, Loader2, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { parseYouTubeLink, getSafeBackPath } from '@/lib/youtube';
+import { decodePlaylist, readPlaylistError, videoThumbnail, type PlaylistErrorCode, type PlaylistItem } from '@/lib/playlist';
 
-interface PlaylistItem {
-  videoId: string;
-  title: string;
-  durationSeconds: number | null;
-  thumbnailUrl: string;
-  position: number;
-}
-
-type ErrorCode = 'invalid_id' | 'not_found' | 'private' | 'empty' | 'network' | 'unknown';
-
-interface PlaylistResponse {
-  playlistId?: string;
-  playlistTitle?: string | null;
-  items?: PlaylistItem[];
-  totalCount?: number;
-  expectedCount?: number | null;
-  isComplete?: boolean;
-  warning?: string;
-  errorCode?: ErrorCode;
-  error?: string;
-}
-
-const ERROR_TEXT: Record<ErrorCode, string> = {
+const ERROR_TEXT: Record<PlaylistErrorCode, string> = {
   invalid_id: 'رابط قائمة التشغيل غير صالح.',
   not_found: 'قائمة التشغيل غير موجودة أو تم حذفها من يوتيوب.',
   private: 'قائمة التشغيل خاصة ولا يمكن عرض محتواها.',
@@ -38,9 +18,9 @@ const ERROR_TEXT: Record<ErrorCode, string> = {
 
 const ACCENTS = {
   orange: {
-    text: 'text-rayahen-orange',
+    text: 'text-orange-800',
     bg: 'bg-rayahen-light-orange',
-    solid: 'bg-rayahen-orange',
+    solid: 'bg-orange-800',
     ring: 'ring-rayahen-orange',
     border: 'border-rayahen-orange/30',
     blobA: 'bg-rayahen-orange/30',
@@ -48,9 +28,9 @@ const ACCENTS = {
     glow: 'shadow-[0_20px_60px_-20px_hsl(var(--rayahen-orange)/0.55)]',
   },
   green: {
-    text: 'text-rayahen-green',
+    text: 'text-emerald-800',
     bg: 'bg-rayahen-light-green',
-    solid: 'bg-rayahen-green',
+    solid: 'bg-emerald-800',
     ring: 'ring-rayahen-green',
     border: 'border-rayahen-green/30',
     blobA: 'bg-rayahen-green/30',
@@ -58,9 +38,9 @@ const ACCENTS = {
     glow: 'shadow-[0_20px_60px_-20px_hsl(var(--rayahen-green)/0.55)]',
   },
   blue: {
-    text: 'text-rayahen-blue',
+    text: 'text-blue-800',
     bg: 'bg-rayahen-light-blue',
-    solid: 'bg-rayahen-blue',
+    solid: 'bg-blue-800',
     ring: 'ring-rayahen-blue',
     border: 'border-rayahen-blue/30',
     blobA: 'bg-rayahen-blue/30',
@@ -68,8 +48,6 @@ const ACCENTS = {
     glow: 'shadow-[0_20px_60px_-20px_hsl(var(--rayahen-blue)/0.55)]',
   },
 } as const;
-
-type AccentKey = keyof typeof ACCENTS;
 
 const EMBED_PARAMS = 'rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&color=white';
 
@@ -85,10 +63,14 @@ const formatDuration = (seconds: number | null) => {
 const WatchPage = () => {
   const [params] = useSearchParams();
   const rawUrl = params.get('url') ?? '';
+  return <WatchViewer key={rawUrl} rawUrl={rawUrl} params={params} />;
+};
+
+const WatchViewer = ({ rawUrl, params }: { rawUrl: string; params: URLSearchParams }) => {
   const title = params.get('title') ?? 'مشاهدة العمل';
   const back = getSafeBackPath(params.get('back'));
-  const accentKey = (params.get('accent') as AccentKey) ?? 'orange';
-  const a = ACCENTS[accentKey] ?? ACCENTS.orange;
+  const accent = params.get('accent');
+  const a = accent === 'green' || accent === 'blue' ? ACCENTS[accent] : ACCENTS.orange;
 
   const target = useMemo(() => parseYouTubeLink(rawUrl), [rawUrl]);
 
@@ -101,73 +83,90 @@ const WatchPage = () => {
 
   const [items, setItems] = useState<PlaylistItem[]>([]);
   const [loading, setLoading] = useState(Boolean(playlistId));
-  const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
+  const [errorCode, setErrorCode] = useState<PlaylistErrorCode | null>(null);
   const [incomplete, setIncomplete] = useState<{ got: number; expected: number | null } | null>(null);
   const [started, setStarted] = useState(false);
-  const [currentId, setCurrentId] = useState<string | null>(
-    target.kind === 'video' ? target.videoId : null,
-  );
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const initialId = target.kind === 'video' ? target.videoId : null;
+  const currentId = selectedId ?? initialId ?? items[0]?.videoId ?? null;
   const [reloadKey, setReloadKey] = useState(0);
+  const playerArea = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!playlistId) return;
-    let cancelled = false;
+    const request = new AbortController();
     setLoading(true);
     setErrorCode(null);
-    setIncomplete(null);
 
-    supabase.functions
-      .invoke<PlaylistResponse>('youtube-playlist', { body: { playlistId } })
-      .then(({ data, error: fnError }) => {
-        if (cancelled) return;
-        if (fnError || !data) {
-          setErrorCode('network');
+    async function loadPlaylist() {
+      try {
+        const { data, error } = await supabase.functions.invoke<unknown>('youtube-playlist', {
+          body: { playlistId },
+          signal: request.signal,
+          timeout: 120_000,
+        });
+        if (request.signal.aborted) return;
+        if (error || !data) {
+          const body: unknown = error instanceof FunctionsHttpError && error.context instanceof Response
+            ? await error.context.json().catch(() => null)
+            : null;
+          if (request.signal.aborted) return;
+          const code = readPlaylistError(body) ?? 'network';
+          if (code !== 'network' && code !== 'unknown') {
+            setItems([]);
+            setIncomplete(null);
+          }
+          setErrorCode(code);
           return;
         }
-        const list = Array.isArray(data.items) ? data.items : [];
-        setItems(list);
+        const decoded = decodePlaylist(data);
+        setItems(decoded.items);
+        setIncomplete(decoded.incomplete && decoded.items.length > 0
+          ? { got: decoded.items.length, expected: decoded.expectedCount }
+          : null);
 
-        if (!list.length) {
-          setErrorCode(data.errorCode ?? 'empty');
+        if (!decoded.items.length) {
+          setErrorCode(decoded.errorCode ?? 'empty');
           return;
         }
-        if (data.isComplete === false) {
-          setIncomplete({ got: list.length, expected: data.expectedCount ?? null });
-        }
-        setCurrentId((prev) => prev ?? list[0].videoId);
-      })
-      .catch(() => {
-        if (!cancelled) setErrorCode('network');
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+      } catch {
+        if (!request.signal.aborted) setErrorCode('network');
+      } finally {
+        if (!request.signal.aborted) setLoading(false);
+      }
+    }
+    void loadPlaylist();
+    return () => request.abort();
   }, [playlistId, reloadKey]);
 
-  const selectVideo = useCallback((videoId: string) => {
-    setCurrentId(videoId);
+  useEffect(() => {
+    if (started) playerArea.current?.focus({ preventScroll: true });
+  }, [started, currentId]);
+
+  const selectVideo = (videoId: string) => {
+    if (started && videoId === currentId) {
+      playerArea.current?.focus({ preventScroll: true });
+    }
+    setSelectedId(videoId);
     setStarted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+  };
 
   // Only the chosen video is embedded: passing `list=` lets YouTube hijack the queue.
-  const embedSrc = currentId
-    ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}${started ? '&autoplay=1' : ''}`
+  const embedSrc = currentId && started
+    ? `https://www.youtube-nocookie.com/embed/${currentId}?${EMBED_PARAMS}&autoplay=1`
     : null;
 
   const currentItem = items.find((i) => i.videoId === currentId);
   const poster =
     currentItem?.thumbnailUrl ??
-    (currentId ? `https://i.ytimg.com/vi/${currentId}/hqdefault.jpg` : null);
+    (currentId ? videoThumbnail(currentId) : null);
 
   const unplayable = target.kind === 'channel' || target.kind === 'external' || target.kind === 'invalid';
 
   return (
-    <div className={`relative min-h-screen overflow-hidden ${a.bg}`} dir="rtl">
+    <main className={`relative min-h-screen overflow-hidden ${a.bg}`} dir="rtl">
       <Helmet>
         <title>{`${title} | رياحين`}</title>
         <meta name="description" content={`مشاهدة ${title} داخل موقع رياحين مباشرة دون مغادرة الموقع.`} />
@@ -187,7 +186,7 @@ const WatchPage = () => {
           <div className="flex items-center gap-3">
             <Link
               to={back}
-              className="shrink-0 p-2.5 rounded-2xl bg-white/80 border border-white/70 shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all"
+              className="size-11 flex items-center justify-center shrink-0 rounded-2xl bg-white/80 border border-white/70 shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all"
               aria-label="رجوع"
             >
               <ArrowRight className="h-4 w-4 text-gray-600" />
@@ -234,13 +233,17 @@ const WatchPage = () => {
         ) : (
           <>
             {/* Player */}
-            <div
+            {(currentId || loading) && <div
+              ref={playerArea}
+              tabIndex={-1}
+              role="region"
+              aria-label="مشغّل الفيديو"
               className={`relative rounded-[1.75rem] p-1.5 bg-white/50 backdrop-blur-xl border border-white/60 ${a.glow}`}
             >
               <div className="relative rounded-[1.4rem] overflow-hidden bg-black aspect-video">
                 {embedSrc ? (
                   <iframe
-                    key={`${currentId}-${started}`}
+                    key={currentId}
                     src={embedSrc}
                     title={title}
                     className="w-full h-full"
@@ -249,31 +252,18 @@ const WatchPage = () => {
                     allowFullScreen
                     referrerPolicy="strict-origin-when-cross-origin"
                   />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-white/70 text-sm gap-2">
-                    {loading ? (
-                      <>
-                        <Loader2 className="w-6 h-6 animate-spin" />
-                        جارٍ التحميل…
-                      </>
-                    ) : (
-                      'لا يوجد مقطع للتشغيل'
-                    )}
-                  </div>
-                )}
-
-                {/* Clean facade: hides YouTube title/channel overlay until playback starts */}
-                {embedSrc && !started && (
+                ) : currentId ? (
                   <button
                     type="button"
-                    onClick={() => setStarted(true)}
+                    onClick={() => selectVideo(currentId)}
                     aria-label="تشغيل المقطع"
-                    className="absolute inset-0 w-full h-full group"
+                    className="absolute inset-0 w-full h-full group focus-visible:outline-offset-[-4px]"
                   >
                     {poster && (
                       <img
                         src={poster}
                         alt=""
+                        onError={(event) => { event.currentTarget.hidden = true; }}
                         className="absolute inset-0 w-full h-full object-cover"
                       />
                     )}
@@ -285,12 +275,17 @@ const WatchPage = () => {
                       />
                     </span>
                   </button>
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-white/80 text-sm gap-2" role="status">
+                    <Loader2 className="w-6 h-6 animate-spin" aria-hidden="true" />
+                    جارٍ التحميل…
+                  </div>
                 )}
               </div>
-            </div>
+            </div>}
 
             {playlistId && (
-              <section className="mt-7">
+              <section className="mt-7" aria-busy={loading}>
                 <div className="flex items-center gap-2 mb-4">
                   <span className={`inline-block w-1.5 h-5 rounded-full ${a.solid}`} />
                   <h2 className="text-sm md:text-base font-extrabold text-gray-700">
@@ -298,18 +293,26 @@ const WatchPage = () => {
                   </h2>
                 </div>
 
-                {incomplete && (
-                  <div className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-right">
+                {incomplete && !errorCode && (
+                  <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-right" role="status">
                     <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
-                    <p className="text-xs leading-relaxed text-amber-800">
+                    <p className="flex-1 min-w-48 text-sm leading-relaxed text-amber-900">
                       تم عرض {incomplete.got} مقطعاً
                       {incomplete.expected ? ` من أصل ${incomplete.expected} في يوتيوب` : ''}. القائمة
-                      غير مكتملة مؤقتاً، حاول تحديث الصفحة بعد قليل.
+                      غير مكتملة مؤقتاً.
                     </p>
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={() => setReloadKey((key) => key + 1)}
+                      className="ms-auto min-h-10 shrink-0 rounded-lg underline text-sm font-bold text-amber-900"
+                    >
+                      {loading ? 'جارٍ التحديث…' : 'إعادة المحاولة'}
+                    </button>
                   </div>
                 )}
 
-                {loading && (
+                {loading && items.length === 0 && (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
                     {Array.from({ length: 6 }).map((_, i) => (
                       <div
@@ -327,14 +330,14 @@ const WatchPage = () => {
                 )}
 
                 {!loading && errorCode && (
-                  <div className="rounded-[1.75rem] border border-white/60 bg-white/60 backdrop-blur-xl p-7 text-center shadow-sm">
+                  <div className="rounded-[1.75rem] border border-white/60 bg-white/60 backdrop-blur-xl p-7 text-center shadow-sm" role="alert">
                     <AlertTriangle className={`w-8 h-8 mx-auto mb-3 ${a.text}`} strokeWidth={1.6} />
                     <p className="text-sm text-gray-700 mb-4">{ERROR_TEXT[errorCode]}</p>
                     {(errorCode === 'network' || errorCode === 'unknown' || errorCode === 'empty') && (
                       <button
                         type="button"
                         onClick={() => setReloadKey((k) => k + 1)}
-                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-white text-xs font-bold shadow-md hover:scale-[1.03] transition-transform ${a.solid}`}
+                        className={`min-h-11 inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-white text-sm font-bold shadow-md hover:scale-[1.03] transition-transform ${a.solid}`}
                       >
                         إعادة المحاولة
                       </button>
@@ -342,7 +345,7 @@ const WatchPage = () => {
                   </div>
                 )}
 
-                {!loading && !errorCode && (
+                {items.length > 0 && (
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
                     {items.map((item) => {
                       const active = item.videoId === currentId;
@@ -350,7 +353,9 @@ const WatchPage = () => {
                       return (
                         <button
                           key={item.videoId}
+                          type="button"
                           onClick={() => selectVideo(item.videoId)}
+                          aria-pressed={active}
                           className={`group text-right rounded-2xl overflow-hidden border backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
                             active
                               ? `ring-2 ${a.ring} ${a.border} bg-white/85 shadow-lg`
@@ -360,8 +365,9 @@ const WatchPage = () => {
                           <div className="relative aspect-video bg-gray-100 overflow-hidden">
                             <img
                               src={item.thumbnailUrl}
-                              alt={item.title}
+                              alt=""
                               loading="lazy"
+                              onError={(event) => { event.currentTarget.hidden = true; }}
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-black/0" />
@@ -400,7 +406,7 @@ const WatchPage = () => {
           </>
         )}
       </div>
-    </div>
+    </main>
   );
 };
 
