@@ -3,39 +3,46 @@ import { supabase } from '@/integrations/supabase/client';
 
 export type Classification = 'تعليمي' | 'ترفيهي' | 'تربوي' | 'ديني';
 
-let cache: Record<string, Classification> | null = null;
-let pending: Promise<Record<string, Classification>> | null = null;
+const CLASSIFICATIONS = new Set<string>(['تعليمي', 'ترفيهي', 'تربوي', 'ديني']);
+const EMPTY: ReadonlyMap<string, Classification> = new Map();
+let cache: ReadonlyMap<string, Classification> | null = null;
+let pending: Promise<ReadonlyMap<string, Classification>> | null = null;
 
-async function loadAll(): Promise<Record<string, Classification>> {
-  if (cache) return cache;
+function loadAll(): Promise<ReadonlyMap<string, Classification>> {
+  if (cache) return Promise.resolve(cache);
   if (pending) return pending;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 5000);
   pending = (async () => {
     try {
       const { data, error } = await supabase
         .from('works_catalog')
         .select('name, classification')
-        .not('classification', 'is', null);
+        .not('classification', 'is', null)
+        .retry(false)
+        .abortSignal(controller.signal);
       if (error) throw error;
-      const map: Record<string, Classification> = {};
+      const map = new Map<string, Classification>();
       (data ?? []).forEach((row) => {
-        if (row?.name && row?.classification) {
-          map[row.name as string] = row.classification as Classification;
+        if (row?.name && row.classification && CLASSIFICATIONS.has(row.classification)) {
+          map.set(row.name, row.classification as Classification);
         }
       });
       cache = map;
       return map;
     } catch {
-      cache = {};
-      return cache;
-    } finally {
-      pending = null;
+      // A later visit can retry after a transient classification outage.
+      return EMPTY;
     }
-  })();
+  })().finally(() => {
+    window.clearTimeout(timer);
+    pending = null;
+  });
   return pending;
 }
 
 export function useClassifications() {
-  const [map, setMap] = useState<Record<string, Classification>>(cache ?? {});
+  const [map, setMap] = useState(cache ?? EMPTY);
   const [loading, setLoading] = useState(!cache);
 
   useEffect(() => {

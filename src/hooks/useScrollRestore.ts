@@ -1,52 +1,62 @@
-import { useEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import { readScrollPosition, writeScrollPosition } from '@/lib/scrollPosition';
 
-/**
- * Restores the vertical scroll position of a page when the visitor comes back
- * to it (e.g. after watching a work on /watch), instead of jumping to the top.
- * The position is kept in sessionStorage so it survives navigation but not a
- * fresh browser session.
- */
-export function useScrollRestore(key: string) {
-  useEffect(() => {
+/** Restores the catalog position once its shelves have finished loading. */
+export function useScrollRestore(key: string, ready: boolean) {
+  const restore = useRef<(() => void) | null>(null);
+
+  useLayoutEffect(() => {
     const storageKey = `scroll:${key}`;
-    const saved = Number(sessionStorage.getItem(storageKey) ?? '0');
+    let position = readScrollPosition(storageKey);
+    let saveFrame = 0;
+    window.scrollTo({ top: 0, behavior: 'instant' });
 
-    let frame = 0;
-    let attempts = 0;
-
-    if (saved > 0) {
-      const tryRestore = () => {
-        attempts += 1;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo(0, Math.min(saved, Math.max(maxScroll, 0)));
-        // Content (shelves / images) may still be loading — keep trying briefly.
-        if (Math.abs(window.scrollY - saved) > 4 && attempts < 40) {
-          frame = requestAnimationFrame(tryRestore);
-        }
+    if (position > 0) {
+      restore.current = () => {
+        window.scrollTo({ top: position, behavior: 'instant' });
+        position = window.scrollY;
+        restore.current = null;
       };
-      frame = requestAnimationFrame(tryRestore);
-    } else {
-      window.scrollTo(0, 0);
     }
 
-
-    let ticking = false;
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        sessionStorage.setItem(storageKey, String(window.scrollY));
-        ticking = false;
+      if (restore.current) return;
+      position = window.scrollY;
+      if (saveFrame) return;
+      saveFrame = requestAnimationFrame(() => {
+        writeScrollPosition(storageKey, position);
+        saveFrame = 0;
       });
+    };
+    const cancelRestore = () => {
+      if (!restore.current) return;
+      restore.current = null;
+      position = window.scrollY;
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) {
+        cancelRestore();
+      }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', cancelRestore, { passive: true });
+    window.addEventListener('touchmove', cancelRestore, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
     return () => {
-      cancelAnimationFrame(frame);
+      restore.current = null;
+      cancelAnimationFrame(saveFrame);
       window.removeEventListener('scroll', onScroll);
-      sessionStorage.setItem(storageKey, String(window.scrollY));
+      window.removeEventListener('wheel', cancelRestore);
+      window.removeEventListener('touchmove', cancelRestore);
+      window.removeEventListener('keydown', onKeyDown);
+      writeScrollPosition(storageKey, position);
     };
   }, [key]);
+
+  useLayoutEffect(() => {
+    if (ready) restore.current?.();
+  }, [key, ready]);
 }
 
 /** Rotates a list by `steps` positions (stable, non-destructive). */

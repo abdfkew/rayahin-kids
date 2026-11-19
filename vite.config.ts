@@ -28,7 +28,6 @@ export default defineConfig(({ mode }) => ({
           'framer-motion': ['framer-motion'],
           'lucide': ['lucide-react'],
           'helmet': ['react-helmet-async'],
-          'query': ['@tanstack/react-query'],
         },
       },
     },

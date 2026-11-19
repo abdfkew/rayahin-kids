@@ -1,14 +1,15 @@
 import { useMemo } from 'react';
-import { Heart, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BookOpen, Heart } from 'lucide-react';
 import { ContentShelf, ShelfTheme } from './ContentShelf';
 import { WorkCardItem, WorkCard, AccentColor } from './WorkCard';
-import { useClassifications, Classification } from '@/hooks/useClassifications';
+import type { Classification } from '@/hooks/useClassifications';
 import { useRotationTick } from '@/hooks/useRotationTick';
 import { rotateList } from '@/hooks/useScrollRestore';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
 import { getLastSurah } from '@/lib/quranProgress';
 import { buildViewUrl, isEmbeddableSite } from '@/lib/inSiteView';
+import { normalizeArabicSearch, type CatalogFilter } from '@/lib/catalog';
+import { workKey } from '@/lib/favorites';
 
 const ContinueSurah = ({ accent }: { accent: AccentColor }) => {
   const location = useLocation();
@@ -32,15 +33,15 @@ const ContinueSurah = ({ accent }: { accent: AccentColor }) => {
 const SHELVES: Array<{ key: Classification; theme: ShelfTheme }> = [
   {
     key: 'ترفيهي',
-    theme: { label: '🎈 واحة المرح والسرور', title: 'text-rayahen-orange' },
+    theme: { label: '🎈 واحة المرح والسرور', title: 'text-orange-800' },
   },
   {
     key: 'تربوي',
-    theme: { label: '🌱 بستان القيم والأخلاق', title: 'text-rayahen-green' },
+    theme: { label: '🌱 بستان القيم والأخلاق', title: 'text-emerald-800' },
   },
   {
     key: 'تعليمي',
-    theme: { label: '🧠 منارة العلم والاكتشاف', title: 'text-rayahen-blue' },
+    theme: { label: '🧠 منارة العلم والاكتشاف', title: 'text-blue-800' },
   },
   {
     key: 'ديني',
@@ -50,7 +51,7 @@ const SHELVES: Array<{ key: Classification; theme: ShelfTheme }> = [
 
 const NASHEED_THEME: ShelfTheme = {
   label: '🎵 الأناشيد',
-  title: 'text-rayahen-purple',
+  title: 'text-purple-800',
 };
 
 const QURAN_THEME: ShelfTheme = {
@@ -60,12 +61,14 @@ const QURAN_THEME: ShelfTheme = {
 
 const APPS_THEME: ShelfTheme = {
   label: '📱 التطبيقات',
-  title: 'text-rayahen-blue',
+  title: 'text-blue-800',
 };
 
 interface StreamingWorksLayoutProps {
   works: WorkCardItem[];
-  selectedFilter: string;
+  classMap: ReadonlyMap<string, Classification>;
+  classLoading: boolean;
+  selectedFilter: CatalogFilter;
   searchQuery: string;
   isFavorite: (name: string, link: string) => boolean;
   toggleFavorite: (work: WorkCardItem) => void;
@@ -75,19 +78,17 @@ interface StreamingWorksLayoutProps {
   accent?: AccentColor;
   /** Called when the user clicks the "browse all" CTA on the empty favorites state */
   onBrowseAll?: () => void;
+  onClearSearch: () => void;
 }
 
-const matchesSearch = (work: WorkCardItem, q: string) => {
-  if (!q) return true;
-  const s = q.toLowerCase();
-  return (
-    work.name.toLowerCase().includes(s) ||
-    work.description.toLowerCase().includes(s)
-  );
-};
+const matchesSearch = (work: WorkCardItem, query: string) =>
+  !query || normalizeArabicSearch(work.name).includes(query) ||
+  normalizeArabicSearch(work.description).includes(query);
 
 export const StreamingWorksLayout = ({
   works,
+  classMap,
+  classLoading,
   selectedFilter,
   searchQuery,
   isFavorite,
@@ -96,67 +97,25 @@ export const StreamingWorksLayout = ({
   favoriteWorks,
   accent = 'orange',
   onBrowseAll,
+  onClearSearch,
 }: StreamingWorksLayoutProps) => {
-  const { map: classMap, loading: classLoading } = useClassifications();
   const tick = useRotationTick();
+  const query = normalizeArabicSearch(searchQuery);
+  const filtered = useMemo(() => works.filter((work) =>
+    (!('type' in selectedFilter) || work.type === selectedFilter.type) &&
+    matchesSearch(work, query),
+  ), [works, selectedFilter, query]);
 
+  if (selectedFilter.id === 'favorites') {
+    if (!favoriteWorks?.length) return <FavoritesEmptyState accent={accent} onBrowseAll={onBrowseAll} />;
+    const list = favoriteWorks.filter((work) => matchesSearch(work, query));
+    if (!list.length) return <EmptyState onClearSearch={onClearSearch} />;
 
-  const filteredForShelves = useMemo(() => {
-    return works.filter((w) => {
-      if (w.type === 'القرآن الكريم' || w.type === 'تطبيقات') return false;
-      if (selectedFilter === 'كرتون' && w.type !== 'كرتون') return false;
-      if (selectedFilter === 'فاصل' && w.type !== 'فاصل') return false;
-      if (selectedFilter === 'برنامج' && w.type !== 'برنامج') return false;
-      if (selectedFilter === 'أناشيد' && w.type !== 'أناشيد') return false;
-      if (w.type === 'أناشيد') return false;
-      return matchesSearch(w, searchQuery);
-    });
-  }, [works, selectedFilter, searchQuery]);
-
-  const anasheed = useMemo(
-    () =>
-      works.filter(
-        (w) =>
-          w.type === 'أناشيد' &&
-          (selectedFilter === 'الكل' || selectedFilter === 'أناشيد') &&
-          matchesSearch(w, searchQuery)
-      ),
-    [works, selectedFilter, searchQuery]
-  );
-
-  const quran = useMemo(
-    () =>
-      works.filter(
-        (w) =>
-          w.type === 'القرآن الكريم' &&
-          (selectedFilter === 'الكل' || selectedFilter === 'القرآن الكريم') &&
-          matchesSearch(w, searchQuery)
-      ),
-    [works, selectedFilter, searchQuery]
-  );
-
-  const apps = useMemo(
-    () =>
-      works.filter(
-        (w) =>
-          w.type === 'تطبيقات' &&
-          (selectedFilter === 'الكل' || selectedFilter === 'تطبيقات') &&
-          matchesSearch(w, searchQuery)
-      ),
-    [works, selectedFilter, searchQuery]
-  );
-
-  // FAVORITES VIEW
-  if (selectedFilter === '❤️ المفضلة') {
-    const list = (favoriteWorks ?? []).filter((w) => matchesSearch(w, searchQuery));
-    if (list.length === 0) {
-      return <FavoritesEmptyState accent={accent} onBrowseAll={onBrowseAll} />;
-    }
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
-        {list.map((work, i) => (
+        {list.map((work) => (
           <WorkCard
-            key={`${work.name}-${i}`}
+            key={workKey(work)}
             work={work}
             accent={accent}
             isFavorite={isFavorite(work.name, work.link)}
@@ -168,95 +127,57 @@ export const StreamingWorksLayout = ({
     );
   }
 
-  const showEmotionalShelves =
-    selectedFilter !== 'القرآن الكريم' && selectedFilter !== 'تطبيقات';
+  const regularWorks = filtered.filter((work) =>
+    work.type !== 'أناشيد' && work.type !== 'القرآن الكريم' && work.type !== 'تطبيقات',
+  );
+  const loadingShelves = classLoading && regularWorks.length > 0;
+  const classifiedShelves = loadingShelves ? [] : SHELVES.map(({ key, theme }, index) => ({
+    key,
+    theme,
+    items: rotateList(regularWorks.filter((work) => classMap.get(work.name) === key), (tick + index) * 2),
+  }));
 
-  // Cards inside each shelf rotate every 30 minutes so the page feels fresh.
-  // Anasheed / Quran / Apps keep their fixed order.
-  const shelves = showEmotionalShelves
-    ? SHELVES.map(({ key, theme }, shelfIndex) => {
-        const items = filteredForShelves.filter((w) => classMap[w.name] === key);
-        // 2 cards per column → rotate a full column at a time.
-        const rotated = rotateList(items, (tick + shelfIndex) * 2);
-        return { key, theme, items: rotated };
-      })
-    : [];
+  const shelves = [
+    ...classifiedShelves,
+    {
+      key: 'other',
+      theme: { label: 'أعمال أخرى', title: 'text-gray-800' },
+      items: loadingShelves ? [] : regularWorks.filter((work) => !classMap.has(work.name)),
+    },
+    { key: 'anasheed', theme: NASHEED_THEME, items: filtered.filter((work) => work.type === 'أناشيد') },
+    { key: 'quran', theme: QURAN_THEME, items: filtered.filter((work) => work.type === 'القرآن الكريم') },
+    { key: 'apps', theme: APPS_THEME, items: filtered.filter((work) => work.type === 'تطبيقات') },
+  ].filter((shelf) => shelf.items.length > 0);
 
-  // Wait for classifications so shelves never render in the wrong order first
-  if (showEmotionalShelves && classLoading) {
-    return <ShelvesSkeleton />;
+  if (!loadingShelves && !shelves.length) {
+    return <EmptyState onClearSearch={query ? onClearSearch : undefined} />;
   }
-
-  const hasAny =
-    shelves.some((s) => s.items.length > 0) ||
-    anasheed.length > 0 ||
-    quran.length > 0 ||
-    apps.length > 0;
-
-  if (!hasAny) {
-    return <EmptyState />;
-  }
-
-  const shelfKey = (name: string) => `${accent}:${selectedFilter}:${name}:${tick}`;
 
   return (
     <div>
-      {shelves.map(
-        (s) =>
-          s.items.length > 0 && (
-            <ContentShelf
-              key={s.key}
-              theme={s.theme}
-              works={s.items}
-              accent={accent}
-              storageKey={shelfKey(s.key)}
-              isFavorite={isFavorite}
-              onToggleFavorite={toggleFavorite}
-              onTrack={trackClick}
-            />
-          )
-      )}
-      {anasheed.length > 0 && (
-        <ContentShelf
-          theme={NASHEED_THEME}
-          works={anasheed}
-          accent={accent}
-          storageKey={shelfKey('anasheed')}
-          isFavorite={isFavorite}
-          onToggleFavorite={toggleFavorite}
-          onTrack={trackClick}
-        />
-      )}
-      {quran.length > 0 && !searchQuery && <ContinueSurah accent={accent} />}
-      {quran.length > 0 && (
-        <ContentShelf
-          theme={QURAN_THEME}
-          works={quran}
-          accent={accent}
-          storageKey={shelfKey('quran')}
-          isFavorite={isFavorite}
-          onToggleFavorite={toggleFavorite}
-          onTrack={trackClick}
-        />
-      )}
-      {apps.length > 0 && (
-        <ContentShelf
-          theme={APPS_THEME}
-          works={apps}
-          accent={accent}
-          storageKey={shelfKey('apps')}
-          isFavorite={isFavorite}
-          onToggleFavorite={toggleFavorite}
-          onTrack={trackClick}
-        />
-      )}
+      {loadingShelves && <ShelvesSkeleton />}
+      {shelves.map(({ key, theme, items }) => (
+        <div key={key}>
+          {key === 'quran' && !query && <ContinueSurah accent={accent} />}
+          <ContentShelf
+            theme={theme}
+            works={items}
+            accent={accent}
+            storageKey={`${accent}:${selectedFilter.label}:${key}:${tick}`}
+            searchQuery={query}
+            isFavorite={isFavorite}
+            onToggleFavorite={toggleFavorite}
+            onTrack={trackClick}
+          />
+        </div>
+      ))}
     </div>
   );
-
 };
 
 const ShelvesSkeleton = () => (
-  <div className="space-y-8 mb-8">
+  <div className="space-y-8 mb-8" role="status">
+    <span className="sr-only">جارٍ تحميل تصنيفات الأعمال…</span>
     {Array.from({ length: 3 }).map((_, s) => (
       <div key={s}>
         <div className="h-5 w-40 bg-muted rounded-full animate-pulse mb-4" />
@@ -273,11 +194,16 @@ const ShelvesSkeleton = () => (
   </div>
 );
 
-const EmptyState = () => (
-  <div className="text-center py-16 text-gray-500">
-    <div className="text-5xl mb-3">🔍</div>
+const EmptyState = ({ onClearSearch }: { onClearSearch?: () => void }) => (
+  <div className="text-center py-12 text-gray-700" role="status">
+    <div className="text-4xl mb-3" aria-hidden="true">🔍</div>
     <p className="text-base font-medium">لا توجد أعمال مطابقة حالياً</p>
     <p className="text-sm mt-1">جرّب تغيير الفلتر أو كلمة البحث</p>
+    {onClearSearch && (
+      <button type="button" onClick={onClearSearch} className="mt-4 min-h-11 rounded-xl border bg-white px-4 text-sm font-bold">
+        مسح البحث
+      </button>
+    )}
   </div>
 );
 
@@ -285,19 +211,19 @@ const FAV_ACCENT: Record<AccentColor, { ring: string; text: string; btn: string;
   orange: {
     ring: 'ring-rayahen-orange/20 bg-rayahen-light-orange',
     text: 'text-rayahen-orange',
-    btn: 'bg-rayahen-orange hover:bg-rayahen-orange/90 text-white',
+    btn: 'bg-orange-800 hover:bg-orange-900 text-white',
     glow: 'bg-rayahen-orange/20',
   },
   green: {
     ring: 'ring-rayahen-green/20 bg-rayahen-light-green',
     text: 'text-rayahen-green',
-    btn: 'bg-rayahen-green hover:bg-rayahen-green/90 text-white',
+    btn: 'bg-emerald-800 hover:bg-emerald-900 text-white',
     glow: 'bg-rayahen-green/20',
   },
   blue: {
     ring: 'ring-rayahen-blue/20 bg-rayahen-light-blue',
     text: 'text-rayahen-blue',
-    btn: 'bg-rayahen-blue hover:bg-rayahen-blue/90 text-white',
+    btn: 'bg-blue-800 hover:bg-blue-900 text-white',
     glow: 'bg-rayahen-blue/20',
   },
 };

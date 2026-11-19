@@ -54,7 +54,14 @@ export function brokeredPreviewStorage(): PreviewAuthStorage | undefined {
   // detached frame has no parent and not every browser implements ancestorOrigins.
   const parentWindow = window.parent as Window | null;
   const framed = parentWindow !== null && parentWindow !== window;
-  if (!projectId || !framed) return localStorage;
+  if (!projectId || !framed) {
+    try {
+      return window.localStorage;
+    } catch {
+      // Supabase falls back to in-memory auth storage when the browser denies access.
+      return undefined;
+    }
+  }
 
   // Post only to the real editor ancestor, validated as a Lovable origin, so the
   // session token can never reach an untrusted embedder.

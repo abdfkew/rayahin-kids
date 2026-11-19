@@ -1,13 +1,16 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { surahWorks } from '@/data/surahData';
 import { useFavorites } from '@/hooks/useFavorites';
 import { useClickTracking } from '@/hooks/useClickTracking';
+import { useClassifications } from '@/hooks/useClassifications';
 import { StreamingWorksLayout } from '@/components/StreamingWorksLayout';
 import { useScrollRestore } from '@/hooks/useScrollRestore';
+import { CATALOG_FILTERS, getCatalogFilter } from '@/lib/catalog';
+import { SITE_URL } from '@/lib/site';
 import type { Work } from '@/types/work';
 import type { AccentColor } from '@/components/WorkCard';
 
@@ -44,13 +47,32 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
     works: pageWorks,
   } = config;
 
-  useScrollRestore(`AgeGroupPage-${slug}`);
-  const [selectedFilter, setSelectedFilter] = useState<string>('الكل');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const { favorites, isFavorite, toggleFavorite, favoritesCount } = useFavorites(ageGroup);
+  const [params, setParams] = useSearchParams();
+  const selectedFilter = getCatalogFilter(params.get('filter'));
+  const searchQuery = params.get('q') ?? '';
+  const searchInput = useRef<HTMLInputElement>(null);
+  const { favorites, isFavorite, toggleFavorite } = useFavorites(ageGroup);
   const { trackClick } = useClickTracking(ageGroup);
+  const { map, loading } = useClassifications();
+  const withoutClassification = ['favorites', 'nasheed', 'quran', 'apps'].includes(selectedFilter.id);
+  const filterSuffix = selectedFilter.id === 'all' ? '' : `:${selectedFilter.id}`;
+  useScrollRestore(`AgeGroupPage-${slug}${filterSuffix}`, !loading || withoutClassification);
 
-  const allWorks: Work[] = [...pageWorks, ...surahWorks];
+  const allWorks = useMemo(() => [...pageWorks, ...surahWorks], [pageWorks]);
+
+  function updateFilters(updates: { q?: string; filter?: string }) {
+    const next = new URLSearchParams(params);
+    for (const [name, value] of Object.entries(updates)) {
+      if (value) next.set(name, value);
+      else next.delete(name);
+    }
+    setParams(next, { replace: true });
+  }
+
+  function clearSearch() {
+    updateFilters({ q: '' });
+    searchInput.current?.focus();
+  }
 
   const getStats = () => {
     const cartoon = allWorks.filter((w) => w.type === 'كرتون').length;
@@ -63,8 +85,7 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
   };
 
   const stats = getStats();
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const canonicalUrl = `${origin}/${slug}`;
+  const canonicalUrl = `${SITE_URL}/${slug}`;
 
   return (
     <>
@@ -89,7 +110,7 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
                   '@type': 'ListItem',
                   position: 1,
                   name: 'الرئيسية',
-                  item: origin,
+                  item: SITE_URL,
                 },
                 {
                   '@type': 'ListItem',
@@ -101,56 +122,67 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
           })}
         </script>
       </Helmet>
-      <div className={`min-h-screen ${accentLightBg}`}>
+      <main className={`min-h-screen ${accentLightBg}`}>
         <div className="max-w-6xl mx-auto px-4 py-6">
           {/* Header */}
           <div className="flex items-center gap-3 mb-3">
-            <Link to="/">
-              <button
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
-                aria-label="رجوع"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            <Link
+              to="/"
+              className="size-11 shrink-0 flex items-center justify-center rounded-full bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors"
+              aria-label="رجوع"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <div>
               <h1 className={`text-xl font-bold ${accentColorClass}`}>{title}</h1>
-              <p className="text-xs text-gray-500">{subtitle}</p>
+              <p className="text-sm text-gray-700">{subtitle}</p>
             </div>
           </div>
 
           {/* Sticky search + filters */}
           <div className={`sticky top-0 z-20 ${accentStickyBg} backdrop-blur-md -mx-4 px-4 pt-2 pb-3 mb-4`}>
-            <div className="relative mb-3 rounded-xl overflow-hidden">
-              <Search className="absolute top-1/2 -translate-y-1/2 start-3 text-gray-400 w-4 h-4" />
+            <div className="relative mb-3">
+              <Search className="pointer-events-none absolute top-1/2 -translate-y-1/2 start-3 text-gray-500 w-4 h-4" aria-hidden="true" />
               <input
-                dir="rtl"
-                type="text"
-                placeholder="ابحث..."
+                ref={searchInput}
+                type="search"
+                aria-label="ابحث في الأعمال"
+                placeholder="ابحث في الأعمال…"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className={`w-full ps-10 pe-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-right placeholder:text-gray-400 focus:outline-none focus:ring-2 ${accentRing}`}
+                onChange={(e) => updateFilters({ q: e.target.value })}
+                className="w-full ps-10 pe-12 min-h-11 bg-white border border-gray-300 rounded-xl text-sm text-right placeholder:text-gray-500 [&::-webkit-search-cancel-button]:hidden"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="absolute end-0 top-0 size-11 flex items-center justify-center rounded-xl text-gray-700 hover:bg-gray-50"
+                  aria-label="مسح البحث"
+                  onClick={clearSearch}
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              )}
             </div>
 
-            <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-hide pb-1 scroll-smooth">
-              {['الكل', '❤️ المفضلة', 'كرتون', 'فاصل', 'برنامج', 'أناشيد', 'القرآن الكريم', 'تطبيقات'].map((filter) => {
-                const active = selectedFilter === filter;
+            <div role="group" aria-label="نوع المحتوى" className="flex flex-wrap gap-2 pb-1">
+              {CATALOG_FILTERS.map((filter) => {
+                const active = selectedFilter.id === filter.id;
                 return (
                   <button
-                    key={filter}
-                    onClick={() => setSelectedFilter(filter)}
-                    className={`shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                    key={filter.id}
+                    type="button"
+                    onClick={() => updateFilters({ filter: filter.id === 'all' ? '' : filter.id })}
+                    className={`min-h-10 px-3 sm:px-4 rounded-full text-sm font-medium transition-colors ${
                       active
                         ? `${accentColorClass} bg-white shadow-sm ring-2 ${accentRing}`
-                        : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                        : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
                     }`}
                     aria-pressed={active}
                   >
-                    {filter}
-                    {filter === '❤️ المفضلة' && favoritesCount > 0 && (
-                      <span className="ms-1 bg-red-500 text-white text-[10px] rounded-full px-1.5 py-0.5">
-                        {favoritesCount}
+                    {filter.label}
+                    {filter.id === 'favorites' && favorites.length > 0 && (
+                      <span className="ms-1 bg-red-700 text-white text-xs rounded-full px-1.5 py-0.5">
+                        {favorites.length}
                       </span>
                     )}
                   </button>
@@ -162,13 +194,16 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
           {/* Streaming Platform Layout */}
           <StreamingWorksLayout
             works={allWorks}
+            classMap={map}
+            classLoading={loading}
             selectedFilter={selectedFilter}
             searchQuery={searchQuery}
             isFavorite={isFavorite}
             toggleFavorite={toggleFavorite}
             trackClick={trackClick}
             favoriteWorks={favorites}
-            onBrowseAll={() => setSelectedFilter('الكل')}
+            onBrowseAll={() => updateFilters({ filter: '', q: '' })}
+            onClearSearch={clearSearch}
             accent={accent}
           />
 
@@ -207,7 +242,7 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
             </CardContent>
           </Card>
         </div>
-      </div>
+      </main>
     </>
   );
 };
