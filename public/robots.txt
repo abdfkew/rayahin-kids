@@ -4,4 +4,4 @@ Allow: /
 # Block the watch page from indexing (it generates infinite URL permutations)
 Disallow: /watch
 
-Sitemap: /sitemap.xml
+Sitemap: https://rayahin-kids.lovable.app/sitemap.xml
