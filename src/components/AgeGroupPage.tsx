@@ -204,6 +204,7 @@ const AgeGroupPage = ({ config }: AgeGroupPageProps) => {
             <StreamingWorksLayout
               works={allWorks}
               classMap={map}
+              classReady={!usesClassifications || ready}
               selectedFilter={selectedFilter}
               searchQuery={searchQuery}
               isFavorite={isFavorite}

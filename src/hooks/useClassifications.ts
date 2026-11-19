@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { unclassifiedCatalogs } from '@/lib/catalogVisit';
+import { useEffect, useState } from 'react';
 
 export type Classification = 'تعليمي' | 'ترفيهي' | 'تربوي' | 'ديني';
 
@@ -44,16 +43,16 @@ function loadAll(): Promise<ReadonlyMap<string, Classification> | null> {
   return pending;
 }
 
-export function useClassifications(slug: string) {
-  const locked = useRef(unclassifiedCatalogs.has(slug));
-  const [map, setMap] = useState(() => locked.current ? null : cache);
+export function useClassifications(_slug: string) {
+  const [map, setMap] = useState(() => cache);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
     void loadAll().then((result) => {
-      // Replacing the shelves mid-scroll can move both the visible cards and focus.
-      // A later visit from the homepage starts with the cached classifications.
-      if (active && result && !locked.current && window.scrollY === 0) setMap(result);
+      if (!active) return;
+      if (result) setMap(result);
+      else setFailed(true);
     });
     return () => {
       active = false;
@@ -62,10 +61,8 @@ export function useClassifications(slug: string) {
 
   return {
     map: map ?? EMPTY,
-    ready: map !== null,
-    lockLayout: () => {
-      locked.current = true;
-      if (!map) unclassifiedCatalogs.add(slug);
-    },
+    /** True once shelves can be shown (classified, or loading gave up). */
+    ready: map !== null || failed,
+    lockLayout: () => {},
   };
 }

@@ -66,6 +66,7 @@ const APPS_THEME: ShelfTheme = {
 interface StreamingWorksLayoutProps {
   works: WorkCardItem[];
   classMap: ReadonlyMap<string, Classification>;
+  classReady?: boolean;
   selectedFilter: CatalogFilter;
   searchQuery: string;
   isFavorite: (name: string, link: string) => boolean;
@@ -86,6 +87,7 @@ const matchesSearch = (work: WorkCardItem, query: string) =>
 export const StreamingWorksLayout = ({
   works,
   classMap,
+  classReady = true,
   selectedFilter,
   searchQuery,
   isFavorite,
@@ -134,6 +136,10 @@ export const StreamingWorksLayout = ({
     theme,
     items: rotateList(regularWorks.filter((work) => classMap.get(work.name) === key), (tick + index) * 2),
   }));
+
+  if (!classReady && regularWorks.length) {
+    return <ShelvesSkeleton />;
+  }
 
   const shelves = [
     ...classifiedShelves,
@@ -247,3 +253,18 @@ const FavoritesEmptyState = ({
   );
 };
 
+
+const ShelvesSkeleton = () => (
+  <div role="status" aria-label="جارٍ تجهيز الأعمال" className="space-y-6 mb-8">
+    {[0, 1].map((row) => (
+      <div key={row} className="space-y-3">
+        <div className="h-6 w-40 rounded-full bg-muted animate-pulse" />
+        <div className="flex gap-3 overflow-hidden">
+          {[0, 1, 2].map((c) => (
+            <div key={c} className="h-64 w-72 shrink-0 rounded-2xl bg-muted animate-pulse" />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+);
