@@ -20,15 +20,13 @@ const Index = () => {
 
   useEffect(() => {
     unclassifiedCatalogs.clear();
-    if (!ageGroups.current || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
+    // Load all three age groups right after the home page settles, so opening one never waits.
+    const start = () => {
       preloadPages('/age-3-5', '/age-6-8', '/age-9-plus');
       void import('@/hooks/useClassifications').then((m) => m.loadAll());
-      observer.disconnect();
-    }, { rootMargin: '160px' });
-    observer.observe(ageGroups.current);
-    return () => observer.disconnect();
+    };
+    const timer = window.setTimeout(start, 300);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleShareClick = async () => {
