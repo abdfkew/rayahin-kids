@@ -24,6 +24,7 @@ const Index = () => {
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       preloadPages('/age-3-5', '/age-6-8', '/age-9-plus');
+      void import('@/hooks/useClassifications').then((m) => m.loadAll());
       observer.disconnect();
     }, { rootMargin: '160px' });
     observer.observe(ageGroups.current);
