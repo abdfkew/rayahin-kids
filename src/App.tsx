@@ -1,7 +1,7 @@
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { Component, lazy, Suspense, useEffect, type ReactNode, useLayoutEffect } from "react";
+import { Component, lazy, Suspense, type ReactNode, useLayoutEffect } from "react";
 import { getAgeGroupPath } from "@/lib/site";
 import { routeModules } from "@/lib/routeModules";
 import Index from "./pages/Index";
