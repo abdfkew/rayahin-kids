@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WorkCard, WorkCardItem, AccentColor } from './WorkCard';
 import { readScrollPosition, writeScrollPosition } from '@/lib/scrollPosition';
@@ -67,8 +67,8 @@ export const ContentShelf = ({
     };
   }, [updateScrollState, works.length]);
 
-  // Remember / restore this shelf's horizontal position across navigation
-  useEffect(() => {
+  // Remember / restore this shelf's horizontal position before the first paint so cards never jump.
+  useLayoutEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
     if (!storageKey || searchQuery) {
