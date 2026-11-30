@@ -5,9 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowDown, Shield, Target, Users, Share2, ExternalLink, Youtube, Lightbulb } from 'lucide-react';
 import { toast } from 'sonner';
-import { motion } from 'framer-motion';
 import clapperboard3D from '@/assets/clapperboard-3d.webp';
-import logo from '@/assets/rayahin-logo-small.webp';
 import { SITE_URL } from '@/lib/site';
 import { preloadPages } from '@/lib/routeModules';
 import { unclassifiedCatalogs } from '@/lib/catalogVisit';
@@ -63,7 +61,7 @@ const Index = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <img
-              src={logo}
+              src="/rayahin-logo.webp"
               alt="شعار مبادرة رياحين"
               width={48}
               height={48}
@@ -357,7 +355,7 @@ const Index = () => {
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Card 1: 3-5 Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
               <Card className="relative text-center overflow-hidden border-2 border-rayahen-orange/20 hover:border-rayahen-orange/40 transition-all duration-300" 
                     style={{ 
                       borderRadius: '24px 8px 24px 8px',
@@ -393,10 +391,10 @@ const Index = () => {
                   </Button>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Card 2: 6-8 Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
               <Card className="relative text-center overflow-hidden border-2 border-rayahen-green/20 hover:border-rayahen-green/40 transition-all duration-300" 
                     style={{ 
                       borderRadius: '8px 24px 8px 24px',
@@ -432,10 +430,10 @@ const Index = () => {
                   </Button>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Card 3: 9+ Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
               <Card className="relative text-center overflow-hidden border-2 border-rayahen-blue/20 hover:border-rayahen-blue/40 transition-all duration-300" 
                     style={{ 
                       borderRadius: '24px 8px 24px 8px',
@@ -471,7 +469,7 @@ const Index = () => {
                   </Button>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -482,7 +480,7 @@ const Index = () => {
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">
               <img
-                src={logo}
+                src="/rayahin-logo.webp"
                 alt="شعار مبادرة رياحين"
                 width={48}
                 height={48}
