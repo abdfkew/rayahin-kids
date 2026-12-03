@@ -1,22 +1,5 @@
 import { useCallback } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-
-const VISITOR_ID_KEY = 'rayahin-visitor-id';
-
-function getVisitorId(): string {
-  try {
-    let id = localStorage.getItem(VISITOR_ID_KEY);
-    if (!id) {
-      id = (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
-        ? crypto.randomUUID()
-        : `v_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-      localStorage.setItem(VISITOR_ID_KEY, id);
-    }
-    return id;
-  } catch {
-    return 'anonymous';
-  }
-}
+import { getVisitorId } from '@/lib/visitorId';
 
 export interface TrackableWork {
   name: string;
@@ -28,6 +11,7 @@ export interface TrackableWork {
 // Silent — never throws to UI. Records every click (no dedupe).
 async function recordClick(work: TrackableWork, ageGroup: string, overrideLink?: string) {
   try {
+    const { supabase } = await import('@/integrations/supabase/client');
     await supabase.from('clicks_tracking').insert({
       visitor_id: getVisitorId(),
       work_name: work.name,

@@ -4,7 +4,7 @@ import { works6to8 } from '@/data/works-6-8';
 const config: AgeGroupPageConfig = {
   ageGroup: '6-8',
   accent: 'green',
-  accentColorClass: 'text-rayahen-green',
+  accentColorClass: 'text-emerald-800',
   accentLightBg: 'bg-rayahen-light-green/40',
   accentStickyBg: 'bg-rayahen-light-green/70',
   accentRing: 'ring-rayahen-green/30',

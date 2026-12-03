@@ -4,7 +4,7 @@ import { works9Plus } from '@/data/works-9-plus';
 const config: AgeGroupPageConfig = {
   ageGroup: '9+',
   accent: 'blue',
-  accentColorClass: 'text-rayahen-blue',
+  accentColorClass: 'text-blue-800',
   accentLightBg: 'bg-rayahen-light-blue/40',
   accentStickyBg: 'bg-rayahen-light-blue/70',
   accentRing: 'ring-rayahen-blue/30',

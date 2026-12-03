@@ -36,3 +36,22 @@ export const recordSurahVisit = (surah: LastSurah) => {
     /* storage unavailable — progress is optional */
   }
 };
+
+const MEMORIZED_KEY = 'rayahin:quran:memorized';
+
+/** Surahs the child marked as memorized (chosen manually, this device only). */
+export const getMemorizedSurahs = (): Set<string> => {
+  const v = read<unknown>(MEMORIZED_KEY, []);
+  return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+};
+
+export const setSurahMemorized = (link: string, memorized: boolean): Set<string> => {
+  const set = getMemorizedSurahs();
+  if (memorized) set.add(link); else set.delete(link);
+  try {
+    localStorage.setItem(MEMORIZED_KEY, JSON.stringify([...set]));
+  } catch {
+    /* optional */
+  }
+  return set;
+};

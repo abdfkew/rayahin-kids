@@ -1,3 +1,5 @@
+import { getAgeGroupPath } from './site';
+
 /**
  * Single source of truth for YouTube link handling.
  * Every watchable link (video or playlist, in any URL shape) must resolve to
@@ -21,12 +23,15 @@ export const PLAYLIST_ID_RE = /^(?:PL|UU|OL|FL|RD|LL)[A-Za-z0-9_-]{10,}$/;
 const CHANNEL_ID_RE = /^UC[A-Za-z0-9_-]{20,}$/;
 
 const cleanId = (v: string | null | undefined) => (v ?? '').trim();
+export const isYouTubeVideoId = (value: unknown): value is string =>
+  typeof value === 'string' && VIDEO_ID_RE.test(value);
 
 /** Only http(s) links are safe to render as an href. Blocks javascript:/data:/vbscript:. */
 export const getSafeExternalUrl = (raw: string): string | null => {
   if (!raw) return null;
   try {
     const url = new URL(raw.trim());
+    if (url.username || url.password) return null;
     return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : null;
   } catch {
     return null;
@@ -42,7 +47,9 @@ export const parseYouTubeLink = (raw: string): YouTubeTarget => {
   } catch {
     return { kind: 'invalid' };
   }
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return { kind: 'invalid' };
+  if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.username || url.password) {
+    return { kind: 'invalid' };
+  }
 
   const host = url.hostname.replace(/^www\./, '').replace(/^m\./, '').toLowerCase();
   const isYouTube =
@@ -62,17 +69,17 @@ export const parseYouTubeLink = (raw: string): YouTubeTarget => {
   // youtu.be/<id>
   if (host === 'youtu.be') {
     const id = cleanId(segments[0]);
-    if (VIDEO_ID_RE.test(id)) return { kind: 'video', videoId: id, playlistId };
+    if (isYouTubeVideoId(id)) return { kind: 'video', videoId: id, playlistId };
   }
 
   // /shorts/<id>, /embed/<id>, /live/<id>, /v/<id>
   if (['shorts', 'embed', 'live', 'v'].includes(segments[0] ?? '')) {
     const id = cleanId(segments[1]);
-    if (VIDEO_ID_RE.test(id)) return { kind: 'video', videoId: id, playlistId };
+    if (isYouTubeVideoId(id)) return { kind: 'video', videoId: id, playlistId };
   }
 
   // /watch?v=...  (optionally with &list=)
-  if (VIDEO_ID_RE.test(v)) return { kind: 'video', videoId: v, playlistId };
+  if (isYouTubeVideoId(v)) return { kind: 'video', videoId: v, playlistId };
 
   // /playlist?list=... or any URL carrying a valid list
   if (playlistId) return { kind: 'playlist', playlistId };
@@ -95,12 +102,12 @@ export const isInternallyPlayable = (raw: string) => {
   return kind === 'video' || kind === 'playlist';
 };
 
-/** Accepts only same-origin absolute paths; rejects "//host" protocol-relative URLs. */
-export const getSafeBackPath = (raw: string | null | undefined, fallback = '/') => {
-  if (!raw || typeof raw !== 'string') return fallback;
-  if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return fallback;
-  if (raw.startsWith('/watch')) return fallback;
-  return raw;
+/** A viewer can return to the homepage or an age catalog, including its filters. */
+export const getSafeBackPath = (raw: string | null | undefined) => {
+  if (!raw) return '/';
+  const path = raw.split(/[?#]/, 1)[0];
+  const allowed = path === '/' ? path : getAgeGroupPath(path);
+  return allowed ? `${allowed}${raw.slice(path.length)}` : '/';
 };
 
 export const buildWatchUrl = (opts: {

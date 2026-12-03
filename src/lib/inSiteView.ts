@@ -5,7 +5,7 @@ export const isEmbeddableSite = (raw: string | null | undefined): boolean => {
   if (!raw) return false;
   try {
     const url = new URL(raw);
-    if (url.protocol !== 'https:') return false;
+    if (url.protocol !== 'https:' || url.port || url.username || url.password) return false;
     const host = url.hostname.replace(/^www\./, '').toLowerCase();
     return EMBEDDABLE_HOSTS.includes(host);
   } catch {

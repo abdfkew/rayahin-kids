@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WorkCard, WorkCardItem, AccentColor } from './WorkCard';
+import { readScrollPosition, writeScrollPosition } from '@/lib/scrollPosition';
+import { workKey } from '@/lib/favorites';
 
 export interface ShelfTheme {
   /** Tailwind text color class for the title */
@@ -13,11 +15,13 @@ interface ContentShelfProps {
   theme: ShelfTheme;
   works: WorkCardItem[];
   isFavorite: (name: string, link: string) => boolean;
+  visitedSurahs: ReadonlySet<string>;
   onToggleFavorite: (work: WorkCardItem) => void;
   onTrack: (work: WorkCardItem, overrideLink?: string) => void;
   accent?: AccentColor;
   /** Unique key used to remember the horizontal scroll position of this shelf */
   storageKey?: string;
+  searchQuery: string;
 }
 
 /**
@@ -29,10 +33,12 @@ export const ContentShelf = ({
   theme,
   works,
   isFavorite,
+  visitedSurahs,
   onToggleFavorite,
   onTrack,
   accent = 'orange',
   storageKey,
+  searchQuery,
 }: ContentShelfProps) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canScrollStart, setCanScrollStart] = useState(false);
@@ -61,29 +67,34 @@ export const ContentShelf = ({
     };
   }, [updateScrollState, works.length]);
 
-  // Remember / restore this shelf's horizontal position across navigation
-  useEffect(() => {
+  // Remember / restore this shelf's horizontal position before the first paint so cards never jump.
+  useLayoutEffect(() => {
     const el = scrollerRef.current;
-    if (!el || !storageKey) return;
+    if (!el) return;
+    if (!storageKey || searchQuery) {
+      el.scrollTo({ left: 0, behavior: 'instant' });
+      return;
+    }
     const key = `shelf:${storageKey}`;
-    const saved = Number(sessionStorage.getItem(key) ?? '0');
-    if (saved) el.scrollLeft = saved;
+    let position = readScrollPosition(key);
+    el.scrollTo({ left: position, behavior: 'instant' });
 
-    let ticking = false;
+    let frame = 0;
     const save = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        sessionStorage.setItem(key, String(el.scrollLeft));
-        ticking = false;
+      position = el.scrollLeft;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        writeScrollPosition(key, position);
+        frame = 0;
       });
     };
     el.addEventListener('scroll', save, { passive: true });
     return () => {
       el.removeEventListener('scroll', save);
-      sessionStorage.setItem(key, String(el.scrollLeft));
+      cancelAnimationFrame(frame);
+      writeScrollPosition(key, position);
     };
-  }, [storageKey, works.length]);
+  }, [storageKey, searchQuery, works.length]);
 
 
   const scrollByPage = (direction: 'next' | 'prev') => {
@@ -95,7 +106,8 @@ export const ContentShelf = ({
     // scrollBy respects direction, so we invert based on the writing mode.
     const isRTL = getComputedStyle(el).direction === 'rtl';
     const sign = direction === 'next' ? -1 : 1; // "next" = reveal more on the left in RTL
-    el.scrollBy({ left: (isRTL ? sign : -sign) * delta, behavior: 'smooth' });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: (isRTL ? sign : -sign) * delta, behavior: reducedMotion ? 'instant' : 'smooth' });
   };
 
   if (works.length === 0) return null;
@@ -112,18 +124,21 @@ export const ContentShelf = ({
       <div className="relative group">
         <div
           ref={scrollerRef}
-          className="grid grid-rows-2 grid-flow-col auto-cols-[78vw] sm:auto-cols-[55vw] md:auto-cols-[320px] gap-3 overflow-x-auto snap-x scroll-smooth scrollbar-hide pb-2"
+          className={`grid grid-flow-col gap-3 overflow-x-auto snap-x scroll-smooth scrollbar-hide pb-2 md:auto-cols-[320px] ${
+            works.length === 1 ? 'grid-rows-1 auto-cols-fr' : 'grid-rows-2 auto-cols-[78vw] sm:auto-cols-[55vw]'
+          }`}
           style={{
             scrollPaddingInlineStart: '0.5rem',
             scrollPaddingInlineEnd: '0.5rem',
           }}
         >
-          {works.map((work, i) => (
+          {works.map((work) => (
             <WorkCard
-              key={`${work.name}-${i}`}
+              key={workKey(work)}
               work={work}
               accent={accent}
               isFavorite={isFavorite(work.name, work.link)}
+              visited={visitedSurahs.has(work.link)}
               onToggleFavorite={() => onToggleFavorite(work)}
               onTrack={(override) => onTrack(work, override)}
             />
@@ -133,9 +148,11 @@ export const ContentShelf = ({
         {/* Floating nav buttons — desktop only. In RTL: "next" reveals content on the left. */}
         <button
           type="button"
-          onClick={() => scrollByPage('next')}
+          onClick={() => canScrollEnd && scrollByPage('next')}
           aria-label="عرض المزيد"
-          className={`hidden md:flex absolute start-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-white/85 backdrop-blur-md border border-gray-200 shadow-lg text-gray-700 hover:bg-white hover:scale-105 transition-all ${
+          aria-disabled={!canScrollEnd}
+          tabIndex={canScrollEnd ? 0 : -1}
+          className={`hidden md:flex absolute end-0 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-white/85 backdrop-blur-md border border-gray-200 shadow-lg text-gray-700 hover:bg-white hover:scale-105 transition-all focus-visible:opacity-100 ${
             canScrollEnd ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
@@ -143,9 +160,11 @@ export const ContentShelf = ({
         </button>
         <button
           type="button"
-          onClick={() => scrollByPage('prev')}
+          onClick={() => canScrollStart && scrollByPage('prev')}
           aria-label="الرجوع للبداية"
-          className={`hidden md:flex absolute end-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-white/85 backdrop-blur-md border border-gray-200 shadow-lg text-gray-700 hover:bg-white hover:scale-105 transition-all ${
+          aria-disabled={!canScrollStart}
+          tabIndex={canScrollStart ? 0 : -1}
+          className={`hidden md:flex absolute start-0 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-white/85 backdrop-blur-md border border-gray-200 shadow-lg text-gray-700 hover:bg-white hover:scale-105 transition-all focus-visible:opacity-100 ${
             canScrollStart ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >

@@ -1,110 +1,74 @@
-import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { useEffect, useMemo, useState } from 'react';
+import { decodeFavorites, FAVORITES_KEY, workKey, type FavoriteItem, type FavoriteWork } from '@/lib/favorites';
+import { getVisitorId } from '@/lib/visitorId';
 
-export interface FavoriteItem {
-  name: string;
-  description: string;
-  link: string;
-  androidLink?: string;
-  iosLink?: string;
-  type: string;
-  ageGroup: string; // '3-5' | '6-8' | '9+'
-}
-
-const STORAGE_KEY = 'rayahin-favorites';
-const VISITOR_ID_KEY = 'rayahin-visitor-id';
-
-function getVisitorId(): string {
-  try {
-    let id = localStorage.getItem(VISITOR_ID_KEY);
-    if (!id) {
-      id = (typeof crypto !== 'undefined' && 'randomUUID' in crypto)
-        ? crypto.randomUUID()
-        : `v_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-      localStorage.setItem(VISITOR_ID_KEY, id);
-    }
-    return id;
-  } catch {
-    return 'anonymous';
-  }
-}
+let visitFavorites: FavoriteItem[] | undefined;
 
 function loadFavorites(): FavoriteItem[] {
+  if (visitFavorites) return visitFavorites;
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    return decodeFavorites(localStorage.getItem(FAVORITES_KEY));
   } catch {
     return [];
   }
 }
 
 function saveFavorites(favorites: FavoriteItem[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-}
-
-// Create a unique key for a work item
-function getItemKey(item: { name: string; link: string; ageGroup?: string }) {
-  return `${item.name}||${item.link}`;
-}
-
-// Silent background tracking - never throws to UI. Append-only.
-async function trackAdd(visitorId: string, item: FavoriteItem) {
   try {
-    const { error } = await supabase.from('favorites_tracking').insert({
-      visitor_id: visitorId,
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+    visitFavorites = undefined;
+  } catch {
+    // Keep favorites for the current visit when browser storage is unavailable.
+    visitFavorites = favorites;
+  }
+}
+
+async function trackAdd(item: FavoriteItem) {
+  try {
+    const { supabase } = await import('@/integrations/supabase/client');
+    await supabase.from('favorites_tracking').insert({
+      visitor_id: getVisitorId(),
       work_name: item.name,
       work_link: item.link,
       work_type: item.type,
       work_description: item.description,
       age_group: item.ageGroup,
     });
-    if (error && import.meta.env.DEV) {
-      console.warn('[trackAdd] supabase error:', error.message);
-    }
-  } catch (e) {
-    if (import.meta.env.DEV) console.warn('[trackAdd] failed:', e);
+  } catch {
+    // Tracking never blocks saving favorites on this device.
   }
 }
 
-
-
 export function useFavorites(ageGroup: string) {
-  const [favorites, setFavorites] = useState<FavoriteItem[]>(loadFavorites);
+  const [favorites, setFavorites] = useState(loadFavorites);
+  const favoriteKeys = useMemo(() => new Set(favorites.map(workKey)), [favorites]);
 
-  // Listen for changes from other components/tabs
   useEffect(() => {
-    const handler = () => setFavorites(loadFavorites());
-    window.addEventListener('storage', handler);
-    return () => window.removeEventListener('storage', handler);
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === FAVORITES_KEY || event.key === null) {
+        setFavorites(loadFavorites());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  const isFavorite = useCallback((name: string, link: string) => {
-    return favorites.some(f => getItemKey(f) === `${name}||${link}`);
-  }, [favorites]);
+  function isFavorite(name: string, link: string) {
+    return favoriteKeys.has(workKey({ name, link }));
+  }
 
-  const toggleFavorite = useCallback((item: { name: string; description: string; link: string; androidLink?: string; iosLink?: string; type: string }) => {
-    const visitorId = getVisitorId();
-    setFavorites(prev => {
-      const key = getItemKey({ name: item.name, link: item.link });
-      const exists = prev.some(f => getItemKey(f) === key);
-      const newItem: FavoriteItem = { ...item, ageGroup };
-      const next = exists
-        ? prev.filter(f => getItemKey(f) !== key)
-        : [...prev, newItem];
-      saveFavorites(next);
+  function toggleFavorite(work: FavoriteWork) {
+    const previous = loadFavorites();
+    const key = workKey(work);
+    const withoutWork = previous.filter((item) => workKey(item) !== key);
+    const added = withoutWork.length === previous.length;
+    const item = { ...work, ageGroup };
+    const next = added ? [...previous, item] : withoutWork;
 
-      // Silent background sync to Supabase (append-only)
-      if (!exists) {
-        trackAdd(visitorId, newItem);
-      }
+    saveFavorites(next);
+    setFavorites(next);
+    if (added) void trackAdd(item);
+  }
 
-
-      return next;
-    });
-  }, [ageGroup]);
-
-  const favoritesForCurrentAge = favorites.filter(f => f.ageGroup === ageGroup);
-  const allFavorites = favorites;
-
-  return { favorites: allFavorites, favoritesForCurrentAge, isFavorite, toggleFavorite, favoritesCount: allFavorites.length };
+  return { favorites, isFavorite, toggleFavorite };
 }

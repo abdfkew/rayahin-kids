@@ -1,44 +1,67 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Shield, Target, Users, Share2, ExternalLink, Youtube, Lightbulb } from 'lucide-react';
+import { ArrowDown, Shield, Target, Users, Share2, ExternalLink, Youtube, Lightbulb } from 'lucide-react';
 import { toast } from 'sonner';
-import { motion } from 'framer-motion';
-import clapperboard3D from '@/assets/clapperboard-3d.png';
+import clapperboard3D from '@/assets/clapperboard-3d.webp';
+import { SITE_URL } from '@/lib/site';
+import { preloadPages } from '@/lib/routeModules';
+import { unclassifiedCatalogs } from '@/lib/catalogVisit';
+
+const HOME_TITLE = 'مبادرة رياحين - للمحتوى الآمن للأطفال';
+const HOME_DESCRIPTION = 'مبادرة رياحين - محتوى آمن للأطفال مقسم حسب الفئات العمرية: 3-5 سنوات، 6-8 سنوات، 9+ سنوات. كرتون إسلامي، برامج تعليمية، أناشيد هادفة';
 
 const Index = () => {
+  const ageGroups = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    unclassifiedCatalogs.clear();
+    // Load all three age groups right after the home page settles, so opening one never waits.
+    const start = () => {
+      preloadPages('/age-3-5', '/age-6-8', '/age-9-plus');
+      void import('@/hooks/useClassifications').then((m) => m.loadAll());
+    };
+    const timer = window.setTimeout(start, 300);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const handleShareClick = async () => {
-    const url = window.location.origin;
-    
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success("تم نسخ رابط الموقع بنجاح");
-      
-      // Check if the Web Share API is available
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: 'مبادرة رياحين - للمحتوى الآمن للطفل',
-            text: `🍃اكتشفوا عالم رياحين،\n🚪بوابتكم لمحتوى طفولي آمن،\nمصمم بعناية ليجمع بين المتعة والفائدة،\nخالٍ من الموسيقى،\nومناسب لفلذات أكبادكم 🏡🌳\n[موقع مبادرة رياحين] 🔗\n${url}`,
-          });
-        } catch (_shareError) {
-          // User canceled the share, that's fine
-        }
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: HOME_TITLE,
+          text: '🍃 اكتشفوا عالم رياحين، بوابتكم لمحتوى طفولي آمن يجمع بين المتعة والفائدة، خالٍ من الموسيقى ومناسب لفلذات أكبادكم 🏡🌳',
+          url: SITE_URL,
+        });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
       }
-    } catch (_err) {
-      toast.error("لم نتمكن من نسخ الرابط");
+    }
+
+    try {
+      await navigator.clipboard.writeText(SITE_URL);
+      toast.success('تم نسخ رابط الموقع بنجاح');
+    } catch {
+      toast.error('لم نتمكن من نسخ الرابط');
     }
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-rayahen-light-blue via-background to-rayahen-light-green">
+      <Helmet>
+        <title>{HOME_TITLE}</title>
+        <meta name="description" content={HOME_DESCRIPTION} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+      </Helmet>
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <img
-              src="/lovable-uploads/rayahin-logo-lossless.webp"
+              src="/rayahin-logo.webp"
               alt="شعار مبادرة رياحين"
               width={48}
               height={48}
@@ -67,14 +90,20 @@ const Index = () => {
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center mb-8">
+            <Button asChild size="lg" className="bg-orange-800 hover:bg-orange-900 text-white">
+              <a href="#age-groups" className="gap-2">
+                استكشف الفئات العمرية
+                <ArrowDown className="size-4" aria-hidden="true" />
+              </a>
+            </Button>
             <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
               <a href="https://lnk.bio/Rayaahin" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 <ExternalLink className="h-5 w-5" />
                 حسابات رياحين
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-red-500 text-red-600 hover:bg-red-50">
+            <Button asChild size="lg" variant="outline" className="min-h-11 h-auto whitespace-normal border-red-500 text-red-700 hover:bg-red-50">
               <a href="https://drive.google.com/file/d/1u7wR7FF_ySPEJztqBX_bdNfLz011Nmiq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 <Youtube className="h-5 w-5" />
                 طريقة مشاهدة الأعمال دون إعلانات يوتيوب
@@ -315,9 +344,9 @@ const Index = () => {
       </section>
 
       {/* Age Groups Section */}
-      <section className="py-16 bg-gradient-to-b from-rayahen-light-blue to-rayahen-light-green">
+      <section ref={ageGroups} className="py-16 bg-gradient-to-b from-rayahen-light-blue to-rayahen-light-green">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-6 text-rayahen-orange">
+          <h2 id="age-groups" tabIndex={-1} className="scroll-mt-4 text-3xl font-bold text-center mb-6 text-orange-800">
             الفئات العمرية
           </h2>
           <p className="text-xl text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
@@ -326,7 +355,7 @@ const Index = () => {
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Card 1: 3-5 Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
               <Card className="relative text-center overflow-hidden border-2 border-rayahen-orange/20 hover:border-rayahen-orange/40 transition-all duration-300" 
                     style={{ 
                       borderRadius: '24px 8px 24px 8px',
@@ -355,17 +384,17 @@ const Index = () => {
                     محتوى تعليمي وترفيهي مناسب للأطفال الصغار
                   </p>
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-orange to-rayahen-red hover:shadow-lg hover:scale-105 transition-all duration-300 group">
-                    <Link to="/age-3-5" className="flex items-center justify-center gap-2">
+                    <Link to="/age-3-5" aria-label="استكشف محتوى الفئة العمرية 3-5 سنوات" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
                       <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform pointer-events-none" />
                     </Link>
                   </Button>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Card 2: 6-8 Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
               <Card className="relative text-center overflow-hidden border-2 border-rayahen-green/20 hover:border-rayahen-green/40 transition-all duration-300" 
                     style={{ 
                       borderRadius: '8px 24px 8px 24px',
@@ -394,17 +423,17 @@ const Index = () => {
                     محتوى متنوع وشائق يلائم الأطفال في المرحلة الابتدائية
                   </p>
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-green to-emerald-600 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
-                    <Link to="/age-6-8" className="flex items-center justify-center gap-2">
+                    <Link to="/age-6-8" aria-label="استكشف محتوى الفئة العمرية 6-8 سنوات" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
                       <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform pointer-events-none" />
                     </Link>
                   </Button>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Card 3: 9+ Years */}
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            <div className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-2">
               <Card className="relative text-center overflow-hidden border-2 border-rayahen-blue/20 hover:border-rayahen-blue/40 transition-all duration-300" 
                     style={{ 
                       borderRadius: '24px 8px 24px 8px',
@@ -433,14 +462,14 @@ const Index = () => {
                     محتوى مخصص للأطفال الأكبر سناً
                   </p>
                   <Button asChild className="w-full bg-gradient-to-r from-rayahen-blue to-blue-700 hover:shadow-lg hover:scale-105 transition-all duration-300 group">
-                    <Link to="/age-9-plus" className="flex items-center justify-center gap-2">
+                    <Link to="/age-9-plus" aria-label="استكشف محتوى الفئة العمرية 9+ سنوات" className="flex items-center justify-center gap-2">
                       استكشف المحتوى
                       <ExternalLink className="h-4 w-4 group-hover:translate-x-[-2px] transition-transform pointer-events-none" />
                     </Link>
                   </Button>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -451,7 +480,7 @@ const Index = () => {
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">
               <img
-                src="/lovable-uploads/rayahin-logo-lossless.webp"
+                src="/rayahin-logo.webp"
                 alt="شعار مبادرة رياحين"
                 width={48}
                 height={48}

@@ -18,7 +18,7 @@ Changes made via Lovable will be committed automatically to this repo.
 
 If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Install Node.js and [Bun](https://bun.com/docs/installation). Run installs with the checked-in `bun.lock`.
 
 Follow these steps:
 
@@ -30,11 +30,13 @@ git clone <YOUR_GIT_URL>
 cd <YOUR_PROJECT_NAME>
 
 # Step 3: Install the necessary dependencies.
-npm i
+bun install --frozen-lockfile
 
 # Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+bun run dev
 ```
+
+Use `bun run build`, `bun run lint`, and `bun test` to verify changes. For local tests that write data, override the Supabase URL and publishable key with a test backend or mocked requests.
 
 **Edit a file directly in GitHub**
 

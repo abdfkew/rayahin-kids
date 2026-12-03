@@ -4,7 +4,7 @@ import { works3to5 } from '@/data/works-3-5';
 const config: AgeGroupPageConfig = {
   ageGroup: '3-5',
   accent: 'orange',
-  accentColorClass: 'text-rayahen-orange',
+  accentColorClass: 'text-orange-800',
   accentLightBg: 'bg-rayahen-light-orange/40',
   accentStickyBg: 'bg-rayahen-light-orange/70',
   accentRing: 'ring-rayahen-orange/30',

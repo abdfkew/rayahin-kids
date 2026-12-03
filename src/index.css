@@ -164,6 +164,11 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  :focus-visible {
+    outline: 2px solid hsl(217 85% 42%);
+    outline-offset: 2px;
+  }
+
   body {
     @apply text-foreground;
     background: var(--gradient-warm);
